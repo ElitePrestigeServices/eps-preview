@@ -238,3 +238,4 @@
 - 28/11/2026 (Claude, SEO turbo) : maillage interne : pied de page des 58 pages FR + accueil, ajout Antibes & Juan-les-Pins, Mougins, Menton (Destinations) et Aéroport de Nice → Antibes, Mariages (Transferts).
 - 28/11/2026 (Claude) : données structurées paymentAccepted mises à jour (carte, Apple Pay, Google Pay, PayPal) sur toutes les pages.
 - 28/11/2026 (Claude, SEO pages faibles) : pages RU et ZH (Canne, Monaco, transferts Nice–Cannes et Nice–Monaco) enrichies : Noël et Nouvel An à Cannes, Monaco décembre-janvier (marché de Noël, Rallye, Festival du Cirque), hôtels et villas, familles et bagages, accueil, retour aéroport.
+- 28/11/2026 (soir) : annuaires — fiche Cylex créée (gratuit, catégorie Chauffeur particulier, validation 2-3 sem.) ; fiche Yelp créée et revendiquée (Limousine & Chauffeur + Navette aéroport, description, 24/7, photos van plaques floutées), validation Yelp sous quelques jours.

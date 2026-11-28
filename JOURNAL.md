@@ -237,3 +237,4 @@
 - 28/11/2026 (Claude, SEO turbo) : Carnaval de Nice 2027 sur chauffeur-prive-nice ; Monaco in December and January (EN Monaco) ; Saint-Tropez out of season (EN Saint-Tropez). Audit OK.
 - 28/11/2026 (Claude, SEO turbo) : maillage interne : pied de page des 58 pages FR + accueil, ajout Antibes & Juan-les-Pins, Mougins, Menton (Destinations) et Aéroport de Nice → Antibes, Mariages (Transferts).
 - 28/11/2026 (Claude) : données structurées paymentAccepted mises à jour (carte, Apple Pay, Google Pay, PayPal) sur toutes les pages.
+- 28/11/2026 (Claude, SEO pages faibles) : pages RU et ZH (Canne, Monaco, transferts Nice–Cannes et Nice–Monaco) enrichies : Noël et Nouvel An à Cannes, Monaco décembre-janvier (marché de Noël, Rallye, Festival du Cirque), hôtels et villas, familles et bagages, accueil, retour aéroport.

@@ -388,7 +388,7 @@ async function loadCrm() {
 }
 async function loadDrivers() {
   const [p, dcs, m] = await Promise.all([
-    db.from('eps_chauffeur_profiles').select('user_id,first_name,last_name,email,phone,company,siret,vehicle,status,created_at,reviewed_at').order('created_at', { ascending: false }),
+    db.from('eps_chauffeur_profiles').select('user_id,first_name,last_name,email,phone,company,siret,vehicle,zones,vat_registered,status,created_at,reviewed_at').order('created_at', { ascending: false }),
     db.from('eps_chauffeur_documents').select('id,chauffeur_id,document_type,storage_path,filename,expires_on,status,created_at').order('created_at', { ascending: false }),
     db.from('eps_chauffeur_missions').select('reservation_id,status,chauffeur_email,assigned_at,accepted_at')
   ]);
@@ -712,7 +712,7 @@ function openCourse(id) {
       h('p', { class: 'hint' }, 'Le client reçoit un e-mail depuis contact@elite-prestige-services.fr avec son lien de paiement sécurisé.')));
   }
   if (b.status === 'confirmée' && !mission) body.append(h('div', { class: 'card' }, h('h3', {}, 'Chauffeur'), h('p', { class: 'hint', style: 'margin:0 0 4px' }, 'Tu fais la course toi-même ou tu la proposes à un chauffeur validé.'),
-    h('div', { class: 'btns' }, h('button', { class: 'btn quiet', onclick: () => openDispatch(b) }, 'Proposer à un chauffeur'))));
+    h('div', { class: 'btns' }, h('button', { class: 'btn quiet', onclick: () => openDispatch(b) }, 'Envoyer aux partenaires'))));
   const bon = S.orders.find(o => o.reservation_id === b.id && !o.cancelled_at);
   body.append(h('div', { class: 'card' }, h('h3', {}, 'Bon de commande'),
     h('p', { class: 'hint', style: 'margin:0 0 4px' }, bon ? bon.number + ', établi le ' + fmtStamp(bon.booked_at) + '.' : 'À établir avant la prise en charge : c’est ta preuve de réservation préalable en cas de contrôle.'),
@@ -1135,7 +1135,8 @@ function openDriver(uid) {
   const name = [p.first_name, p.last_name].filter(Boolean).join(' ') || p.email;
   body.append(h('div', { class: 'card' }, h('div', { class: 'badges' }, h('span', { class: 'badge ' + st[1] }, st[0])),
     h('dl', { class: 'kv' }, h('dt', {}, 'Véhicule'), h('dd', {}, p.vehicle), h('dt', {}, 'E-mail'), h('dd', {}, p.email || '—'), h('dt', {}, 'Téléphone'), h('dd', {}, p.phone || '—'),
-      h('dt', {}, 'Société'), h('dd', {}, p.company || '—'), h('dt', {}, 'SIRET'), h('dd', {}, p.siret || '—'), h('dt', {}, 'Inscrit'), h('dd', {}, fmtDate(p.created_at))),
+      h('dt', {}, 'Société'), h('dd', {}, p.company || '—'), h('dt', {}, 'SIRET'), h('dd', {}, p.siret || '—'), h('dt', {}, 'Zones'), h('dd', {}, (p.zones || []).join(', ') || '—'), h('dt', {}, 'TVA'), h('dd', {}, p.vat_registered ? 'Facture la TVA' : 'Pas de TVA (franchise)'), h('dt', {}, 'Inscrit'), h('dd', {}, fmtDate(p.created_at))),
+    h('div', { class: 'btns' }, h('button', { class: 'btn quiet small', onclick: () => editDriverDispatch(p) }, 'Modifier zones et TVA')),
     h('div', { class: 'btns two' },
       h('button', { class: 'btn ok small', disabled: p.status === 'approved', onclick: () => reviewDriver(p, 'approve', 'Valider ' + name) }, 'Valider'),
       h('button', { class: 'btn danger small', onclick: () => reviewDriver(p, p.status === 'approved' ? 'suspend' : 'reject', (p.status === 'approved' ? 'Suspendre ' : 'Refuser ') + name) }, p.status === 'approved' ? 'Suspendre' : 'Refuser'))));
@@ -1164,25 +1165,46 @@ async function reviewDoc(d, status) {
   const { error } = await db.from('eps_chauffeur_documents').update({ status, reviewed_at: new Date().toISOString() }).eq('id', d.id);
   if (error) return toast(error.message, true); toast('Document mis à jour.'); await loadDrivers(); openDriver(d.chauffeur_id); render();
 }
+async function editDriverDispatch(p) {
+  const z = prompt('Zones de ' + (p.first_name || p.email) + ' (séparées par des virgules)', (p.zones || []).join(', ')); if (z === null) return;
+  const vat = confirm('Sa société facture-t-elle la TVA ?\nOK = oui · Annuler = non (franchise)');
+  const r = await db.rpc('eps_admin_set_driver_dispatch', { p_chauffeur: p.user_id, p_zones: z.split(',').map(x => x.trim()).filter(Boolean), p_vat: vat });
+  if (r.error) return toast(r.error.message, true); toast('Profil mis à jour.'); await loadDrivers(); openDriver(p.user_id); render();
+}
 async function openDispatch(b) {
   const body = h('div', {}, h('p', { class: 'hint' }, 'Recherche des chauffeurs validés pour ' + b.vehicle + '…'));
-  openSheet('Proposer la course', body);
-  const e = await db.rpc('eps_dispatch_eligible', { p_vehicle: b.vehicle });
-  body.replaceChildren(h('div', { class: 'card' }, h('dl', { class: 'kv' }, h('dt', {}, 'Course'), h('dd', {}, shortPlace(b.departure) + ' – ' + shortPlace(b.destination)), h('dt', {}, 'Quand'), h('dd', {}, fmtDay(b.date) + ' à ' + (b.time || '').slice(0, 5)), h('dt', {}, 'Véhicule'), h('dd', {}, b.vehicle))));
+  openSheet('Envoyer aux partenaires', body);
+  const [e, sg] = await Promise.all([db.rpc('eps_dispatch_eligible', { p_vehicle: b.vehicle }), db.rpc('eps_dispatch_suggestion', { p_reservation: b.id })]);
+  const s = sg.data?.[0] || {};
+  body.replaceChildren(h('div', { class: 'card' }, h('dl', { class: 'kv' }, h('dt', {}, 'Course'), h('dd', {}, shortPlace(b.departure) + ' – ' + shortPlace(b.destination)), h('dt', {}, 'Quand'), h('dd', {}, fmtDay(b.date) + ' à ' + (b.time || '').slice(0, 5)), h('dt', {}, 'Véhicule'), h('dd', {}, b.vehicle),
+    h('dt', {}, 'Prix client'), h('dd', {}, s.client_ttc_cents ? eur(s.client_ttc_cents) + ' TTC (' + eur(s.client_ht_cents) + ' HT)' : 'inconnu'))));
   if (e.error) return body.append(h('p', { class: 'hint' }, e.error.message));
-  if (!e.data?.length) return body.append(h('div', { class: 'card' }, h('p', { style: 'margin:0' }, 'Aucun chauffeur validé avec des documents à jour pour ' + b.vehicle + '.')));
-  const list = h('div', { class: 'card' }, h('h3', {}, 'Chauffeurs disponibles'), e.data.map(p => h('label', { class: 'check' }, h('input', { type: 'checkbox', value: p.user_id }), h('span', {}, p.driver_name + ' · ' + p.vehicle))));
-  const price = h('input', { type: 'number', min: '1', step: '1', required: true, inputmode: 'decimal' });
+  if (!e.data?.length) return body.append(h('div', { class: 'card' }, h('p', { style: 'margin:0' }, 'Aucun chauffeur partenaire validé avec des documents à jour pour ' + b.vehicle + '.')));
+  const route = (b.departure + ' ' + b.destination).toLowerCase();
+  const list = h('div', { class: 'card' }, h('h3', {}, 'Partenaires (' + e.data.length + ')'), e.data.map(p => {
+    const z = p.zones || []; const near = !z.length || z.some(x => route.includes(String(x).toLowerCase()));
+    return h('label', { class: 'check' }, h('input', { type: 'checkbox', value: p.user_id, checked: near }), h('span', {}, p.driver_name + (p.company ? ' · ' + p.company : '') + ' · ' + p.vehicle + (z.length ? ' · ' + z.join(', ') : '') + (p.vat_registered ? ' · TVA' : ' · sans TVA')));
+  }));
+  const price = h('input', { type: 'number', min: '1', step: '1', required: true, inputmode: 'decimal', value: s.suggested_ht_cents ? String(s.suggested_ht_cents / 100) : '' });
+  const margin = h('p', { class: 'hint', style: 'margin:6px 0 0' });
+  const upd = () => { const c = Math.round(Number(price.value) * 100); margin.textContent = s.client_ht_cents && c ? 'Marge EPS : ' + eur(s.client_ht_cents - c) + ' HT. Un partenaire assujetti ajoute la TVA, que tu récupères.' : ''; };
+  price.oninput = upd; upd();
   const send = h('button', { class: 'btn primary', onclick: async () => {
     const ids = [...list.querySelectorAll('input:checked')].map(x => x.value); const cents = Math.round(Number(price.value) * 100);
-    if (!ids.length || !Number.isInteger(cents) || cents < 100) return toast('Choisis au moins un chauffeur et une rémunération.', true);
-    if (!confirm('Proposer cette course à ' + ids.length + ' chauffeur(s) pour ' + eur(cents) + ' ?')) return;
+    if (!ids.length || !Number.isInteger(cents) || cents < 100) return toast('Choisis au moins un partenaire et une rémunération.', true);
+    if (!confirm('Envoyer cette course à ' + ids.length + ' partenaire(s) pour ' + eur(cents) + ' HT ?')) return;
     send.disabled = true;
     const r = await db.rpc('eps_dispatch_publish', { p_reservation: b.id, p_amount_cents: cents, p_drivers: ids });
     if (r.error) { send.disabled = false; return toast(r.error.message, true); }
-    toast('Course proposée à ' + r.data + ' chauffeur(s).'); closeSheet(); await loadDrivers(); render();
-  } }, 'Proposer la course');
-  body.append(list, h('div', { class: 'card' }, fld('Rémunération du chauffeur (€)', price, 'Montant versé au chauffeur, pas le prix client.'), send));
+    let note = '';
+    try {
+      const m = await fetch(SB + '/functions/v1/eps-dispatch', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + await token() }, body: JSON.stringify({ action: 'notify', reservation_id: b.id }) });
+      const d = await m.json(); note = m.ok ? ' · ' + d.sent + ' e-mail(s) envoyé(s)' + (d.failed ? ', ' + d.failed + ' en échec' : '') : ' · e-mails non envoyés (' + (d.error || m.status) + ')';
+    } catch { note = ' · e-mails non envoyés'; }
+    toast('Course envoyée à ' + r.data + ' partenaire(s)' + note + '.'); closeSheet(); await loadDrivers(); render();
+  } }, 'Envoyer aux partenaires');
+  body.append(list, h('div', { class: 'card' }, fld('Rémunération du partenaire (€ HT)', price, 'Proposée : prix client HT moins 25 €. Modifiable.'), margin, send),
+    h('p', { class: 'hint' }, 'Chaque partenaire reçoit un e-mail avec un bouton « Accepter ». Le premier qui accepte obtient la course ; tu es prévenu par e-mail et dans les notifications.'));
 }
 
 /* ================= Messages ================= */

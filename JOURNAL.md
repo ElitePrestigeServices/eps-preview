@@ -247,3 +247,9 @@
 - 04/12/2026 (Claude, SEO) : audit OK (104 pages) ; MIPIM FR : dates précisées (15–19 mars 2027, ouverture participants 16–19 selon mipim.com) + section « En 2027, le MIPIM s'étend dans tout Cannes » (Gray d'Albion, nouveaux lieux) ; MIPIM EN : section dates 2027 + extension + travaux Croisette ; données structurées relancées. Travaux vérifiés (Croisette, Martinez, accès aéroport, gare) : RAS. Search Console non consultée (pas de navigateur).
 - 04/12/2026 (Claude, bug admin) : Compta > documents : un document déposé était rangé dans le mois d'envoi au lieu du mois affiché (relevé Sixt de novembre classé en décembre) ; corrigé : le dépôt prend le mois affiché.
 - 04/12/2026 (Claude) : bouton d'appel retiré à la demande d'Anthony (retour à l'état précédent : WhatsApp seul).
+
+## 04/12/2026 — Dispatch v1 (sous-traitance aux partenaires)
+- Base : zones + TVA sur eps_chauffeur_profiles ; jeton d'acceptation sur eps_chauffeur_offers ; RPC eps_dispatch_suggestion (prix partenaire = prix client HT − 25 €, arrondi 5 €), eps_dispatch_accept_token (service_role), eps_admin_set_driver_dispatch ; notifications admin de type « dispatch ».
+- Fonction eps-dispatch : notify (admin) = e-mail aux partenaires avec bouton Accepter ; accept (public, par jeton) = premier arrivé, e-mails admin + chauffeur (coordonnées client) + autres partenaires.
+- Admin : « Envoyer aux partenaires » prérempli, marge affichée, partenaires de la zone pré-cochés ; zones/TVA modifiables sur la fiche chauffeur.
+- Espace chauffeur : zones et TVA dans la candidature ; nouvelle page chauffeur/mission/ (noindex) avec bouton d'acceptation (pas d'acceptation automatique à l'ouverture du lien).

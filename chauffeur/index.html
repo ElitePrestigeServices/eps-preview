@@ -421,7 +421,8 @@ function renderApply(v) {
   const f = h('form', { onsubmit: async e => {
     e.preventDefault(); const val = Object.fromEntries(new FormData(f));
     const btn = f.querySelector('button'); btn.disabled = true;
-    const r = await db.from('eps_chauffeur_profiles').insert({ ...val, siret: val.siret.replace(/\s/g, ''), user_id: S.user.id, email: S.user.email, status: 'pending' });
+    const zones = String(val.zones || '').split(',').map(z => z.trim()).filter(Boolean).slice(0, 12);
+    const r = await db.from('eps_chauffeur_profiles').insert({ ...val, zones, vat_registered: val.vat_registered === 'true', siret: val.siret.replace(/\s/g, ''), user_id: S.user.id, email: S.user.email, status: 'pending' });
     btn.disabled = false;
     if (r.error) return toast(r.error.message, true);
     toast('Candidature envoyée. Ajoute maintenant tes justificatifs.'); await loadAll(); go('dossier');
@@ -432,6 +433,8 @@ function renderApply(v) {
     fld('Société', h('input', { name: 'company', required: true, maxlength: '150' })),
     fld('SIRET', h('input', { name: 'siret', required: true, inputmode: 'numeric', pattern: '[0-9 ]{14,17}' }), '14 chiffres'),
     fld('Catégorie de véhicule', h('select', { name: 'vehicle', required: true }, h('option', { value: '' }, 'Choisir'), ['Business Class', 'Business Van', 'First Class', 'Electric Class'].map(x => h('option', {}, x)))),
+    fld('Zones où tu travailles', h('input', { name: 'zones', required: true, maxlength: '200', placeholder: 'Ex. Cannes, Nice, Monaco' }), 'Villes ou secteurs, séparés par des virgules'),
+    fld('TVA', h('select', { name: 'vat_registered', required: true }, h('option', { value: '' }, 'Choisir'), h('option', { value: 'true' }, 'Ma société facture la TVA'), h('option', { value: 'false' }, 'Franchise en base (pas de TVA)'))),
     h('button', { class: 'btn primary', type: 'submit' }, 'Envoyer ma candidature'));
   v.append(h('div', { class: 'grid-desk' }, h('div', {}, h('div', { class: 'card' }, f)),
     h('div', {}, h('div', { class: 'card' }, h('h3', {}, 'Comment ça marche'),

@@ -1843,7 +1843,7 @@ async function docUpload(files, folder, btn) {
   let ok = 0;
   for (const f0 of files) {
     const f = await cptCompress(f0);
-    const name = parisToday().slice(0, 7) + '_' + Date.now().toString(36) + '_' + docSafe(f0.name.replace(/\.[^.]+$/, '') + (f !== f0 ? '.jpg' : (f0.name.match(/\.[^.]+$/)?.[0] || '')));
+    const name = (/^\d{4}-\d{2}$/.test(cMonth || '') ? cMonth : parisToday().slice(0, 7)) + '_' + Date.now().toString(36) + '_' + docSafe(f0.name.replace(/\.[^.]+$/, '') + (f !== f0 ? '.jpg' : (f0.name.match(/\.[^.]+$/)?.[0] || '')));
     const up = await db.storage.from('eps-compta').upload('docs/' + folder + '/' + name, f, { contentType: f.type || 'application/octet-stream' });
     if (up.error) { toast('Envoi impossible (' + f0.name + ') : ' + up.error.message, true); break; } ok++;
   }

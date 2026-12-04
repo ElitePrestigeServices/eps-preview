@@ -105,9 +105,3 @@ for sm in ("sitemap.xml", "seo/sitemap-production.xml"):
 
 done = [r for r in (process(p) for p in sorted(glob.glob(os.path.join(ROOT, "**/index.html"), recursive=True))) if r]
 print(f"{len(done)} pages : fil d'Ariane ; {sum(1 for d in done if d[2])} avec FAQPage ({sum(d[2] for d in done)} questions)")
-
-# 04/12/2026 : le bouton « appeler » doit survivre aux reconstructions de pages.
-import importlib.util as _ilu
-_spec = _ilu.spec_from_file_location("add_call_button", os.path.join(os.path.dirname(os.path.abspath(__file__)), "add_call_button.py"))
-_m = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_m)
-print(f"Bouton d'appel : {_m.run(ROOT)} pages")

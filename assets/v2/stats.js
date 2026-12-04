@@ -93,8 +93,7 @@
       var a = e.target.closest && e.target.closest('a[href]');
       if (!a) return;
       var h = a.getAttribute('href') || '';
-      if (/^tel:/i.test(h)) send('call_click');
-      else if (/wa\.me|whatsapp/i.test(h)) send('whatsapp_click');
+      if (/wa\.me|whatsapp/i.test(h)) send('whatsapp_click');
       else if (/\/devis\//.test(h)) send('quote_click');
     }, true);
   }

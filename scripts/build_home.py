@@ -78,6 +78,7 @@ html=f'''<!doctype html>
 <section class="sec" id="reservation" aria-labelledby="reservation-title" style="padding-top:0"><div class="wrap book">
   <div class="book-copy">
     <h2 id="reservation-title">Réservez votre chauffeur</h2>
+    <p class="book-zones" style="margin:6px 0 10px;font-weight:600;color:var(--gold)">Sur la Côte d’Azur et à Paris : aéroports de Nice, Paris-CDG et Orly, gares, hôtels et événements.</p>
     <p class="lead">Indiquez votre trajet et vos coordonnées. Vous recevez un devis au prix fixe avant de confirmer.</p>
     <ol class="how">
       <li><b>Vous envoyez votre demande</b><span>Aucun paiement à cette étape.</span></li>

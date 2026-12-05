@@ -8,7 +8,7 @@ ORIGIN = 'https://www.elite-prestige-services.fr'
 PAGES = ['agenda-evenements-cote-dazur', 'chauffeur-prive-cannes', 'chauffeur-prive-nice', 'chauffeur-prive-monaco', 'chauffeur-prive-saint-tropez', 'transfert-aeroport-nice-cannes']
 EXISTING = {'transfert-aeroport-nice-cannes': {'en': '/en/nice-airport-cannes-private-transfer/', 'it': '/it/nice-airport-cannes-private-transfer/'}}
 WA = {'en': 'Hello, I would like a quote for a chauffeur transfer', 'it': 'Buongiorno, vorrei un preventivo per un transfer con autista', 'es': 'Hola, quisiera un presupuesto para un traslado con chófer'}
-BOOK = {'fr': 'Réserver →', 'en': 'Book →', 'it': 'Prenota →', 'es': 'Reservar →'}
+BOOK = {'fr': 'Réserver', 'en': 'Book', 'it': 'Prenota', 'es': 'Reservar'}
 LOCALE = {'fr': 'fr_FR', 'en': 'en_GB', 'it': 'it_IT', 'es': 'es_ES'}
 esc = lambda s: s.replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;')
 

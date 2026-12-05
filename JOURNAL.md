@@ -277,3 +277,4 @@
 - Nouvelles pages agenda-evenements-paris/ et en/paris-events-calendar/ (scripts/pages_2026_12_06.py) : dates 2027 relevées en décembre 2026 — Maison&Objet 14-18/01 (Villepinte), Fashion Week Homme 19-24/01 et 22-27/06, Haute Couture 25-28/01 et 5-8/07, Femme 1-9/03 et 27/09-5/10 (FHCM), Salon de l'Agriculture 27/02-7/03, Roland-Garros 17/05-6/06, Salon du Bourget 14-20/06 (biennal), VivaTech 16-19/06. Sans prix, chauffeurs partenaires mentionnés.
 - Accueil : bloc « Événements de la Côte d’Azur et de Paris » avec une carte Paris (Fashion Week, Roland-Garros, Salon du Bourget) ; traductions i18n.js (v=20261206-agenda) ; build_home.py à jour.
 - Liens : hub destinations, pages Paris FR/EN (related), agenda Côte d'Azur, sitemap (119 URL), llms.txt.
+- 06/12 (Anthony) : flèches retirées du bouton « Réserver » de la barre du bas (123 pages, toutes langues) et du bouton « Vérifier ma demande » (accueil FR, ru, zh) ; build_translations.py, build_home.py à jour.

@@ -43,7 +43,7 @@ html=f'''<!doctype html>
 </head>
 <body>
 <header class="site-head"><div class="wrap">
-  <a class="mark" href="#accueil"><img src="assets/v2/logo-eps-256.webp" alt="" width="38" height="38"><span><b>Elite Prestige Services</b><small>Chauffeur privé · Côte d’Azur</small></span></a>
+  <a class="mark" href="#accueil"><img src="assets/v2/logo-eps-256.webp" alt="" width="38" height="38"><span><b>Elite Prestige Services</b><small>Chauffeur privé · Côte d’Azur &amp; Paris</small></span></a>
   <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
     <a href="#services">Services</a><a href="#vehicules">Véhicules</a><a href="#entreprises">Entreprises</a><a href="#agenda">Événements</a>
     <a class="mobile-only" href="#reservation">Réserver</a><a class="mobile-only" href="admin/">Accès admin</a><a class="mobile-only" href="chauffeur/">Accès chauffeur</a>

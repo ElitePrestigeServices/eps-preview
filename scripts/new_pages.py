@@ -14,10 +14,10 @@ def esc(s):
     return html.escape(s, quote=True)
 
 PARIS_BRAND = {
-    "fr": [("<small>Chauffeur privé · Côte d’Azur</small>", "<small>Chauffeur privé · Paris &amp; Côte d’Azur</small>"),
+    "fr": [("<small>Chauffeur privé · Côte d’Azur &amp; Paris</small>", "<small>Chauffeur privé · Paris &amp; Côte d’Azur</small>"),
            ("<p>Chauffeur privé VTC basé à Cannes. Transferts aéroport, hôtels, ports et événements sur toute la Côte d’Azur.",
             "<p>Chauffeur privé haut de gamme à Paris et sur la Côte d’Azur. Transferts aéroports et gares, hôtels, événements et mise à disposition.")],
-    "en": [("<small>Private chauffeur · French Riviera</small>", "<small>Private chauffeur · Paris &amp; French Riviera</small>"),
+    "en": [("<small>Private chauffeur · French Riviera &amp; Paris</small>", "<small>Private chauffeur · Paris &amp; French Riviera</small>"),
            ("<p>Private chauffeur service based in Cannes. Airport, hotel, port and event transfers across the French Riviera.",
             "<p>Premium private chauffeur service in Paris and on the French Riviera. Airport and station transfers, hotels, events and hourly hire.")],
 }

@@ -278,3 +278,4 @@
 - Accueil : bloc « Événements de la Côte d’Azur et de Paris » avec une carte Paris (Fashion Week, Roland-Garros, Salon du Bourget) ; traductions i18n.js (v=20261206-agenda) ; build_home.py à jour.
 - Liens : hub destinations, pages Paris FR/EN (related), agenda Côte d'Azur, sitemap (119 URL), llms.txt.
 - 06/12 (Anthony) : flèches retirées du bouton « Réserver » de la barre du bas (123 pages, toutes langues) et du bouton « Vérifier ma demande » (accueil FR, ru, zh) ; build_translations.py, build_home.py à jour.
+- 06/12 (Anthony) : sous-titre du logo en haut à gauche « Chauffeur privé · Côte d’Azur & Paris » sur toutes les pages (FR, EN, IT, ES, RU, ZH ; les pages Paris gardent « Paris & Côte d’Azur ») ; i18n.js (v=20261206-logo), convert_pages.py, build_home.py et new_pages.py à jour.

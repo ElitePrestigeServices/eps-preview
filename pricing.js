@@ -18,15 +18,15 @@
     'auron|cannes': { 'Business Class': 310, 'Business Van': 360, 'First Class': 450 }
   };
   // 05/12/2026 : Paris et Île-de-France (courses confiées à des chauffeurs partenaires). Repères marché relevés le 04/12/2026 :
-  // CDG → Paris ≈ 87-90 € en berline et 136-147 € en van. First Class ≈ Business + 40 %. Pas de majoration salons (Côte d'Azur) à Paris.
+  // CDG → Paris ≈ 87-90 € en berline et 136-147 € en van. First Class ≈ Van + 25 % (comme sur la Côte d'Azur : la Classe S reste au-dessus du van). Pas de majoration salons (Côte d'Azur) à Paris.
   const parisFares = {
-    'paris|paris-cdg': { 'Business Class': 95, 'Business Van': 145, 'First Class': 135 },
-    'paris|paris-orly': { 'Business Class': 75, 'Business Van': 115, 'First Class': 110 },
-    'paris-cdg|paris-orly': { 'Business Class': 110, 'Business Van': 160, 'First Class': 155 },
-    'paris|paris-le-bourget': { 'Business Class': 80, 'Business Van': 120, 'First Class': 115 },
-    'paris|paris-gare': { 'Business Class': 60, 'Business Van': 90, 'First Class': 85 },
-    'disneyland|paris': { 'Business Class': 110, 'Business Van': 160, 'First Class': 155 },
-    'paris|versailles': { 'Business Class': 90, 'Business Van': 130, 'First Class': 125 }
+    'paris|paris-cdg': { 'Business Class': 95, 'Business Van': 145, 'First Class': 180 },
+    'paris|paris-orly': { 'Business Class': 75, 'Business Van': 115, 'First Class': 145 },
+    'paris-cdg|paris-orly': { 'Business Class': 110, 'Business Van': 160, 'First Class': 200 },
+    'paris|paris-le-bourget': { 'Business Class': 80, 'Business Van': 120, 'First Class': 150 },
+    'paris|paris-gare': { 'Business Class': 60, 'Business Van': 90, 'First Class': 115 },
+    'disneyland|paris': { 'Business Class': 110, 'Business Van': 160, 'First Class': 200 },
+    'paris|versailles': { 'Business Class': 90, 'Business Van': 130, 'First Class': 165 }
   };
   Object.assign(fares, parisFares);
   // Forfait « journée ski » : aller le matin + retour le soir le même jour, même véhicule (≈ 1,6 × l'aller simple).

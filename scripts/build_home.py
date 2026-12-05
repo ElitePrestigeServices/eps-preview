@@ -22,7 +22,8 @@ agenda=[('agenda-evenements-cote-dazur/#cannes','Cannes',[('Mars','MIPIM'),('Mai
  ('agenda-evenements-cote-dazur/#saint-tropez','Saint-Tropez',[('Mai','Les Bravades'),('Été','Concerts'),('Sept. / oct.','Les Voiles')]),
  ('agenda-evenements-cote-dazur/#antibes','Antibes',[('Printemps','Antibes Art Fair'),('Juillet','Jazz à Juan'),('Été','Concerts et festivals')]),
  ('chauffeur-evenements-nice/','Nice',[('Février','Carnaval de Nice'),('Juin','IRONMAN'),('Juillet','Nice Jazz Fest')]),
- ('chauffeur-prive-frejus-saint-raphael/','Fréjus & Saint-Raphaël',[('Été','Festivals & concerts'),('Septembre','Festival de l’Air'),('Octobre','Roc d’Azur')])]
+ ('chauffeur-prive-frejus-saint-raphael/','Fréjus & Saint-Raphaël',[('Été','Festivals & concerts'),('Septembre','Festival de l’Air'),('Octobre','Roc d’Azur')]),
+ ('agenda-evenements-paris/','Paris',[('Janv. / mars','Fashion Week'),('Mai / juin','Roland-Garros'),('Juin 2027','Salon du Bourget')])]
 A=''.join(f'<a href="{u}"><h3>{n}</h3><dl>{"".join(f"<dt>{m}</dt><dd>{e}</dd>" for m,e in ev)}</dl><span class="more">Voir les événements</span></a>' for u,n,ev in agenda)
 cta2=cta.replace('href="#reservation"','href="#reservation"')
 html=f'''<!doctype html>
@@ -110,7 +111,7 @@ html=f'''<!doctype html>
 </div></div></section>
 
 <section class="sec" id="agenda" aria-labelledby="agenda-t" style="padding-top:0"><div class="wrap">
-  <div class="sec-head"><div><h2 id="agenda-t">Événements de la Côte d’Azur</h2><p class="lead">Les grands rendez-vous de la Riviera et leurs mois habituels. Réservez tôt : les chauffeurs partent vite.</p></div><a class="btn btn-line" href="agenda-evenements-cote-dazur/">Voir l’agenda complet</a></div>
+  <div class="sec-head"><div><h2 id="agenda-t">Événements de la Côte d’Azur et de Paris</h2><p class="lead">Les grands rendez-vous de la Riviera et leurs mois habituels. Réservez tôt : les chauffeurs partent vite.</p></div><a class="btn btn-line" href="agenda-evenements-cote-dazur/">Voir l’agenda complet</a></div>
   <div class="agenda">{A}</div>
   <p class="small-note">Mois indicatifs : vérifiez le calendrier officiel de chaque édition.</p>
   <p class="small-note" style="margin-top:6px">Sorties, visites et bonnes adresses : <a href="https://clicandsite.fr/cote-d-azur/" data-href-intl="https://clicandsite.com/french-riviera/" style="color:var(--gold)">le guide de notre partenaire officiel Clic&amp;Site →</a></p>

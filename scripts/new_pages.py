@@ -42,7 +42,7 @@ def build(p):
         en_href = f"/{p['slug']}/" if p["lang"] == "en" else f"/{p['alt']}/"
         body.append(f'<nav class="lang"><a href="{fr_href}">FR</a><a href="{en_href}">EN</a></nav>')
     body.append(f'<p class="eyebrow">{esc(p["eyebrow"])}</p><h1>{esc(p["h1"])}</h1><p class="intro">{p["intro"]}</p>')
-    body.append(f'<a class="cta" href="{book}">{esc(p["cta"])}</a>')
+    body.append(f'<a class="cta" href="{p.get("cta_href", book)}">{esc(p["cta"])}</a>')
     for h2, content in p["sections"]:
         body.append(f"<section><h2>{esc(h2)}</h2>{content}</section>")
     faq_title = "Questions fréquentes" if p["lang"] == "fr" else "Frequently asked questions"
@@ -58,8 +58,8 @@ def build(p):
     main = '<main class="page">' + "".join(body) + page_cta + "</main>"
     out = head + "</head>" + pre_main + main + post_main
     # texte WhatsApp propre à la page
-    wa = urllib.parse.quote(p["wa"], safe="")
-    out = re.sub(r'(https://wa\.me/33745495321\?text=)[^"]*', lambda m: m.group(1) + wa_prefix(p["lang"]) + wa, out)
+    wa = urllib.parse.quote(p["wa_text"], safe="") if p.get("wa_text") else wa_prefix(p["lang"]) + urllib.parse.quote(p["wa"], safe="")
+    out = re.sub(r'(https://wa\.me/33745495321\?text=)[^"]*', lambda m: m.group(1) + wa, out)
     os.makedirs(p["slug"], exist_ok=True)
     open(os.path.join(p["slug"], "index.html"), "w", encoding="utf-8").write(out)
     return p["slug"]

@@ -27,7 +27,7 @@ LANG = {
     "zh": {"home": "首页", "aria": "首页", "faq": ["常见问题", "FAQ"]},
 }
 # Pages françaises rangées sous /destinations/ (hub). Les autres pages FR sont directement sous l'accueil.
-NO_HUB_FR = {"destinations", "agenda-evenements-cote-dazur", "a-propos"}
+NO_HUB_FR = {"destinations", "agenda-evenements-cote-dazur", "a-propos", "devenir-chauffeur-partenaire"}
 
 
 def text(s):

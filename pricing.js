@@ -22,10 +22,10 @@
   const parisFares = {
     'paris|paris-cdg': { 'Business Class': 95, 'Business Van': 145, 'First Class': 180 },
     'paris|paris-orly': { 'Business Class': 75, 'Business Van': 115, 'First Class': 145 },
-    'paris-cdg|paris-orly': { 'Business Class': 110, 'Business Van': 160, 'First Class': 200 },
+    'paris-cdg|paris-orly': { 'Business Class': 125, 'Business Van': 175, 'First Class': 220 },
     'paris|paris-le-bourget': { 'Business Class': 80, 'Business Van': 120, 'First Class': 150 },
-    'paris|paris-gare': { 'Business Class': 60, 'Business Van': 90, 'First Class': 115 },
-    'disneyland|paris': { 'Business Class': 110, 'Business Van': 160, 'First Class': 200 },
+    'paris|paris-gare': { 'Business Class': 70, 'Business Van': 100, 'First Class': 125 },
+    'disneyland|paris': { 'Business Class': 120, 'Business Van': 170, 'First Class': 215 },
     'paris|versailles': { 'Business Class': 90, 'Business Van': 130, 'First Class': 165 }
   };
   Object.assign(fares, parisFares);

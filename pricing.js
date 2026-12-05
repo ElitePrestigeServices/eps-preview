@@ -17,6 +17,18 @@
     'cannes|isola-2000': { 'Business Class': 310, 'Business Van': 360, 'First Class': 450 },
     'auron|cannes': { 'Business Class': 310, 'Business Van': 360, 'First Class': 450 }
   };
+  // 05/12/2026 : Paris et Île-de-France (courses confiées à des chauffeurs partenaires). Repères marché relevés le 04/12/2026 :
+  // CDG → Paris ≈ 87-90 € en berline et 136-147 € en van. First Class ≈ Business + 40 %. Pas de majoration salons (Côte d'Azur) à Paris.
+  const parisFares = {
+    'paris|paris-cdg': { 'Business Class': 95, 'Business Van': 145, 'First Class': 135 },
+    'paris|paris-orly': { 'Business Class': 75, 'Business Van': 115, 'First Class': 110 },
+    'paris-cdg|paris-orly': { 'Business Class': 110, 'Business Van': 160, 'First Class': 155 },
+    'paris|paris-le-bourget': { 'Business Class': 80, 'Business Van': 120, 'First Class': 115 },
+    'paris|paris-gare': { 'Business Class': 60, 'Business Van': 90, 'First Class': 85 },
+    'disneyland|paris': { 'Business Class': 110, 'Business Van': 160, 'First Class': 155 },
+    'paris|versailles': { 'Business Class': 90, 'Business Van': 130, 'First Class': 125 }
+  };
+  Object.assign(fares, parisFares);
   // Forfait « journée ski » : aller le matin + retour le soir le même jour, même véhicule (≈ 1,6 × l'aller simple).
   const skiDayFares = {
     'isola-2000|nice': { 'Business Class': 400, 'Business Van': 460, 'First Class': 580 },
@@ -102,6 +114,16 @@
     if (/\bcannes\b/.test(v) && !/\b(?:mandelieu|bocca|cannet|super cannes|aeroport|airport|aerodrome)\b/.test(v)) return 'cannes-centre';
     if (/\bmonaco\b|\bmonte carlo\b/.test(v) && !/\b(?:aeroport|airport|heliport)\b/.test(v)) return 'monaco';
     if (/\b(?:saint|st) tropez\b/.test(v)) return 'saint-tropez';
+    // Une rue « de Paris » dans une autre ville (avenue de Paris, Nice) n'est pas Paris.
+    const otherCity = /\b(?:nice|antibes|menton|grasse|cagnes|vence|frejus|marseille|toulon|lyon|bordeaux|lille|vincennes)\b/.test(v.replace(/\bgare de lyon\b/g, ''));
+    if (otherCity && !/\b(?:cdg|roissy|charles de gaulle|orly|bourget)\b/.test(v)) return null;
+    if (/\b(?:cdg|roissy|charles de gaulle)\b/.test(v)) return 'paris-cdg';
+    if (/\borly\b/.test(v)) return 'paris-orly';
+    if (/\bbourget\b/.test(v)) return 'paris-le-bourget';
+    if (/\bdisney|\bmarne la vallee\b|\bchessy\b/.test(v)) return 'disneyland';
+    if (/\bversailles\b/.test(v)) return 'versailles';
+    if (/\bparis\b/.test(v) && /\bgare (?:de lyon|du nord|de l est|montparnasse|saint lazare|d austerlitz|de bercy)\b/.test(v)) return 'paris-gare';
+    if (/\bparis\b/.test(v) || /\bgare (?:du nord|de l est|montparnasse|saint lazare|d austerlitz)\b/.test(v)) return 'paris';
     if (/\bisola\b/.test(v)) return 'isola-2000';
     if (/\bauron\b/.test(v)) return 'auron';
     return null;
@@ -135,7 +157,19 @@
       'isola-2000|nice-airport': 'isola-2000|nice',
       'auron|nice-airport': 'auron|nice',
       'cannes-centre|isola-2000': 'cannes|isola-2000',
-      'auron|cannes-centre': 'auron|cannes'
+      'auron|cannes-centre': 'auron|cannes',
+      'paris|paris-cdg': 'paris|paris-cdg',
+      'paris-cdg|paris-gare': 'paris|paris-cdg',
+      'paris|paris-orly': 'paris|paris-orly',
+      'paris-gare|paris-orly': 'paris|paris-orly',
+      'paris-cdg|paris-orly': 'paris-cdg|paris-orly',
+      'paris|paris-le-bourget': 'paris|paris-le-bourget',
+      'paris-gare|paris-le-bourget': 'paris|paris-le-bourget',
+      'paris|paris-gare': 'paris|paris-gare',
+      'disneyland|paris': 'disneyland|paris',
+      'disneyland|paris-gare': 'disneyland|paris',
+      'paris|versailles': 'paris|versailles',
+      'paris-gare|versailles': 'paris|versailles'
     };
     // Electric Class : tarif Business Class (EQE) ; l'EQS est confirmé au tarif First dans le devis.
     const table = request.skiDay && skiDayFares[routes[pair]] ? skiDayFares : fares;
@@ -150,7 +184,8 @@
       const amount = discount ? Math.round(base * (1 - discount / 100) / 5) * 5 : base;
       return { amount, base, event: null, urgency: 0, percent: 0, partner: partner.name, discount, indicative: true };
     }
-    const event = events.filter(item => request.date >= item.start && request.date <= item.end)
+    const isParis = Object.prototype.hasOwnProperty.call(parisFares, routes[pair]);
+    const event = isParis ? null : events.filter(item => request.date >= item.start && request.date <= item.end)
       .sort((a, b) => b.percent - a.percent)[0];
     const urgency = hours <= 6 ? 30 : hours <= 24 ? 20 : hours <= 48 ? 10 : 0;
     const percent = Math.max(event?.percent || 0, urgency);
@@ -158,5 +193,5 @@
     return { amount: Math.ceil(base * (1 + percent / 100) / 5) * 5,
       base, event: applied?.name || null, season: applied?.kind === 'saison', urgency, percent, indicative: true };
   };
-  Object.defineProperty(window, 'epsPricingConfig', { get: () => ({ fares, skiDayFares, events, airportReferences }) });
+  Object.defineProperty(window, 'epsPricingConfig', { get: () => ({ fares, parisFares, skiDayFares, events, airportReferences }) });
 })();

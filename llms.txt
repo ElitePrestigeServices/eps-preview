@@ -5,7 +5,7 @@
 Informations clés :
 - Société : Elite Prestige Services, EURL immatriculée en France, exploitant VTC, fondée en 2024
 - Basée à : Cannes, Alpes-Maritimes (06), France
-- Zone desservie : Cannes, Nice, aéroport Nice Côte d'Azur (terminaux 1 et 2), Monaco, Antibes, Juan-les-Pins, Mougins, Grasse, Èze, Menton, Saint-Jean-Cap-Ferrat, Villefranche-sur-Mer, Saint-Tropez, Fréjus, Saint-Raphaël
+- Zone desservie : Cannes, Nice, aéroport Nice Côte d'Azur (terminaux 1 et 2), Monaco, Antibes, Juan-les-Pins, Mougins, Grasse, Èze, Menton, Saint-Jean-Cap-Ferrat, Villefranche-sur-Mer, Saint-Tropez, Fréjus, Saint-Raphaël ; Paris et Île-de-France avec des chauffeurs partenaires
 - Véhicule : Mercedes Classe V récent, jusqu'à 7 passagers, grand volume de bagages, Wi-Fi et chargeurs, eau offerte
 - Services : transferts aéroport avec suivi du vol et accueil pancarte, transferts gare et port, mise à disposition à l'heure ou à la journée, excursions, mariages, congrès et salons (Palais des Festivals), grands événements (Festival de Cannes, Cannes Lions, MIPIM, Grand Prix de Monaco, Monaco Yacht Show, Carnaval de Nice)
 - Disponibilité : 24h/24, 7j/7, sur réservation
@@ -27,6 +27,7 @@ Informations clés :
 - [Chauffeur privé à Antibes](https://www.elite-prestige-services.fr/chauffeur-prive-antibes/): Antibes et Juan-les-Pins
 - [Chauffeur privé à Sophia Antipolis](https://www.elite-prestige-services.fr/chauffeur-prive-sophia-antipolis/): rendez-vous d'affaires et séminaires à la technopole
 - [Chauffeur privé à Grasse](https://www.elite-prestige-services.fr/chauffeur-prive-grasse/): parfumeries et Pays de Grasse
+- [Chauffeur privé à Paris](https://www.elite-prestige-services.fr/chauffeur-prive-paris/): aéroports CDG, Orly, Le Bourget, gares, Disneyland, Versailles (chauffeurs partenaires)
 - [Accueil VIP à l'aéroport de Nice](https://www.elite-prestige-services.fr/accueil-vip-aeroport-nice/): chauffeur dans le hall et service VIP de l'aéroport
 - [Mise à disposition avec chauffeur](https://www.elite-prestige-services.fr/location-voiture-avec-chauffeur-cote-dazur/): location de voiture avec chauffeur à l'heure ou à la journée
 - [Chauffeur pour mariage](https://www.elite-prestige-services.fr/chauffeur-prive-mariage-cote-dazur/): mariages sur la Côte d'Azur

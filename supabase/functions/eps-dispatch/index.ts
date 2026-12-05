@@ -1,6 +1,9 @@
 // Dispatch EPS v1 (04/12/2026)
 // POST {action:'notify', reservation_id}  — admin connecté : envoie l'offre par e-mail aux partenaires choisis
 // POST {action:'accept', token}           — public : le premier partenaire qui clique obtient la course
+// Courses partagées dans un groupe WhatsApp (06/12/2026) :
+// group_create (admin) · group_view / group_apply (public, lien du groupe) · group_confirm / group_reject (admin)
+// invoice_view / invoice_upload (public, lien personnel du chauffeur) · group_paid (admin)
 const url = Deno.env.get('SUPABASE_URL') || '', service = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || '', resend = Deno.env.get('RESEND_API_KEY') || '';
 const ADMIN_TO = Deno.env.get('EPS_TO_EMAIL') || 'contact@elite-prestige-services.fr';
 const FROM = 'Elite Prestige Services <contact@elite-prestige-services.fr>';
@@ -33,7 +36,11 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
   if (req.method !== 'POST') return json({ error: 'Méthode non autorisée' }, 405);
   if (!url || !service || !resend) return json({ error: 'Configuration incomplète' }, 503);
-  let body: any; try { body = await req.json(); } catch { return json({ error: 'Requête invalide' }, 400); }
+  let body: any, form: FormData | null = null;
+  try {
+    if ((req.headers.get('content-type') || '').includes('multipart/form-data')) { form = await req.formData(); body = Object.fromEntries([...form.entries()].filter(([, v]) => typeof v === 'string')); }
+    else body = await req.json();
+  } catch { return json({ error: 'Requête invalide' }, 400); }
 
   if (body?.action === 'notify') {
     const auth = req.headers.get('authorization') || '';
@@ -94,5 +101,175 @@ Deno.serve(async (req) => {
     }
     return json({ result, ride: summary });
   }
+  // ================= Courses partagées dans un groupe (06/12/2026) =================
+  const rnd = () => Array.from(crypto.getRandomValues(new Uint8Array(32)), x => x.toString(16).padStart(2, '0')).join('');
+  const isAdmin = async () => {
+    const auth = req.headers.get('authorization') || '';
+    if (!auth.startsWith('Bearer ')) return false;
+    const a = await fetch(url + '/rest/v1/rpc/eps_is_admin', { method: 'POST', headers: { apikey: service, Authorization: auth, 'Content-Type': 'application/json' }, body: '{}' });
+    return a.ok && (await a.json()) === true;
+  };
+  const one = async (path: string) => { const r = await rest(path); if (!r.ok) return null; const [x] = await r.json(); return x || null; };
+  const patch = (path: string, v: unknown) => rest(path, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(v) });
+  const RES = 'id,reference,status,departure,destination,date,time,vehicle,passengers,luggage,flight_number,notes,customer_name,customer_phone';
+  const publicRide = (r: any, o: any) => ({ departure: r.departure, destination: r.destination, date: r.date, time: String(r.time || '').slice(0, 5), vehicle: r.vehicle,
+    passengers: r.passengers, luggage: r.luggage, flight: r.flight_number ? 'oui' : '', reference: r.reference, pay_cents: o.amount_cents });
+  const OK_MIME = ['application/pdf', 'image/jpeg', 'image/png'];
+  async function store(bucket: string, path: string, f: File) {
+    const r = await fetch(url + '/storage/v1/object/' + bucket + '/' + path, { method: 'POST', headers: { apikey: service, Authorization: 'Bearer ' + service, 'Content-Type': f.type, 'x-upsert': 'false' }, body: f });
+    if (!r.ok) { console.error('store', bucket, r.status, (await r.text()).slice(0, 200)); return false; }
+    return true;
+  }
+  const fileOf = (k: string) => { const f = form?.get(k); return f && typeof f !== 'string' && (f as File).size > 0 ? f as File : null; };
+  const badFile = (f: File | null) => !!f && (!OK_MIME.includes(f.type) || f.size > 10 * 1024 * 1024);
+  const safe = (n: string) => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w.\-]+/g, '_').slice(-60);
+  const extOf = (f: File) => f.type === 'application/pdf' ? 'pdf' : f.type === 'image/png' ? 'png' : 'jpg';
+
+  if (body?.action === 'group_create') {
+    if (!await isAdmin()) return json({ error: 'Accès administrateur refusé' }, 403);
+    const id = String(body.reservation_id || ''); if (!/^[0-9a-f-]{36}$/i.test(id)) return json({ error: 'Réservation invalide' }, 400);
+    const cents = Math.round(Number(body.amount_cents)); if (!Number.isInteger(cents) || cents < 100) return json({ error: 'Rémunération invalide' }, 400);
+    const r = await one('eps_reservations?select=' + RES + '&id=eq.' + id);
+    if (!r || r.status !== 'confirmée') return json({ error: 'La réservation doit être confirmée.' }, 409);
+    const m = await one('eps_chauffeur_missions?select=status,chauffeur_email&reservation_id=eq.' + id);
+    if (m && (m.status !== 'proposée' || m.chauffeur_email)) return json({ error: 'Course déjà attribuée ou en validation.' }, 409);
+    await patch('eps_group_offers?reservation_id=eq.' + id + '&status=eq.ouverte', { status: 'fermée' });
+    const token = rnd();
+    const ins = await rest('eps_group_offers', { method: 'POST', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ reservation_id: id, token_hash: await sha(token), amount_cents: cents }) });
+    if (!ins.ok) { console.error('group_create', ins.status, await ins.text()); return json({ error: 'Création impossible' }, 500); }
+    if (!m) {
+      await rest('eps_chauffeur_missions', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ reservation_id: id, status: 'proposée' }) });
+      await rest('eps_chauffeur_offer_prices', { method: 'POST', headers: { Prefer: 'return=minimal,resolution=merge-duplicates' }, body: JSON.stringify({ reservation_id: id, amount_cents: cents }) });
+    }
+    const link = SITE + '/chauffeur/course/?t=' + token;
+    const message = ['🚘 COURSE DISPO — ' + day(r.date) + ' à ' + String(r.time || '').slice(0, 5),
+      '📍 ' + r.departure + ' → ' + r.destination, '🚐 ' + r.vehicle + ' · ' + (r.passengers || '?') + ' pax · ' + (r.luggage || '?') + ' bagages',
+      '💶 ' + eur(cents) + ' HT pour le chauffeur', '', 'Le premier qui prend la course par le lien l’a (carte VTC + assurance demandées) :', link].join('\n');
+    return json({ link, message });
+  }
+
+  if (body?.action === 'group_view' || body?.action === 'group_apply') {
+    const token = String(body.token || ''); if (!/^[a-f0-9]{64}$/.test(token)) return json({ result: 'lien invalide' });
+    const o = await one('eps_group_offers?select=id,reservation_id,amount_cents,status&token_hash=eq.' + await sha(token));
+    if (!o) return json({ result: 'lien invalide' });
+    const r = await one('eps_reservations?select=' + RES + '&id=eq.' + o.reservation_id);
+    if (!r) return json({ result: 'lien invalide' });
+    const rp = publicRide(r, o);
+    const open = o.status === 'ouverte' && r.status === 'confirmée';
+    if (body.action === 'group_view') return json({ result: open ? 'ouverte' : 'prise', ride: rp });
+    if (!open) return json({ result: 'prise', ride: rp });
+    // ---- candidature
+    const v = (k: string, max = 120) => String(body[k] || '').trim().slice(0, max);
+    const c = { first_name: v('first_name', 60), last_name: v('last_name', 60), email: v('email', 160).toLowerCase(), phone: v('phone', 30), company: v('company', 120),
+      siret: v('siret', 20).replace(/\s/g, ''), revtc: v('revtc', 40), vehicle: v('vehicle', 120), plate: v('plate', 15).toUpperCase(), vat_registered: body.vat === 'true', certify: body.certify === 'true' };
+    if (!c.first_name || !c.last_name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.email) || c.phone.replace(/\D/g, '').length < 9 || !c.vehicle)
+      return json({ error: 'Remplis ton nom, ton e-mail, ton téléphone et ton véhicule.' }, 400);
+    if (!/^\d{14}$/.test(c.siret)) return json({ error: 'Le SIRET doit faire 14 chiffres.' }, 400);
+    if (!c.certify) return json({ error: 'Coche la case : carte VTC et assurance à jour.' }, 400);
+    const prof = await one('eps_chauffeur_profiles?select=user_id,status&status=eq.approved&email=ilike.' + encodeURIComponent(c.email));
+    const fv = fileOf('doc_vtc'), fa = fileOf('doc_insurance');
+    if (badFile(fv) || badFile(fa)) return json({ error: 'Documents en PDF, JPG ou PNG, 10 Mo maximum.' }, 400);
+    if (!prof && (!fv || !fa)) return json({ error: 'Ajoute la photo de ta carte VTC et de ton attestation d’assurance.' }, 400);
+    // premier arrivé : on verrouille l'offre avant tout envoi de fichier
+    const lock = await rest('eps_group_offers?id=eq.' + o.id + '&status=eq.ouverte', { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ status: 'en_validation' }) });
+    const locked = lock.ok ? await lock.json() : [];
+    if (!locked.length) return json({ result: 'prise', ride: rp });
+    const mUp = await rest('eps_chauffeur_missions?reservation_id=eq.' + r.id + '&status=eq.proposée&or=(chauffeur_email.is.null,chauffeur_email.eq.)', { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ status: 'en_validation', chauffeur_email: c.email, assigned_at: new Date().toISOString() }) });
+    if (!mUp.ok || !(await mUp.json()).length) { await patch('eps_group_offers?id=eq.' + o.id, { status: 'fermée' }); return json({ result: 'prise', ride: rp }); }
+    const cid = crypto.randomUUID();
+    const paths: Record<string, string | null> = { doc_vtc_path: null, doc_insurance_path: null };
+    for (const [k, f, label] of [['doc_vtc_path', fv, 'carte-vtc'], ['doc_insurance_path', fa, 'assurance']] as [string, File | null, string][]) {
+      if (!f) continue;
+      const path = 'groupe/' + cid + '/' + label + '.' + extOf(f);
+      if (await store('eps-chauffeur-documents', path, f)) paths[k] = path;
+    }
+    if (!prof && (!paths.doc_vtc_path || !paths.doc_insurance_path)) {
+      await patch('eps_group_offers?id=eq.' + o.id, { status: 'ouverte' });
+      await patch('eps_chauffeur_missions?reservation_id=eq.' + r.id, { status: 'proposée', chauffeur_email: '', assigned_at: null });
+      return json({ error: 'L’envoi des documents a échoué, réessaie.' }, 500);
+    }
+    const ins = await rest('eps_group_candidates', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ id: cid, offer_id: o.id, reservation_id: r.id, ...c, registered_driver: !!prof, ...paths }) });
+    if (!ins.ok) {
+      console.error('group_apply', ins.status, await ins.text());
+      await patch('eps_group_offers?id=eq.' + o.id, { status: 'ouverte' });
+      await patch('eps_chauffeur_missions?reservation_id=eq.' + r.id, { status: 'proposée', chauffeur_email: '', assigned_at: null });
+      return json({ error: 'Service indisponible, réessaie.' }, 503);
+    }
+    const who = c.first_name + ' ' + c.last_name + (c.company ? ' (' + c.company + ')' : '');
+    await rest('eps_admin_notifications', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ kind: 'dispatch', source_id: cid, summary: 'Course ' + r.reference + ' prise par ' + who + ' via le groupe : à valider' }) });
+    await mail([ADMIN_TO], 'À valider — ' + r.reference + ' prise par ' + who,
+      ['Course prise via le lien du groupe par ' + who + ' — ' + c.phone + ' — ' + c.email, 'SIRET : ' + c.siret + (c.revtc ? ' · Registre VTC : ' + c.revtc : '') + ' · ' + c.vehicle + (c.plate ? ' ' + c.plate : ''),
+        ...ride(r).map(([k, v]) => k + ' : ' + v), '', 'Vérifie ses documents et confirme dans l’admin (fiche de la course) :', SITE + '/admin/'].join('\n'),
+      shell('Course à valider', [['Chauffeur', who + ' · ' + c.phone], ['SIRET', c.siret + (c.revtc ? ' · REVTC ' + c.revtc : '')], ['Véhicule', c.vehicle + (c.plate ? ' · ' + c.plate : '')], ...ride(r), ['Rémunération', eur(o.amount_cents) + ' HT']],
+        (prof ? 'Chauffeur déjà validé chez toi.' : 'Nouveau chauffeur : vérifie sa carte VTC et son assurance.') + ' Le bon de commande part dès que tu confirmes.', ['Ouvrir l’admin →', SITE + '/admin/']), 'eps-group-admin-' + cid);
+    await mail([c.email], 'Course réservée pour vous — ' + r.reference,
+      ['Bonjour ' + c.first_name + ',', '', 'Merci, la course du ' + day(r.date) + ' (' + r.departure + ' → ' + r.destination + ') vous est réservée.', 'Nous vérifions vos documents et vous envoyons le bon de commande avec les coordonnées du client très vite.', '', 'Elite Prestige Services'].join('\n'),
+      shell('Course réservée', ride(r).slice(0, 3), 'Nous vérifions vos documents. Vous recevez le bon de commande avec les coordonnées du client dès la validation.'), 'eps-group-ack-' + cid);
+    return json({ result: 'reçue', ride: rp });
+  }
+
+  if (body?.action === 'group_confirm' || body?.action === 'group_reject' || body?.action === 'group_paid') {
+    if (!await isAdmin()) return json({ error: 'Accès administrateur refusé' }, 403);
+    const cid = String(body.candidate_id || ''); if (!/^[0-9a-f-]{36}$/i.test(cid)) return json({ error: 'Candidat invalide' }, 400);
+    const c = await one('eps_group_candidates?select=*&id=eq.' + cid); if (!c) return json({ error: 'Candidat introuvable' }, 404);
+    const o = await one('eps_group_offers?select=id,amount_cents,status&id=eq.' + c.offer_id);
+    const r = await one('eps_reservations?select=' + RES + '&id=eq.' + c.reservation_id);
+    if (!o || !r) return json({ error: 'Course introuvable' }, 404);
+    if (body.action === 'group_paid') {
+      if (c.status !== 'confirmé') return json({ error: 'Chauffeur non confirmé' }, 409);
+      await patch('eps_group_candidates?id=eq.' + cid, { paid_at: c.paid_at ? null : new Date().toISOString() });
+      return json({ ok: true, paid: !c.paid_at });
+    }
+    if (c.status !== 'à_valider') return json({ error: 'Déjà traité' }, 409);
+    if (body.action === 'group_reject') {
+      await patch('eps_group_candidates?id=eq.' + cid, { status: 'refusé' });
+      await patch('eps_chauffeur_missions?reservation_id=eq.' + r.id + '&chauffeur_email=eq.' + encodeURIComponent(c.email), { status: 'proposée', chauffeur_email: '', assigned_at: null });
+      await patch('eps_group_offers?id=eq.' + o.id, { status: 'ouverte' });
+      await mail([c.email], 'Course ' + r.reference + ' — non attribuée', 'Bonjour ' + c.first_name + ',\n\nNous ne pouvons pas vous confier cette course, merci pour votre réactivité.\n\nElite Prestige Services',
+        shell('Course non attribuée', ride(r).slice(0, 2), 'Nous ne pouvons pas vous confier cette course. Merci pour votre réactivité, à bientôt.'), 'eps-group-reject-' + cid);
+      return json({ ok: true, reopened: true });
+    }
+    // confirmation : bon de commande + lien personnel pour la facture
+    const token = rnd();
+    await patch('eps_group_candidates?id=eq.' + cid, { status: 'confirmé', confirmed_at: new Date().toISOString(), access_token_hash: await sha(token) });
+    await patch('eps_chauffeur_missions?reservation_id=eq.' + r.id, { status: 'acceptée', chauffeur_email: c.email, accepted_at: new Date().toISOString() });
+    await patch('eps_group_offers?id=eq.' + o.id, { status: 'attribuée' });
+    const link = SITE + '/chauffeur/facture/?t=' + token;
+    const pay = eur(o.amount_cents) + ' HT' + (c.vat_registered ? ' + TVA' : '');
+    const rows: [string, string][] = [['Bon de commande', r.reference], ...ride(r).filter(([k]) => k !== 'Référence'), ['Client', (r.customer_name || '') + ' · ' + (r.customer_phone || '')],
+      ...(r.notes ? [['Notes', r.notes] as [string, string]] : []), ['Rémunération', pay], ['Donneur d’ordre', 'Elite Prestige Services · contact@elite-prestige-services.fr']];
+    const err = await mail([c.email], 'Bon de commande — ' + r.reference + ' — ' + day(r.date),
+      ['Bonjour ' + c.first_name + ',', '', 'La course est à vous. Bon de commande :', ...rows.map(([k, v]) => k + ' : ' + v), '',
+        'Accueil du client à votre nom, à l’heure, tenue et véhicule impeccables. Gardez ce bon de commande à bord (réservation préalable).',
+        'Après la course, envoyez votre facture à Elite Prestige Services par ce lien :', link, '', 'Elite Prestige Services'].join('\n'),
+      shell('Bon de commande', rows, 'La course est à vous. Accueil du client à votre nom, à l’heure, tenue et véhicule impeccables. Gardez ce bon de commande à bord : il prouve la réservation préalable. Après la course, envoyez votre facture à Elite Prestige Services par le bouton ci-dessous.', ['Envoyer ma facture →', link]), 'eps-group-bon-' + cid);
+    return json({ ok: true, mailed: !err, error: err || undefined });
+  }
+
+  if (body?.action === 'invoice_view' || body?.action === 'invoice_upload') {
+    const token = String(body.token || ''); if (!/^[a-f0-9]{64}$/.test(token)) return json({ result: 'lien invalide' });
+    const c = await one('eps_group_candidates?select=id,offer_id,reservation_id,first_name,last_name,company,email,status,invoice_at,paid_at&access_token_hash=eq.' + await sha(token));
+    if (!c || c.status !== 'confirmé') return json({ result: 'lien invalide' });
+    const o = await one('eps_group_offers?select=amount_cents&id=eq.' + c.offer_id);
+    const r = await one('eps_reservations?select=' + RES + '&id=eq.' + c.reservation_id);
+    if (!o || !r) return json({ result: 'lien invalide' });
+    const info = { ...publicRide(r, o), invoice_at: c.invoice_at, paid_at: c.paid_at, name: c.first_name };
+    if (body.action === 'invoice_view') return json({ result: 'ok', ride: info });
+    const f = fileOf('invoice'); if (!f || badFile(f)) return json({ error: 'Facture en PDF, JPG ou PNG, 10 Mo maximum.' }, 400);
+    const amount = Math.round(Number(String(body.amount || '').replace(',', '.')) * 100);
+    if (!Number.isInteger(amount) || amount < 100) return json({ error: 'Indique le montant TTC de ta facture.' }, 400);
+    const stamp = new Date().toISOString().slice(0, 10);
+    const path = 'groupe/' + c.id + '/' + Date.now() + '-facture.' + extOf(f);
+    if (!await store('eps-chauffeur-factures', path, f)) return json({ error: 'Envoi impossible, réessaie.' }, 500);
+    // copie dans la compta (Mes achats) : Claude la lit et saisit la ligne
+    await store('eps-compta', 'docs/achats/' + stamp + '-facture-chauffeur-' + safe(r.reference) + '-' + safe(c.last_name) + '-' + String(Date.now()).slice(-6) + '.' + extOf(f), f);
+    await patch('eps_group_candidates?id=eq.' + c.id, { invoice_path: path, invoice_filename: safe(f.name || 'facture'), invoice_amount_cents: amount, invoice_at: new Date().toISOString() });
+    const who = c.first_name + ' ' + c.last_name + (c.company ? ' (' + c.company + ')' : '');
+    await mail([ADMIN_TO], 'Facture reçue — ' + r.reference + ' — ' + who + ' — ' + eur(amount) + ' TTC',
+      ['Facture de ' + who + ' pour la course ' + r.reference + ' : ' + eur(amount) + ' TTC (prévu ' + eur(o.amount_cents) + ' HT).', 'Elle est dans l’admin (fiche de la course) et dans Compta → Mes achats.', SITE + '/admin/'].join('\n'),
+      shell('Facture chauffeur reçue', [['Chauffeur', who], ['Course', r.reference + ' · ' + day(r.date)], ['Montant facturé', eur(amount) + ' TTC'], ['Prévu', eur(o.amount_cents) + ' HT']], 'La facture est rangée dans Compta → Mes achats. Marque-la « Payée » dans la fiche de la course après ton virement.', ['Ouvrir l’admin →', SITE + '/admin/']), 'eps-group-invoice-' + c.id + '-' + stamp);
+    return json({ result: 'reçue' });
+  }
+
   return json({ error: 'Action inconnue' }, 400);
 });

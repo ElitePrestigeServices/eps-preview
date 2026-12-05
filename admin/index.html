@@ -711,8 +711,10 @@ function openCourse(id) {
       h('div', { class: 'btns' }, send, h('button', { class: 'btn quiet', onclick: () => saveDraft(b, amount, note).then(ok => ok && toast('Devis enregistré, pas encore envoyé.')) }, 'Enregistrer sans envoyer')),
       h('p', { class: 'hint' }, 'Le client reçoit un e-mail depuis contact@elite-prestige-services.fr avec son lien de paiement sécurisé.')));
   }
-  if (b.status === 'confirmée' && !mission) body.append(h('div', { class: 'card' }, h('h3', {}, 'Chauffeur'), h('p', { class: 'hint', style: 'margin:0 0 4px' }, 'Tu fais la course toi-même ou tu la proposes à un chauffeur validé.'),
-    h('div', { class: 'btns' }, h('button', { class: 'btn quiet', onclick: () => openDispatch(b) }, 'Envoyer aux partenaires'))));
+  const openMission = !mission || (mission.status === 'proposée' && !mission.chauffeur_email);
+  if (b.status === 'confirmée' && openMission) body.append(h('div', { class: 'card' }, h('h3', {}, 'Chauffeur'), h('p', { class: 'hint', style: 'margin:0 0 4px' }, 'Tu fais la course toi-même, tu la proposes à tes chauffeurs validés, ou tu la partages dans un groupe WhatsApp.'),
+    h('div', { class: 'btns' }, !mission ? h('button', { class: 'btn quiet', onclick: () => openDispatch(b) }, 'Envoyer aux partenaires') : null, h('button', { class: 'btn quiet', onclick: () => openGroupLink(b) }, 'Lien pour un groupe WhatsApp'))));
+  if (b.status === 'confirmée' || mission) body.append(groupCard(b));
   const bon = S.orders.find(o => o.reservation_id === b.id && !o.cancelled_at);
   body.append(h('div', { class: 'card' }, h('h3', {}, 'Bon de commande'),
     h('p', { class: 'hint', style: 'margin:0 0 4px' }, bon ? bon.number + ', établi le ' + fmtStamp(bon.booked_at) + '.' : 'À établir avant la prise en charge : c’est ta preuve de réservation préalable en cas de contrôle.'),
@@ -1120,9 +1122,9 @@ function renderDrivers(v) {
     right.append(h('h2', {}, 'Courses proposées'));
     const l3 = h('div', { class: 'list' });
     S.missions.forEach(m => { const b = S.res.find(x => x.id === m.reservation_id);
-      l3.append(h('div', { class: 'row static' }, h('span', { class: 'dot ' + (m.status === 'acceptée' ? 'ok' : 'wait') }),
-        h('span', { class: 'main' }, h('div', { class: 't' }, b ? shortPlace(b.departure) + ' – ' + shortPlace(b.destination) : (b?.reference || 'Course')), h('div', { class: 's' }, m.chauffeur_email || 'En attente d’un chauffeur')),
-        h('span', { class: 'end' }, h('b', {}, m.status), b ? fmtDay(b.date) : ''))); });
+      l3.append(h(b ? 'button' : 'div', { class: 'row' + (b ? '' : ' static'), onclick: b ? () => openCourse(b.id) : null }, h('span', { class: 'dot ' + (m.status === 'acceptée' ? 'ok' : m.status === 'en_validation' ? 'alert' : 'wait') }),
+        h('span', { class: 'main' }, h('div', { class: 't' }, b ? shortPlace(b.departure) + ' – ' + shortPlace(b.destination) : 'Course'), h('div', { class: 's' }, m.chauffeur_email || 'En attente d’un chauffeur')),
+        h('span', { class: 'end' }, h('b', {}, m.status === 'en_validation' ? 'à valider' : m.status), b ? fmtDay(b.date) : ''), b ? chev() : null)); });
     right.append(l3);
   }
   v.append(h('div', { class: 'grid-desk' }, left, right));
@@ -1205,6 +1207,91 @@ async function openDispatch(b) {
   } }, 'Envoyer aux partenaires');
   body.append(list, h('div', { class: 'card' }, fld('Rémunération du partenaire (€ HT)', price, 'Proposée : prix client HT moins 25 €. Modifiable.'), margin, send),
     h('p', { class: 'hint' }, 'Chaque partenaire reçoit un e-mail avec un bouton « Accepter ». Le premier qui accepte obtient la course ; tu es prévenu par e-mail et dans les notifications.'));
+}
+
+/* ================= Courses partagées dans un groupe WhatsApp (06/12/2026) =================
+   Lien public sans infos client → le premier chauffeur qui remplit (carte VTC + assurance) réserve la course,
+   Anthony vérifie puis confirme → bon de commande par e-mail → facture déposée par le chauffeur → « Payé ». */
+async function groupFn(payload) {
+  const r = await fetch(SB + '/functions/v1/eps-dispatch', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + await token() }, body: JSON.stringify(payload) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok || d.error) throw new Error(d.error || ('Erreur ' + r.status));
+  return d;
+}
+async function openGroupLink(b) {
+  const body = h('div', {}, h('p', { class: 'hint' }, 'Calcul de la rémunération…'));
+  openSheet('Lien pour un groupe', body);
+  const sg = await db.rpc('eps_dispatch_suggestion', { p_reservation: b.id }); const s = sg.data?.[0] || {};
+  const price = h('input', { type: 'number', min: '1', step: '1', inputmode: 'decimal', value: s.suggested_ht_cents ? String(s.suggested_ht_cents / 100) : '' });
+  const margin = h('p', { class: 'hint', style: 'margin:6px 0 0' });
+  const upd = () => { const c = Math.round(Number(price.value) * 100); margin.textContent = s.client_ht_cents && c ? 'Marge EPS : ' + eur(s.client_ht_cents - c) + ' HT.' : ''; };
+  price.oninput = upd; upd();
+  const go = h('button', { class: 'btn primary', onclick: async () => {
+    const cents = Math.round(Number(price.value) * 100);
+    if (!Number.isInteger(cents) || cents < 100) return toast('Indique la rémunération du chauffeur.', true);
+    go.disabled = true;
+    try {
+      const d = await groupFn({ action: 'group_create', reservation_id: b.id, amount_cents: cents });
+      closeSheet(); await loadDrivers(); render();
+      openShareLink('Message pour le groupe', d.link, d.message);
+    } catch (e) { go.disabled = false; toast(e.message, true); }
+  } }, 'Créer le message pour le groupe');
+  body.replaceChildren(
+    h('div', { class: 'card' }, h('dl', { class: 'kv' }, h('dt', {}, 'Course'), h('dd', {}, shortPlace(b.departure) + ' – ' + shortPlace(b.destination)), h('dt', {}, 'Quand'), h('dd', {}, fmtDay(b.date) + ' à ' + (b.time || '').slice(0, 5)), h('dt', {}, 'Véhicule'), h('dd', {}, b.vehicle),
+      h('dt', {}, 'Prix client'), h('dd', {}, s.client_ttc_cents ? eur(s.client_ttc_cents) + ' TTC (' + eur(s.client_ht_cents) + ' HT)' : 'inconnu'))),
+    h('div', { class: 'card' }, fld('Rémunération du chauffeur (€ HT)', price, 'Proposée : prix client HT moins 25 €. Modifiable.'), margin, go),
+    h('p', { class: 'hint' }, 'Le message ne contient ni le nom ni le téléphone du client. Le premier chauffeur qui remplit le formulaire (carte VTC + assurance) réserve la course ; tu vérifies et tu confirmes ici, puis il reçoit le bon de commande.'));
+}
+async function groupSigned(bucket, path) {
+  const r = await db.storage.from(bucket).createSignedUrl(path, 600);
+  if (r.error) return toast(r.error.message, true);
+  window.open(r.data.signedUrl, '_blank', 'noopener');
+}
+function groupCard(b) {
+  const box = h('div');
+  (async () => {
+    const [o, c] = await Promise.all([
+      db.from('eps_group_offers').select('id,status,amount_cents,created_at').eq('reservation_id', b.id).order('created_at', { ascending: false }),
+      db.from('eps_group_candidates').select('*').eq('reservation_id', b.id).order('created_at', { ascending: false })]);
+    if (o.error || c.error || (!o.data.length && !c.data.length)) return;
+    const off = o.data[0];
+    const LBL = { ouverte: 'Lien envoyé, en attente d’un chauffeur', en_validation: 'Un chauffeur a pris la course : à valider', attribuée: 'Course attribuée', fermée: 'Lien fermé' };
+    const card = h('div', { class: 'card' }, h('h3', {}, 'Groupe WhatsApp'),
+      h('p', { class: 'hint', style: 'margin:0 0 10px' }, (LBL[off.status] || off.status) + ' · ' + eur(off.amount_cents) + ' HT pour le chauffeur'));
+    if (off.status === 'ouverte') card.append(h('div', { class: 'btns' }, h('button', { class: 'btn quiet small', onclick: () => openGroupLink(b) }, 'Recréer le message (l’ancien lien est fermé)')));
+    for (const x of c.data) {
+      const act = async (action, label) => {
+        if (!confirm(label)) return;
+        try { const d = await groupFn({ action, candidate_id: x.id }); toast(action === 'group_confirm' ? (d.mailed ? 'Bon de commande envoyé à ' + x.email + '.' : 'Confirmé, mais l’e-mail n’est pas parti : ' + (d.error || '')) : action === 'group_reject' ? 'Refusé : le lien du groupe est rouvert.' : (d.paid ? 'Marquée payée.' : 'Paiement annulé.'), action === 'group_confirm' && !d.mailed);
+          closeSheet(); await loadDrivers(); render(); openCourse(b.id); } catch (e) { toast(e.message, true); }
+      };
+      const st = { 'à_valider': ['À valider', 'alert'], 'confirmé': ['Confirmé', 'ok'], 'refusé': ['Refusé', ''] }[x.status] || [x.status, ''];
+      const wa = String(x.phone || '').replace(/[^\d]/g, '').replace(/^0(\d{9})$/, '33$1');
+      card.append(h('div', { style: 'border-top:1px solid var(--line);padding-top:12px;margin-top:12px' },
+        h('div', { class: 'badges' }, h('span', { class: 'badge ' + st[1] }, st[0]), x.registered_driver ? h('span', { class: 'badge ok' }, 'Déjà validé chez EPS') : h('span', { class: 'badge' }, 'Nouveau chauffeur'), h('span', { class: 'badge' }, x.vat_registered ? 'Facture avec TVA' : 'Sans TVA')),
+        h('dl', { class: 'kv' },
+          h('dt', {}, 'Chauffeur'), h('dd', {}, x.first_name + ' ' + x.last_name + (x.company ? ' · ' + x.company : '')),
+          h('dt', {}, 'Contact'), h('dd', {}, x.phone + ' · ' + x.email),
+          h('dt', {}, 'SIRET'), h('dd', {}, x.siret + (x.revtc ? ' · registre VTC ' + x.revtc : '')),
+          h('dt', {}, 'Véhicule'), h('dd', {}, x.vehicle + (x.plate ? ' · ' + x.plate : '')),
+          h('dt', {}, 'Reçu le'), h('dd', {}, fmtDate(x.created_at)),
+          x.invoice_at ? h('dt', {}, 'Facture') : null, x.invoice_at ? h('dd', {}, eur(x.invoice_amount_cents) + ' TTC, reçue le ' + fmtDate(x.invoice_at) + (x.paid_at ? ' · payée le ' + fmtDate(x.paid_at) : ' · à payer')) : null),
+        h('div', { class: 'btns', style: 'margin-top:10px' },
+          x.doc_vtc_path ? h('button', { class: 'btn quiet small', onclick: () => groupSigned('eps-chauffeur-documents', x.doc_vtc_path) }, 'Carte VTC') : null,
+          x.doc_insurance_path ? h('button', { class: 'btn quiet small', onclick: () => groupSigned('eps-chauffeur-documents', x.doc_insurance_path) }, 'Assurance') : null,
+          h('a', { class: 'btn quiet small', href: 'https://registre-vtc.developpement-durable.gouv.fr/public/recherche-simple/init-creation', target: '_blank', rel: 'noopener' }, 'Vérifier au registre VTC'),
+          h('a', { class: 'btn quiet small', href: 'https://annuaire-entreprises.data.gouv.fr/etablissement/' + encodeURIComponent(x.siret), target: '_blank', rel: 'noopener' }, 'Vérifier le SIRET'),
+          wa ? h('a', { class: 'btn quiet small', href: 'https://wa.me/' + wa, target: '_blank', rel: 'noopener' }, 'WhatsApp') : null,
+          x.invoice_path ? h('button', { class: 'btn quiet small', onclick: () => groupSigned('eps-chauffeur-factures', x.invoice_path) }, 'Voir la facture') : null),
+        x.status === 'à_valider' ? h('div', { class: 'btns two', style: 'margin-top:10px' },
+          h('button', { class: 'btn ok', onclick: () => act('group_confirm', 'Confirmer ' + x.first_name + ' ' + x.last_name + ' ? Il reçoit le bon de commande avec les coordonnées du client.') }, 'Confirmer et envoyer le bon'),
+          h('button', { class: 'btn danger', onclick: () => act('group_reject', 'Refuser ce chauffeur ? Le lien du groupe sera rouvert pour les autres.') }, 'Refuser')) : null,
+        x.status === 'confirmé' && x.invoice_at ? h('div', { class: 'btns', style: 'margin-top:10px' },
+          h('button', { class: 'btn ' + (x.paid_at ? 'quiet' : 'primary'), onclick: () => act('group_paid', x.paid_at ? 'Annuler le statut « payée » ?' : 'Tu as fait le virement de ' + eur(x.invoice_amount_cents) + ' ? Marquer la facture payée.') }, x.paid_at ? 'Annuler « payée »' : 'Marquer payée')) : null));
+    }
+    box.append(card);
+  })();
+  return box;
 }
 
 /* ================= Messages ================= */

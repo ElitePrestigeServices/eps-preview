@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head><script>if(/github\.io$/.test(location.hostname))location.replace("https://www.elite-prestige-services.fr"+location.pathname.replace(/^\/eps-preview/,"")+location.search+location.hash)</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="../../assets/v2/icon-32.png?v=20261120logo" sizes="32x32">
+<title>EPS — Course disponible</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--surface:#161616;--line:#2e2c28;--ink:#ede6d6;--ink-2:#b3ada2;--gold:#c9ad73;--gold-ink:#1a1408;--alert:#d06a5a;--ok:#78ad8f}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Manrope",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:560px;margin:0 auto;padding:36px 20px 60px}
+.brand{font-family:"Playfair Display",Georgia,serif;color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-size:13px}
+h1{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:30px;margin:10px 0 18px}
+h2{font-size:18px;margin:0 0 12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
+.card p{margin:0;color:var(--ink-2)}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dt{color:var(--ink-2)}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.pay{font-size:26px;color:var(--gold);font-weight:700;margin:14px 0 0}
+label{display:block;margin:0 0 14px;font-weight:600;font-size:14px}
+label small{display:block;font-weight:400;color:var(--ink-2);margin-top:2px}
+input,select{display:block;width:100%;margin-top:6px;min-height:48px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0f0f10;color:var(--ink);font:16px "Manrope",sans-serif}
+input[type=file]{padding:10px;min-height:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:420px){.two{grid-template-columns:1fr}}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--ink)}
+.check input{width:22px;height:22px;min-height:0;margin:2px 0 0;flex:none}
+button{display:block;width:100%;min-height:54px;border:0;border-radius:12px;background:var(--gold);color:var(--gold-ink);font:700 17px "Manrope",sans-serif;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.ok{color:var(--ok)}.alert{color:var(--alert)}
+#err{margin:0 0 12px;font-weight:600}
+.hint{font-size:13px;color:var(--ink-2);margin:10px 0 0}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">Elite Prestige Services</div>
+  <h1 id="title">Course disponible</h1>
+  <div class="card" id="ride"><p>Chargement de la course…</p></div>
+  <form id="f" class="card" hidden novalidate>
+    <h2>Je prends la course</h2>
+    <p style="margin:0 0 16px">Le premier qui envoie le formulaire réserve la course. Nous vérifions vos documents puis vous envoyons le bon de commande avec les coordonnées du client.</p>
+    <div class="two">
+      <label>Prénom<input name="first_name" autocomplete="given-name" required></label>
+      <label>Nom<input name="last_name" autocomplete="family-name" required></label>
+    </div>
+    <div class="two">
+      <label>Téléphone<input name="phone" type="tel" autocomplete="tel" required></label>
+      <label>E-mail<input name="email" type="email" autocomplete="email" required><small>Le bon de commande arrive ici.</small></label>
+    </div>
+    <label>Société (si différente de votre nom)<input name="company" autocomplete="organization"></label>
+    <div class="two">
+      <label>SIRET<input name="siret" inputmode="numeric" maxlength="17" required><small>14 chiffres</small></label>
+      <label>N° registre VTC (EVTC…)<input name="revtc" maxlength="40"><small>Facultatif</small></label>
+    </div>
+    <div class="two">
+      <label>Véhicule<input name="vehicle" placeholder="Mercedes Classe V" required></label>
+      <label>Immatriculation<input name="plate" maxlength="15"></label>
+    </div>
+    <label>TVA<select name="vat"><option value="false">Je ne facture pas de TVA</option><option value="true">Je facture la TVA</option></select></label>
+    <div id="docs">
+      <label>Carte VTC (photo ou PDF)<input name="doc_vtc" type="file" accept="image/jpeg,image/png,application/pdf"></label>
+      <label>Attestation d’assurance transport de personnes (photo ou PDF)<input name="doc_insurance" type="file" accept="image/jpeg,image/png,application/pdf"><small>Déjà validé chez EPS avec cet e-mail ? Les documents sont facultatifs.</small></label>
+    </div>
+    <label class="check"><input type="checkbox" name="certify" value="true" required><span>Je certifie avoir une carte VTC, une inscription au registre VTC et une assurance transport de personnes à titre onéreux en cours de validité.</span></label>
+    <p id="err" class="alert" hidden></p>
+    <button id="go" type="submit">Je prends la course</button>
+    <p class="hint">Vos documents servent uniquement à vérifier que la course peut vous être confiée.</p>
+  </form>
+</main>
+<script>
+const FN = 'https://lrtuztxjngdvrnjuwxfr.supabase.co/functions/v1/eps-dispatch';
+const token = new URLSearchParams(location.search).get('t') || '';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const eur = c => (c / 100).toLocaleString('fr-FR', { maximumFractionDigits: 2 }) + ' €';
+const day = d => { try { return new Date(d + 'T12:00:00Z').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' }); } catch { return d; } };
+function showRide(r, note) {
+  $('ride').innerHTML = '<dl><dt>Date</dt><dd>' + esc(day(r.date)) + ' à ' + esc(r.time) + '</dd><dt>Départ</dt><dd>' + esc(r.departure) + '</dd><dt>Arrivée</dt><dd>' + esc(r.destination) +
+    '</dd><dt>Véhicule</dt><dd>' + esc(r.vehicle) + '</dd><dt>Passagers</dt><dd>' + esc(r.passengers || '?') + ' · ' + esc(r.luggage || '?') + ' bagages</dd>' + (r.flight ? '<dt>Vol</dt><dd>Numéro communiqué avec le bon de commande</dd>' : '') +
+    '</dl><p class="pay">' + eur(r.pay_cents) + ' HT</p>' + (note ? '<p style="margin-top:12px">' + note + '</p>' : '');
+}
+function closed(t, msg, cls) { $('title').textContent = t; $('f').hidden = true; const p = document.createElement('p'); p.className = cls || ''; p.style.marginTop = '12px'; p.textContent = msg; $('ride').append(p); }
+async function call(payload) { const r = await fetch(FN, payload instanceof FormData ? { method: 'POST', body: payload } : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }); return [r.ok, await r.json().catch(() => ({}))]; }
+(async () => {
+  if (!/^[a-f0-9]{64}$/.test(token)) { $('ride').innerHTML = '<p class="alert">Lien incomplet. Rouvrez le lien depuis le message du groupe.</p>'; return; }
+  try {
+    const [, d] = await call({ action: 'group_view', token });
+    if (!d.ride) { $('ride').innerHTML = '<p class="alert">Ce lien n’est plus valable.</p>'; return; }
+    showRide(d.ride);
+    if (d.result === 'ouverte') $('f').hidden = false; else closed('Course déjà prise', 'Un autre chauffeur a été plus rapide. Merci, à la prochaine !', 'alert');
+  } catch { $('ride').innerHTML = '<p class="alert">Connexion impossible. Réessayez dans un instant.</p>'; }
+})();
+$('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = $('f'), err = $('err'); err.hidden = true;
+  if (!f.reportValidity()) return;
+  const fd = new FormData(f); fd.append('action', 'group_apply'); fd.append('token', token);
+  if (!f.certify.checked) fd.delete('certify');
+  for (const k of ['doc_vtc', 'doc_insurance']) { const x = f[k].files[0]; if (x && x.size > 10 * 1024 * 1024) { err.textContent = 'Fichier trop lourd (10 Mo maximum).'; err.hidden = false; return; } }
+  $('go').disabled = true; $('go').textContent = 'Envoi…';
+  try {
+    const [ok, d] = await call(fd);
+    if (d.result === 'reçue') { $('title').textContent = 'Course réservée pour vous'; f.hidden = true; const p = document.createElement('p'); p.className = 'ok'; p.style.marginTop = '12px'; p.textContent = 'Merci ! Nous vérifions vos documents et vous envoyons le bon de commande par e-mail, avec les coordonnées du client.'; $('ride').append(p); return; }
+    if (d.result === 'prise') return closed('Course déjà prise', 'Un autre chauffeur a été plus rapide. Merci, à la prochaine !', 'alert');
+    err.textContent = d.error || (ok ? 'Lien invalide.' : 'Envoi impossible, réessayez.'); err.hidden = false;
+  } catch { err.textContent = 'Connexion impossible, réessayez.'; err.hidden = false; }
+  $('go').disabled = false; $('go').textContent = 'Je prends la course';
+});
+</script>
+</body>
+</html>

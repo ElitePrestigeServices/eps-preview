@@ -13,6 +13,23 @@ TPL = {"fr": "chauffeur-prive-mougins/index.html", "en": "en/nice-airport-mougin
 def esc(s):
     return html.escape(s, quote=True)
 
+PARIS_BRAND = {
+    "fr": [("<small>Chauffeur privé · Côte d’Azur</small>", "<small>Chauffeur privé · Paris &amp; Côte d’Azur</small>"),
+           ("<p>Chauffeur privé VTC basé à Cannes. Transferts aéroport, hôtels, ports et événements sur toute la Côte d’Azur.",
+            "<p>Chauffeur privé haut de gamme à Paris et sur la Côte d’Azur. Transferts aéroports et gares, hôtels, événements et mise à disposition.")],
+    "en": [("<small>Private chauffeur · French Riviera</small>", "<small>Private chauffeur · Paris &amp; French Riviera</small>"),
+           ("<p>Private chauffeur service based in Cannes. Airport, hotel, port and event transfers across the French Riviera.",
+            "<p>Premium private chauffeur service in Paris and on the French Riviera. Airport and station transfers, hotels, events and hourly hire.")],
+}
+
+
+def paris_brand(html, lang):
+    """Pages Paris : en-tête et pied de page qui annoncent Paris (05/12/2026)."""
+    for a, b in PARIS_BRAND[lang]:
+        html = html.replace(a, b)
+    return html
+
+
 def build(p):
     tpl = open(TPL[p["lang"]], encoding="utf-8").read()
     url = f"{BASE}/{p['slug']}/"
@@ -60,6 +77,8 @@ def build(p):
     # texte WhatsApp propre à la page
     wa = urllib.parse.quote(p["wa_text"], safe="") if p.get("wa_text") else wa_prefix(p["lang"]) + urllib.parse.quote(p["wa"], safe="")
     out = re.sub(r'(https://wa\.me/33745495321\?text=)[^"]*', lambda m: m.group(1) + wa, out)
+    if "paris" in p["slug"] or p.get("paris"):
+        out = paris_brand(out, p["lang"])
     os.makedirs(p["slug"], exist_ok=True)
     open(os.path.join(p["slug"], "index.html"), "w", encoding="utf-8").write(out)
     return p["slug"]

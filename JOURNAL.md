@@ -262,3 +262,4 @@
 ## 2026-12-05 — Grille Paris recalée sur le marché
 - Relevé Blacklane (16/12, 10h, TTC tous frais) : CDG→Vendôme 167/204/266 · Orly 117/144/187 · Le Bourget 116/142/184 · Gare de Lyon 80/100/133 · Vendôme→Disneyland 193/238/285 · Vendôme→Versailles 132/164/216 · CDG→Orly 204/249/297 (Berline/Van/Classe S).
 - pricing.js : Gare 60/90/115 → 70/100/125 (part partenaire trop faible), Disneyland 110/160/200 → 120/170/215, CDG–Orly 110/160/200 → 125/175/220. Autres trajets inchangés. pricing.js?v=20261205paris3.
+- 05/12 (2) : pages Paris (FR/EN ×3) — l'en-tête dit « Chauffeur privé · Paris & Côte d'Azur » et le pied de page présente EPS à Paris et sur la Côte d'Azur, pour qu'un visiteur parisien ne pense pas que le service est réservé au Sud. scripts/new_pages.py applique la même chose à toute nouvelle page dont l'adresse contient « paris » (ou p["paris"]=True). Le reste du site ne change pas.

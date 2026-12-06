@@ -301,3 +301,7 @@
 - Admin, onglet Partenaires : nouvelle section « Partenaires prestations » par activité, fiche éditable, bouton « Écrire le mail de partenariat » (mail prérempli, Anthony appuie sur Envoyer).
 - Site : section « Nos partenaires » (`#partenaires`, `assets/v2/partners.js`), masquée tant qu'aucun partenaire n'est signé et visible ; traduite.
 - Contrat d'apporteur d'affaires rédigé (doc Claude).
+
+## 2026-12-06 18:50 — File d'envoi CRM (mails de partenariat demain 9 h 40)
+- Table `eps_crm_outbox` (RLS admin) + fonction `eps-crm-outbox` (envoie seulement les mails déjà en file, depuis contact@) + pg_cron `eps-crm-outbox` (*/10, 7-17 h UTC, lun-ven).
+- 7 mails de partenariat validés par Anthony mis en file pour le lundi 07/12/2026 à 9 h 40 (GreenBees en version hélicoptère, 6 partenaires jet). Après envoi : activité notée et statut partenaire « contacté ».

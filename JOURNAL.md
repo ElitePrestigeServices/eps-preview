@@ -313,3 +313,8 @@
 
 ## 2026-12-06 19:05 — Wedding planners
 - 65 wedding planners du CRM passés en partenaires (catégorie « mariage », admin « Wedding planners ») ; mail de partenariat validé par Anthony mis en file : 22 le 08/12, 22 le 09/12, 21 le 10/12 à 9 h 40.
+
+## 2026-12-06 19:20 — Mails de partenariat « dans les deux sens »
+- Demande d'Anthony : tous les mails de partenariat vont dans les deux sens (on leur envoie nos clients → commission pour EPS ; ils nous envoient les leurs → commission pour eux). Textes de la file eps_crm_outbox mis à jour (hélico, jet, yacht, wedding planners, équipages FR/EN) ; modèle « Écrire le mail de partenariat » de l'admin aligné.
+- Cliniques : pas de commission (compérage interdit aux médecins et dentistes) — mail de service simple, en attente de validation.
+- 17 sociétés de yachting (équipages) passées en partenaires yacht, mail le 11/12 ; 5 sociétés de protection rapprochée ajoutées (2 avec e-mail), mail en attente de validation.

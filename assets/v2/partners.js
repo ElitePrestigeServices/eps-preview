@@ -6,6 +6,7 @@
   var CAT = { helicoptere: ['Hélicoptère', 'Helicopter', 'Elicottero', 'Helicóptero', 'Вертолёт', '直升机'],
     jet: ['Jet privé', 'Private jet', 'Jet privato', 'Jet privado', 'Частный самолёт', '私人飞机'],
     yacht: ['Yacht', 'Yacht', 'Yacht', 'Yate', 'Яхта', '游艇'],
+    mariage: ['Mariages', 'Weddings', 'Matrimoni', 'Bodas', 'Свадьбы', '婚礼'],
     villa: ['Location de villas', 'Villa rentals', 'Affitto ville', 'Alquiler de villas', 'Аренда вилл', '别墅租赁'], autre: ['Partenaire', 'Partner', 'Partner', 'Socio', 'Партнёр', '合作伙伴'] };
   var L = ['fr', 'en', 'it', 'es', 'ru', 'zh'];
   fetch('https://lrtuztxjngdvrnjuwxfr.supabase.co/rest/v1/rpc/eps_public_partners', { method: 'POST',

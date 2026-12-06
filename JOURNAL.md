@@ -310,3 +310,6 @@
 - Page `/avis/` (noindex, Disallow) qui redirige vers la page d'avis Google d'EPS (place_id ChIJEVNnUrqVbEsRCErVWtfkE2Q).
 - Admin : bouton « Demander un avis » (WhatsApp prérempli) sur chaque course + entrée « Demander un avis Google » dans Plus.
 - Mail automatique : `eps_queue_review_requests()` (pg_cron `eps-review-requests`, 10 h 07) met en file un mail FR/EN le lendemain d'une course confirmée (une seule fois, colonne `review_requested_at`) ; envoi par `eps-crm-outbox` (cron passé à tous les jours).
+
+## 2026-12-06 19:05 — Wedding planners
+- 65 wedding planners du CRM passés en partenaires (catégorie « mariage », admin « Wedding planners ») ; mail de partenariat validé par Anthony mis en file : 22 le 08/12, 22 le 09/12, 21 le 10/12 à 9 h 40.

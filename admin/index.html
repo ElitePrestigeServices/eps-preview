@@ -879,7 +879,7 @@ function renderPartners(v) {
   v.append(renderSvcPartners());
 }
 /* ===== Partenaires prestations (hélicoptère, jet, yacht) : apport d'affaires ===== */
-const SVC_CAT = { helicoptere: 'Hélicoptère', jet: 'Jet privé', yacht: 'Yacht', villa: 'Location de villas', autre: 'Autre' };
+const SVC_CAT = { helicoptere: 'Hélicoptère', jet: 'Jet privé', yacht: 'Yacht', villa: 'Location de villas', mariage: 'Wedding planners', autre: 'Autre' };
 const SVC_ST = ['à contacter', 'contacté', 'en discussion', 'contrat signé', 'refusé'];
 const SVC_CLS = { 'à contacter': 'wait', 'contacté': '', 'en discussion': 'partner', 'contrat signé': 'ok', 'refusé': 'alert' };
 const SVC_COLS = 'id,company_name,email,phone,city,notes,partner_category,partner_status,partner_commission,partner_website,partner_blurb,show_on_site,contract_signed_at';
@@ -895,7 +895,7 @@ function svcMail(cat) {
 }
 function renderSvcPartners() {
   const box = h('div', { style: 'margin-top:28px' });
-  box.append(h('h2', {}, 'Partenaires prestations : hélicoptère, jet, yacht, villas'),
+  box.append(h('h2', {}, 'Partenaires prestations : hélicoptère, jet, yacht, villas, mariages'),
     h('p', { class: 'hint' }, 'Apport d’affaires : tu leur envoies le client, ils le facturent et te reversent une commission. Ceux en « contrat signé » cochés « visible sur le site » apparaissent dans la section Partenaires du site.'));
   if (!S.svc) { box.append(h('div', { class: 'empty-note' }, 'Chargement…')); loadSvc().then(() => tab === 'partners' && render()); return box; }
   for (const cat of Object.keys(SVC_CAT)) {

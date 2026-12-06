@@ -7,10 +7,10 @@ tickets=[('Aéroport de Nice','Cannes','Aéroport de Nice Côte d’Azur','Canne
  ('Cannes','Monaco','Cannes','Monaco',230,'Environ 55 min'),
  ('Cannes','Saint-Tropez','Cannes','Saint-Tropez',320,'Environ 1 h 30')]
 T=''.join(f'<button type="button" class="ticket" data-dep="{d}" data-dest="{a}"><span class="route"><i>{x}</i><i>{y}</i></span><span class="meta">{m}</span><svg class=\"go\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>' for x,y,d,a,p,m in tickets)
-services=[('aviation-privee-aeroport-nice/','aviation','Transferts aéroports','Aéroport Nice Côte d’Azur et Cannes-Mandelieu, vols commerciaux et aviation d’affaires.'),
- ('hotels-conciergeries-cote-dazur/','hotels','Hôtels & conciergeries','Arrivées et départs des hôtels 5 étoiles et palaces de Cannes, Nice et Monaco.'),
+services=[('aviation-privee-aeroport-nice/','aviation','Transferts aéroports','Nice Côte d’Azur, Cannes-Mandelieu, Paris-CDG, Orly et Le Bourget : vols commerciaux et aviation d’affaires.'),
+ ('hotels-conciergeries-cote-dazur/','hotels','Hôtels & conciergeries','Arrivées et départs des hôtels 5 étoiles et palaces de Cannes, Nice, Monaco et Paris.'),
  ('yachting-transferts-ports-cote-dazur/','yachting','Yachting','Ports de Cannes, Antibes, Monaco et Saint-Tropez, à l’heure de votre embarquement.'),
- ('chauffeur-evenements-vip-cote-dazur/','evenements','Événements VIP','Festival de Cannes, congrès, galas, mariages et soirées privées.')]
+ ('chauffeur-evenements-vip-cote-dazur/','evenements','Événements VIP','Festival de Cannes, Fashion Week à Paris, congrès, galas, mariages et soirées privées.')]
 S=''.join(f'<a class="service" href="{u}"><div class="ph"><img src="assets/v2/{i}.webp" alt="" width="900" height="600" loading="lazy" decoding="async"></div><div class="tx"><h3>{t}</h3><p>{d}</p><span class="more">Découvrir</span></div></a>' for u,i,t,d in services)
 cars=[('business-class','Business Class','Mercedes Classe E, EQE ou équivalent','3 passagers','3 bagages','130 €'),
  ('business-van','Business Van','Mercedes Classe V Extra-Long ou équivalent','7 passagers','7 bagages','160 €'),
@@ -98,7 +98,7 @@ html=f'''<!doctype html>
     <ul>
       <li><span><b>Tarif fixe toute l’année</b>.</span></li>
       <li><span><b>Lien de réservation à votre nom</b> pour vos clients, suivi de chaque course.</span></li>
-      <li><span><b>Agences événementielles et productions :</b> Festival de Cannes, Lions, MIPIM, plusieurs véhicules, facture société.</span></li>
+      <li><span><b>Agences événementielles et productions :</b> Festival de Cannes, Lions, MIPIM, Fashion Week et Salon du Bourget à Paris, plusieurs véhicules, facture société.</span></li>
       <li><span><b>Délégations et congrès :</b> transferts aéroport et mise à disposition.</span></li>
     </ul>
   </div>

@@ -290,3 +290,8 @@
 - 06/12 15 h (bug vu par Anthony) : « Supprimer » une réservation bloquait (clé étrangère eps_group_offers_reservation_id_fkey). Correction : eps_group_offers et eps_group_candidates en ON DELETE CASCADE (migration eps_group_dispatch_cascade).
 - 06/12 (Anthony) : accueil — 2 vignettes « Bientôt » dans Nos services : Hélicoptère et Location de yacht (visuels d'Anthony → assets/v2/helicoptere-bientot.webp, yacht-bientot.webp), bouton « Être prévenu » vers WhatsApp avec message prérempli, sans prix. Grille 3 colonnes sur grand écran (.services.six), pastille .soon (site.css v=20261206soon), traductions i18n (v=20261206-soon). build_home.py non mis à jour pour ces 2 cartes (fichier en retard sur index.html).
 - 06/12 (Anthony : « dans flotte plutôt ») : Hélicoptère et Yacht déplacés de « Nos services » vers « Nos véhicules » (cartes .car avec pastille « Bientôt », « Bientôt disponible », bouton « Être prévenu » → WhatsApp prérempli) ; « Nos services » revient à 4 vignettes ; .fleet.six en 3 colonnes sur grand écran ; images assets/v2/helicoptere-flotte.webp et yacht-flotte.webp ; site.css v=20261206flotte, i18n v=20261206-flotte.
+
+## 2026-12-06 18:15 — Flotte : carte « Jet privé – Bientôt »
+- Nouvelle carte Jet privé (image `assets/v2/jet-flotte.webp`) entre Hélicoptère et Yacht, bouton WhatsApp « Être prévenu ».
+- Flotte passée en 4 colonnes (`.fleet.seven`) : 4 véhicules en haut, 3 « Bientôt » en dessous ; traductions EN/IT/ES/RU/ZH.
+- CRM : GreenBees Helico passé en « partenaire » ; ajout Azur Hélicoptère, Nautibliss, Yacht Miss Candy (partenaires, sans e-mail public).

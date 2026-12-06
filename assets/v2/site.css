@@ -383,3 +383,4 @@ html[lang|=zh] h1,html[lang|=zh] h2,html[lang|=zh] h3{font-family:"Songti SC","N
 .car .ph-soon{position:relative;background:#000;line-height:0}
 .car .soon-btn{background:var(--surface-2);color:var(--ink);border-radius:11px;padding:10px 14px;font-weight:700;font-size:14px;text-decoration:none}
 .car .soon-btn:hover{background:var(--gold);color:var(--gold-ink)}
+@media (min-width:821px){.fleet.seven{grid-template-columns:repeat(4,minmax(0,1fr))}.fleet.seven .car:nth-child(n+5) .ph-soon img{aspect-ratio:1000/622;object-fit:cover;width:100%;height:auto}}

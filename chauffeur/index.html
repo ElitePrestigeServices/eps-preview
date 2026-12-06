@@ -341,13 +341,16 @@ const extOf = f => f.type === 'application/pdf' ? 'pdf' : f.type === 'image/png'
 const fileOk = f => f && ALLOWED.includes(f.type) && f.size > 0 && f.size <= 10485760;
 
 /* ================= Données ================= */
-const DOCS = [
-  ['carte_vtc', 'Carte professionnelle VTC — recto', true], ['carte_vtc_verso', 'Carte professionnelle VTC — verso', true],
-  ['permis_recto', 'Permis de conduire — recto', false], ['permis_verso', 'Permis de conduire — verso', false],
-  ['identite_recto', 'Carte d’identité ou passeport — recto', false], ['identite_verso', 'Carte d’identité — verso', false],
-  ['registre_vtc', 'Inscription au registre des VTC (EVTC)', true], ['identite_siret', 'Kbis ou avis de situation SIRET', false],
-  ['rc_pro', 'RC Pro exploitation', true], ['assurance_auto', 'Assurance véhicule transport de personnes', true], ['carte_grise', 'Carte grise du véhicule', false]];
-const NDOCS = DOCS.length;
+const DOCS = [ /* 07/12/2026 : obligatoires = carte VTC recto, SIRET, une assurance (transport de personnes OU RC Pro) ; le reste est facultatif */
+  ['carte_vtc', 'Carte professionnelle VTC — recto', true, true], ['identite_siret', 'Kbis ou avis de situation SIRET', false, true],
+  ['assurance_auto', 'Assurance véhicule transport de personnes', true, 'assur'], ['rc_pro', 'RC Pro exploitation', true, 'assur'],
+  ['carte_vtc_verso', 'Carte professionnelle VTC — verso', true, false], ['registre_vtc', 'Inscription au registre des VTC (EVTC)', true, false],
+  ['permis_recto', 'Permis de conduire — recto', false, false], ['permis_verso', 'Permis de conduire — verso', false, false],
+  ['identite_recto', 'Carte d’identité ou passeport — recto', false, false], ['identite_verso', 'Carte d’identité — verso', false, false],
+  ['carte_grise', 'Carte grise du véhicule', false, false]];
+const REQ = DOCS.filter(d => d[3] === true);
+const isOk = k => docState(k).key === 'ok';
+const NDOCS = 3; /* carte VTC + SIRET + une assurance */
 const STATUS = { pending: 'Dossier en cours de vérification', approved: 'Compte validé', suspended: 'Compte suspendu', excluded: 'Compte fermé' };
 const S = { user: null, profile: null, docs: [], board: [], orders: [], bank: null, invoices: [] };
 function docState(kind) {
@@ -358,7 +361,9 @@ function docState(kind) {
   if (d.status === 'approved') return { key: 'ok', label: 'Validé' + (d.expires_on ? ' · jusqu’au ' + new Date(d.expires_on + 'T12:00').toLocaleDateString('fr-FR') : ''), cls: 'ok', d };
   return { key: 'wait', label: 'En vérification', cls: 'wait', d };
 }
-const docsCurrent = () => DOCS.every(([k]) => docState(k).key === 'ok');
+const docsCurrent = () => REQ.every(([k]) => isOk(k)) && (isOk('assurance_auto') || isOk('rc_pro'));
+const reqOkCount = () => REQ.filter(([k]) => isOk(k)).length + ((isOk('assurance_auto') || isOk('rc_pro')) ? 1 : 0);
+const docLabel = d => d[3] === true ? 'Obligatoire' : d[3] === 'assur' ? 'Obligatoire (l’une des deux assurances)' : 'Facultatif';
 async function loadAll() {
   const { data: { user } } = await db.auth.getUser(); S.user = user;
   if (!user) return;
@@ -387,7 +392,7 @@ const NAV = [['courses', 'Courses'], ['dossier', 'Mon dossier'], ['paiements', '
 const titles = Object.fromEntries(NAV);
 let tab = 'courses';
 function navItems() { return S.profile?.status === 'approved' ? NAV : NAV.filter(([k]) => k === 'dossier'); }
-function counts() { return { courses: S.board.filter(r => r.offer_status === 'disponible').length, dossier: S.profile ? DOCS.filter(([k]) => ['missing', 'rejected', 'expired'].includes(docState(k).key)).length : 0 }; }
+function counts() { return { courses: S.board.filter(r => r.offer_status === 'disponible').length, dossier: S.profile ? NDOCS - reqOkCount() : 0 }; }
 function drawNav() {
   const c = counts(), items = navItems();
   const pip = n => n ? h('span', { class: 'pip' }, n) : null;
@@ -439,7 +444,8 @@ function renderApply(v) {
   v.append(h('div', { class: 'grid-desk' }, h('div', {}, h('div', { class: 'card' }, f)),
     h('div', {}, h('div', { class: 'card' }, h('h3', {}, 'Comment ça marche'),
       h('p', { class: 'hint', style: 'margin:0 0 10px' }, 'Tu envoies ta candidature, puis les pièces obligatoires ci-dessous. EPS les vérifie. Une fois ton compte validé, tu reçois les courses de ta catégorie : le premier qui accepte obtient la mission.')),
-      h('div', { class: 'card' }, h('h3', {}, 'Pièces obligatoires'), h('ul', { style: 'margin:0;padding-left:18px;color:var(--ink-2);font-size:15px;line-height:1.8' }, DOCS.map(([, l, e]) => h('li', {}, l + (e ? ' (avec date d’expiration)' : '')))),
+      h('div', { class: 'card' }, h('h3', {}, 'Pièces obligatoires'), h('ul', { style: 'margin:0;padding-left:18px;color:var(--ink-2);font-size:15px;line-height:1.8' }, h('li', {}, 'Carte professionnelle VTC (recto)'), h('li', {}, 'Kbis ou avis de situation SIRET'), h('li', {}, 'Assurance transport de personnes ou RC Pro exploitation')),
+        h('p', { class: 'hint' }, 'Les autres pièces (permis, identité, carte grise, registre VTC…) sont facultatives : tu pourras les ajouter plus tard.'),
         h('p', { class: 'hint' }, 'PDF, JPG ou PNG, 10 Mo maximum par pièce.')))));
 }
 
@@ -447,7 +453,7 @@ function renderApply(v) {
 function renderCourses(v) {
   const left = h('div'), right = h('div');
   if (!docsCurrent()) left.append(h('div', { class: 'card' }, h('h3', {}, 'Dossier à mettre à jour'),
-    h('p', { class: 'hint', style: 'margin:0' }, 'Les courses s’affichent seulement quand tes ' + NDOCS + ' pièces obligatoires sont validées et à jour.'),
+    h('p', { class: 'hint', style: 'margin:0' }, 'Les courses s’affichent seulement quand tes pièces obligatoires (carte VTC, SIRET, assurance) sont validées et à jour.'),
     h('div', { class: 'btns' }, h('button', { class: 'btn quiet', onclick: () => go('dossier') }, 'Voir mon dossier'))));
   const avail = S.board.filter(r => r.offer_status === 'disponible'), mine = S.board.filter(r => r.offer_status === 'acceptée');
   left.append(h('h2', { style: 'margin-top:4px' }, 'Courses proposées'));
@@ -571,13 +577,13 @@ function renderDossier(v) {
   left.append(h('div', { class: 'card' },
     h('div', { class: 'badges' }, h('span', { class: 'badge ' + (p.status === 'approved' ? 'ok' : p.status === 'pending' ? 'wait' : 'alert') }, STATUS[p.status] || p.status), h('span', { class: 'badge' }, p.vehicle)),
     h('p', { class: 'hint', style: 'margin:0' }, p.status === 'approved' ? (docsCurrent() ? 'Tout est en ordre : tu reçois les courses de ta catégorie.' : 'Un justificatif est à renouveler : tant qu’il ne l’est pas, tu ne vois plus les courses.')
-      : p.status === 'pending' ? ok + ' pièce(s) validée(s) sur ' + NDOCS + '. EPS valide ton compte quand toutes les pièces obligatoires sont validées.' : 'Contacte EPS pour en savoir plus.')));
+      : p.status === 'pending' ? reqOkCount() + ' pièce(s) obligatoire(s) validée(s) sur ' + NDOCS + '. EPS valide ton compte quand elles sont validées.' : 'Contacte EPS pour en savoir plus.')));
   left.append(h('h2', {}, 'Mes justificatifs'));
   const l = h('div', { class: 'list' });
-  for (const [kind, label] of DOCS) {
-    const st = docState(kind);
+  for (const d of DOCS) {
+    const [kind, label] = d; const st = docState(kind);
     l.append(h('button', { class: 'row', onclick: () => openDoc(kind) }, h('span', { class: 'dot ' + st.cls }),
-      h('span', { class: 'main' }, h('div', { class: 't' }, label), h('div', { class: 's' }, st.label + (st.key === 'rejected' && st.d?.admin_note ? ' · ' + st.d.admin_note : ''))), chev()));
+      h('span', { class: 'main' }, h('div', { class: 't' }, label), h('div', { class: 's' }, docLabel(d) + ' · ' + st.label + (st.key === 'rejected' && st.d?.admin_note ? ' · ' + st.d.admin_note : ''))), chev()));
   }
   left.append(l, h('p', { class: 'hint' }, 'PDF, JPG ou PNG, 10 Mo maximum. Tes pièces sont privées : seuls toi et EPS pouvez les voir.'));
   right.append(h('h2', { style: 'margin-top:4px' }, 'Mes informations'), h('div', { class: 'card' }, h('dl', { class: 'kv' },

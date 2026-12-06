@@ -331,3 +331,7 @@
 ## 2026-12-07 00:30 — Lien direct d'inscription chauffeur
 - /chauffeur/#inscription ouvre directement le formulaire « Créer mon compte » (avant : il fallait cliquer « Devenir chauffeur partenaire »). Lien de l'admin (Réglages → Espace chauffeur) mis à jour.
 - 00:40 : adresse courte /chauffeur/inscription/ qui renvoie vers /chauffeur/?inscription=1#inscription (le paramètre évite la page gardée en cache par le téléphone) ; testé : le formulaire s'ouvre sur « Crée ton compte ».
+
+## 2026-12-07 01:00 — Inscription chauffeur simplifiée
+- Demande d'Anthony : trop de pièces. Obligatoires désormais : carte VTC (recto), Kbis/avis SIRET, et une assurance (transport de personnes OU RC Pro). Le reste (verso, registre VTC, permis, identité, carte grise) est facultatif.
+- Base : eps_chauffeur_documents_current() réécrite (migration eps_chauffeur_docs_minimum) ; espace chauffeur : liste « Obligatoire / Facultatif », compteur sur 3, textes mis à jour. IBAN toujours demandé seulement dans Paiements, après validation.

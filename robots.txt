@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /functions/
+Disallow: /chauffeur/pancarte-modele.pdf
 
 Sitemap: https://www.elite-prestige-services.fr/sitemap.xml

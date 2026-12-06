@@ -680,6 +680,7 @@ function setMode(s) {
   $('loginmsg').textContent = '';
 }
 $('mode-switch').onclick = () => setMode(!signup);
+if (/inscription/.test(location.hash + location.search)) setMode(true); /* lien direct d'inscription : /chauffeur/#inscription */
 $('loginform').onsubmit = async e => {
   e.preventDefault(); $('loginmsg').textContent = ''; $('login-btn').disabled = true;
   const email = $('email').value.trim(), password = $('password').value;

@@ -80,7 +80,10 @@ def build(p):
     if "paris" in p["slug"] or p.get("paris"):
         out = paris_brand(out, p["lang"])
     os.makedirs(p["slug"], exist_ok=True)
-    open(os.path.join(p["slug"], "index.html"), "w", encoding="utf-8").write(out)
+    path = os.path.join(p["slug"], "index.html")
+    open(path, "w", encoding="utf-8").write(out)
+    # sélecteur de langue de l'en-tête : versions de cette page, pas celles du gabarit (06/12/2026)
+    runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fix_lang_toggles.py"))["fix"](path)
     return p["slug"]
 
 def wa_prefix(lang):

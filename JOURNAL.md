@@ -318,3 +318,7 @@
 - Demande d'Anthony : tous les mails de partenariat vont dans les deux sens (on leur envoie nos clients → commission pour EPS ; ils nous envoient les leurs → commission pour eux). Textes de la file eps_crm_outbox mis à jour (hélico, jet, yacht, wedding planners, équipages FR/EN) ; modèle « Écrire le mail de partenariat » de l'admin aligné.
 - Cliniques : pas de commission (compérage interdit aux médecins et dentistes) — mail de service simple, en attente de validation.
 - 17 sociétés de yachting (équipages) passées en partenaires yacht, mail le 11/12 ; 5 sociétés de protection rapprochée ajoutées (2 avec e-mail), mail en attente de validation.
+
+## 2026-12-06 20:15 — Pages russe et chinoise : vignettes + Paris
+- Signalé par Anthony (mobile) : /ru/ et /zh/ n'avaient ni les vignettes de services, ni la flotte, ni les avis, l'agenda ou la section entreprises, et ne parlaient que de la Côte d'Azur.
+- Ajout sur /ru/ et /zh/ des blocs de l'accueil (faits, services, véhicules dont Hélicoptère/Jet/Yacht, partenaires, avis, entreprises, agenda) ; 82 traductions RU/ZH ajoutées au dictionnaire RZ de i18n.js ; titre, accroche et intro mentionnent Paris.

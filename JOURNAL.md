@@ -322,3 +322,6 @@
 ## 2026-12-06 20:15 — Pages russe et chinoise : vignettes + Paris
 - Signalé par Anthony (mobile) : /ru/ et /zh/ n'avaient ni les vignettes de services, ni la flotte, ni les avis, l'agenda ou la section entreprises, et ne parlaient que de la Côte d'Azur.
 - Ajout sur /ru/ et /zh/ des blocs de l'accueil (faits, services, véhicules dont Hélicoptère/Jet/Yacht, partenaires, avis, entreprises, agenda) ; 82 traductions RU/ZH ajoutées au dictionnaire RZ de i18n.js ; titre, accroche et intro mentionnent Paris.
+
+## 2026-12-06 20:25 — Nos services : Mariages, Location de villas, Sécurité privée
+- 3 nouvelles vignettes (images d'Anthony) dans « Nos services » sur FR/EN/IT/ES (i18n) et /ru/, /zh/ : Mariages (lien page mariage), Location de villas et Sécurité privée en « Bientôt » avec bouton WhatsApp « Être prévenu ». Aucun prix, aucun nom de partenaire.

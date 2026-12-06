@@ -389,3 +389,5 @@ html[lang|=zh] h1,html[lang|=zh] h2,html[lang|=zh] h3{font-family:"Songti SC","N
 a.partner-card:hover{border-color:var(--gold,#c9ad73)}
 .partner-card .kind{display:inline-block;color:var(--gold,#c9ad73);font:700 12px/1 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
 .partner-card h3{margin:0 0 6px}.partner-card p{margin:0;opacity:.8}.partner-card .city{margin-top:8px;font-size:14px;opacity:.6}
+.service .soon-btn{align-self:flex-start;margin-top:auto;background:var(--surface-2);color:var(--ink);border-radius:11px;padding:10px 14px;font-weight:700;font-size:14px;text-decoration:none}
+.service .soon-btn:hover{background:var(--gold);color:var(--gold-ink)}

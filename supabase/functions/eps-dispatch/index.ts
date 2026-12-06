@@ -4,6 +4,7 @@
 // Courses partagées dans un groupe WhatsApp (06/12/2026) :
 // group_create (admin) · group_view / group_apply (public, lien du groupe) · group_confirm / group_reject (admin)
 // invoice_view / invoice_upload (public, lien personnel du chauffeur) · group_paid (admin)
+import { PDFDocument, StandardFonts, rgb } from 'npm:pdf-lib@1.17.1';
 const url = Deno.env.get('SUPABASE_URL') || '', service = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || '', resend = Deno.env.get('RESEND_API_KEY') || '';
 const ADMIN_TO = Deno.env.get('EPS_TO_EMAIL') || 'contact@elite-prestige-services.fr';
 const FROM = 'Elite Prestige Services <contact@elite-prestige-services.fr>';
@@ -17,9 +18,9 @@ const rest = async (path: string, init: RequestInit = {}) => fetch(url + '/rest/
 const eur = (c: number) => (c / 100).toLocaleString('fr-FR', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' €';
 const day = (d: string) => { try { return new Date(d + 'T12:00:00Z').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' }); } catch { return d; } };
 
-async function mail(to: string[], subject: string, text: string, html: string, key: string) {
+async function mail(to: string[], subject: string, text: string, html: string, key: string, attachments?: { filename: string; content: string }[]) {
   const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + resend, 'Content-Type': 'application/json', 'Idempotency-Key': key },
-    body: JSON.stringify({ from: FROM, to, reply_to: 'contact@elite-prestige-services.fr', subject, text, html }) });
+    body: JSON.stringify({ from: FROM, to, reply_to: 'contact@elite-prestige-services.fr', subject, text, html, ...(attachments?.length ? { attachments } : {}) }) });
   if (!r.ok) { const e = await r.text(); console.error('eps-dispatch mail', r.status, e.slice(0, 300)); return 'Resend HTTP ' + r.status; }
   return '';
 }
@@ -32,6 +33,29 @@ const ride = (r: any): [string, string][] => [
   ['Trajet', r.departure + ' → ' + r.destination], ['Date', day(r.date) + ' à ' + String(r.time || '').slice(0, 5)], ['Véhicule', r.vehicle],
   ['Passagers / bagages', (r.passengers || '?') + ' / ' + (r.luggage || '?')], ...(r.flight_number ? [['Vol', r.flight_number] as [string, string]] : []), ['Référence', r.reference]];
 
+// Pancarte d'accueil (06/12/2026) : modèle d'Anthony (/chauffeur/pancarte-modele.pdf) + nom du client dans le cadre blanc.
+// Pour une course à Paris, la ligne des villes devient « PARIS · CANNES · MONACO ».
+const b64 = (u: Uint8Array) => { let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(s); };
+async function pancarte(r: any): Promise<{ filename: string; content: string }[]> {
+  try {
+    const t = await fetch(SITE + '/chauffeur/pancarte-modele.pdf'); if (!t.ok) throw new Error('modèle ' + t.status);
+    const doc = await PDFDocument.load(new Uint8Array(await t.arrayBuffer()));
+    const page = doc.getPage(0); const H = page.getHeight(), W = page.getWidth();
+    const helv = await doc.embedFont(StandardFonts.Helvetica);
+    let txt = ''; for (const ch of String(r.customer_name || '').normalize('NFC').replace(/\s+/g, ' ').trim()) { try { helv.encodeText(ch); txt += ch; } catch { /* caractère non imprimable */ } }
+    txt = txt.trim() || 'Client';
+    let size = 72; while (size > 28 && helv.widthOfTextAtSize(txt, size) > 760) size -= 2;
+    page.drawText(txt, { x: (W - helv.widthOfTextAtSize(txt, size)) / 2, y: H - 440 - size * 0.36, size, font: helv, color: rgb(0, 0, 0) });
+    if (/paris|cdg|roissy|orly|bourget|versailles|disney|marne/i.test(String(r.departure) + ' ' + String(r.destination))) {
+      const times = await doc.embedFont(StandardFonts.TimesRoman), fs = 24, sp = 3.2, gold = rgb(0xc9 / 255, 0xad / 255, 0x73 / 255), line = 'PARIS  ·  CANNES  ·  MONACO';
+      page.drawRectangle({ x: 150, y: H - 668, width: 724, height: 36, color: rgb(0, 0, 0) });
+      let x = (W - [...line].reduce((a, c) => a + times.widthOfTextAtSize(c, fs) + sp, -sp)) / 2;
+      for (const c of line) { page.drawText(c, { x, y: H - 657, size: fs, font: times, color: gold }); x += times.widthOfTextAtSize(c, fs) + sp; }
+    }
+    return [{ filename: 'pancarte-' + String(r.reference || 'client').replace(/[^\w-]+/g, '') + '.pdf', content: b64(await doc.save()) }];
+  } catch (e) { console.error('pancarte', String(e)); return []; }
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
   if (req.method !== 'POST') return json({ error: 'Méthode non autorisée' }, 405);
@@ -41,6 +65,23 @@ Deno.serve(async (req) => {
     if ((req.headers.get('content-type') || '').includes('multipart/form-data')) { form = await req.formData(); body = Object.fromEntries([...form.entries()].filter(([, v]) => typeof v === 'string')); }
     else body = await req.json();
   } catch { return json({ error: 'Requête invalide' }, 400); }
+
+  // Pancarte au format PDF : 'pancarte' (admin, pour une réservation) ou 'pancarte_demo' (public, nom d'exemple)
+  if (body?.action === 'pancarte' || body?.action === 'pancarte_demo') {
+    let r: any = { customer_name: 'Client EPS', reference: 'exemple', departure: '', destination: body?.paris ? 'Paris' : '' };
+    if (body.action === 'pancarte') {
+      const auth = req.headers.get('authorization') || '';
+      const a = auth.startsWith('Bearer ') ? await fetch(url + '/rest/v1/rpc/eps_is_admin', { method: 'POST', headers: { apikey: service, Authorization: auth, 'Content-Type': 'application/json' }, body: '{}' }) : null;
+      if (!a || !a.ok || await a.json() !== true) return json({ error: 'Accès administrateur refusé' }, 403);
+      const id = String(body.reservation_id || ''); if (!/^[0-9a-f-]{36}$/i.test(id)) return json({ error: 'Réservation invalide' }, 400);
+      [r] = await (await rest('eps_reservations?select=reference,customer_name,departure,destination&id=eq.' + id)).json();
+      if (!r) return json({ error: 'Réservation introuvable' }, 404);
+    }
+    const [f] = await pancarte(r);
+    if (!f) return json({ error: 'Pancarte indisponible' }, 503);
+    const bin = Uint8Array.from(atob(f.content), c => c.charCodeAt(0));
+    return new Response(bin, { headers: { ...cors, 'Content-Type': 'application/pdf', 'Content-Disposition': 'inline; filename="' + f.filename + '"', 'Cache-Control': 'no-store' } });
+  }
 
   if (body?.action === 'notify') {
     const auth = req.headers.get('authorization') || '';
@@ -92,7 +133,7 @@ Deno.serve(async (req) => {
       // 2. Chauffeur : confirmation avec les infos client
       const rows: [string, string][] = [...ride(r), ['Client', (r.customer_name || '') + ' · ' + (r.customer_phone || '')], ...(r.notes ? [['Notes', r.notes] as [string, string]] : []), ['Rémunération', eur(pr?.amount_cents || 0) + ' HT' + (p?.vat_registered ? ' + TVA' : '')]];
       await mail([x.chauffeur_email], 'Course confirmée — ' + r.reference, ['La course est à vous.', ...rows.map(([k, v]) => k + ' : ' + v), '', 'Facture à adresser à Elite Prestige Services après la course (dépôt dans votre espace chauffeur).', SITE + '/chauffeur/'].join('\n'),
-        shell('La course est à vous', rows, 'Merci de prendre en charge le client à l’heure, en tenue et véhicule impeccables. Après la course, déposez votre facture dans votre espace chauffeur.', ['Mon espace chauffeur →', SITE + '/chauffeur/']), 'eps-dispatch-driver-' + r.id);
+        shell('La course est à vous', rows, 'Merci de prendre en charge le client à l’heure, en tenue et véhicule impeccables. La pancarte d’accueil au nom du client est jointe (PDF à afficher sur tablette ou à imprimer). Après la course, déposez votre facture dans votre espace chauffeur.', ['Mon espace chauffeur →', SITE + '/chauffeur/']), 'eps-dispatch-driver-' + r.id, await pancarte(r));
       // 3. Autres partenaires : course attribuée
       const others = await (await rest('eps_chauffeur_offers?select=chauffeur_email&emailed_at=not.is.null&reservation_id=eq.' + r.id)).json();
       for (const o of others) if (String(o.chauffeur_email).toLowerCase() !== x.chauffeur_email)
@@ -241,8 +282,8 @@ Deno.serve(async (req) => {
     const err = await mail([c.email], 'Bon de commande — ' + r.reference + ' — ' + day(r.date),
       ['Bonjour ' + c.first_name + ',', '', 'La course est à vous. Bon de commande :', ...rows.map(([k, v]) => k + ' : ' + v), '',
         'Accueil du client à votre nom, à l’heure, tenue et véhicule impeccables. Gardez ce bon de commande à bord (réservation préalable).',
-        'Après la course, envoyez votre facture à Elite Prestige Services par ce lien :', link, '', 'Elite Prestige Services'].join('\n'),
-      shell('Bon de commande', rows, 'La course est à vous. Accueil du client à votre nom, à l’heure, tenue et véhicule impeccables. Gardez ce bon de commande à bord : il prouve la réservation préalable. Après la course, envoyez votre facture à Elite Prestige Services par le bouton ci-dessous.', ['Envoyer ma facture →', link]), 'eps-group-bon-' + cid);
+        'Pancarte d’accueil au nom du client jointe (PDF à afficher sur tablette ou à imprimer).', 'Après la course, envoyez votre facture à Elite Prestige Services par ce lien :', link, '', 'Elite Prestige Services'].join('\n'),
+      shell('Bon de commande', rows, 'La course est à vous. Accueil du client à votre nom, à l’heure, tenue et véhicule impeccables. Gardez ce bon de commande à bord : il prouve la réservation préalable. La pancarte d’accueil au nom du client est jointe (PDF à afficher sur tablette ou à imprimer). Après la course, envoyez votre facture à Elite Prestige Services par le bouton ci-dessous.', ['Envoyer ma facture →', link]), 'eps-group-bon-' + cid, await pancarte(r));
     return json({ ok: true, mailed: !err, error: err || undefined });
   }
 

@@ -716,6 +716,9 @@ function openCourse(id) {
     h('div', { class: 'btns' }, !mission ? h('button', { class: 'btn quiet', onclick: () => openDispatch(b) }, 'Envoyer aux partenaires') : null, h('button', { class: 'btn quiet', onclick: () => openGroupLink(b) }, 'Lien pour un groupe WhatsApp'))));
   if (b.status === 'confirmée' || mission) body.append(groupCard(b));
   const bon = S.orders.find(o => o.reservation_id === b.id && !o.cancelled_at);
+  body.append(h('div', { class: 'card' }, h('h3', {}, 'Pancarte d’accueil'),
+    h('p', { class: 'hint', style: 'margin:0 0 4px' }, 'Pancarte au nom du client (' + (b.customer_name || 'client') + '), à afficher sur tablette ou à imprimer. Le chauffeur partenaire la reçoit aussi avec son bon de commande.'),
+    h('div', { class: 'btns' }, h('button', { class: 'btn quiet', onclick: () => openPancarte(b) }, 'Ouvrir la pancarte (PDF)'))));
   body.append(h('div', { class: 'card' }, h('h3', {}, 'Bon de commande'),
     h('p', { class: 'hint', style: 'margin:0 0 4px' }, bon ? bon.number + ', établi le ' + fmtStamp(bon.booked_at) + '.' : 'À établir avant la prise en charge : c’est ta preuve de réservation préalable en cas de contrôle.'),
     h('div', { class: 'btns' }, bon ? h('button', { class: 'btn quiet', onclick: () => { closeSheet(); openOrderView(bon); } }, 'Voir le bon ' + bon.number)
@@ -1294,6 +1297,15 @@ function groupCard(b) {
   return box;
 }
 
+async function openPancarte(b) {
+  const w = window.open('', '_blank');
+  try {
+    const r = await fetch(SB + '/functions/v1/eps-dispatch', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + await token() }, body: JSON.stringify({ action: 'pancarte', reservation_id: b.id }) });
+    if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || 'Erreur ' + r.status);
+    const u = URL.createObjectURL(await r.blob());
+    if (w) w.location.href = u; else location.href = u;
+  } catch (e) { if (w) w.close(); toast(e.message, true); }
+}
 /* ================= Messages ================= */
 function renderInbox(v) {
   const left = h('div'), right = h('div');

@@ -13,6 +13,7 @@
 <style>
 /* Pancarte d'accueil plein écran (06/12/2026), d'après le modèle PDF d'Anthony. */
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0;height:100%;background:#000;color:#c9ad73;font-family:"Times New Roman","Liberation Serif",Times,serif;overflow:hidden;-webkit-font-smoothing:antialiased}
 #sign{position:fixed;inset:0;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
 .frame{height:100%;border:2px solid #9b8256;padding:6px}
@@ -25,10 +26,10 @@ html,body{margin:0;height:100%;background:#000;color:#c9ad73;font-family:"Times 
 #cities{letter-spacing:.22em;font-size:clamp(11px,2.6vmin,26px);margin-right:-.22em}
 .url{font-size:clamp(10px,1.9vmin,18px)}
 #bar{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:8px;z-index:2;transition:opacity .4s}
-#bar button{font:600 14px system-ui,sans-serif;padding:10px 14px;border-radius:999px;border:1px solid #6e5c3c;background:rgba(20,20,20,.92);color:#e5c389;cursor:pointer}
+#bar button{white-space:nowrap;font:600 14px system-ui,sans-serif;padding:10px 14px;border-radius:999px;border:1px solid #6e5c3c;background:rgba(20,20,20,.92);color:#e5c389;cursor:pointer}
 #bar.hide{opacity:0;pointer-events:none}
 #msg{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font:600 18px system-ui,sans-serif;color:#e5c389;background:#000}
-#rot{display:none;position:fixed;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);font:600 13px system-ui,sans-serif;color:#b3ada2;background:rgba(20,20,20,.92);padding:6px 12px;border-radius:999px;z-index:2}
+#rot{display:none;white-space:nowrap;position:fixed;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);font:600 13px system-ui,sans-serif;color:#b3ada2;background:rgba(20,20,20,.92);padding:6px 12px;border-radius:999px;z-index:2}
 @media (orientation:portrait){#rot{display:block}.box{min-height:16vh}}
 </style>
 </head>

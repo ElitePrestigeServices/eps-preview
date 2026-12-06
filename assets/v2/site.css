@@ -375,3 +375,8 @@ html[lang|=zh] h1,html[lang|=zh] h2,html[lang|=zh] h3{font-family:"Songti SC","N
 
 /* Chiffres 1-2-3 centrés dans les pastilles (23/11/2026) */
 .how li::before{font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1;line-height:36px;text-align:center;padding:0;align-self:start}
+
+/* 06/12/2026 : 6 vignettes (dont 2 « Bientôt ») → 3 colonnes sur grand écran */
+@media (min-width:821px){.services.six{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.service .ph{position:relative}
+.service .soon{position:absolute;top:10px;left:10px;background:var(--gold,#c9ad73);color:#1a1408;font:700 12px/1 system-ui,sans-serif;letter-spacing:.04em;padding:7px 10px;border-radius:999px;text-transform:uppercase}

@@ -68,7 +68,7 @@ html=f'''<!doctype html>
 
 <section class="sec" id="services" aria-labelledby="services-t" style="padding-top:0"><div class="wrap">
   <div class="sec-head"><div><h2 id="services-t">Nos services</h2><p class="lead">Aéroports, hôtels, ports et événements : un chauffeur privé pour chaque déplacement, sur la Côte d’Azur et à Paris.</p></div></div>
-  <div class="services">{S}</div>
+  <div class="services six">{S}</div>
 </div></section>
 
 <section class="sec" id="vehicules" aria-labelledby="vehicules-t" style="padding-top:0"><div class="wrap">

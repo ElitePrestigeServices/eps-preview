@@ -305,3 +305,8 @@
 ## 2026-12-06 18:50 — File d'envoi CRM (mails de partenariat demain 9 h 40)
 - Table `eps_crm_outbox` (RLS admin) + fonction `eps-crm-outbox` (envoie seulement les mails déjà en file, depuis contact@) + pg_cron `eps-crm-outbox` (*/10, 7-17 h UTC, lun-ven).
 - 7 mails de partenariat validés par Anthony mis en file pour le lundi 07/12/2026 à 9 h 40 (GreenBees en version hélicoptère, 6 partenaires jet). Après envoi : activité notée et statut partenaire « contacté ».
+
+## 2026-12-06 19:05 — Avis Google de vrais clients
+- Page `/avis/` (noindex, Disallow) qui redirige vers la page d'avis Google d'EPS (place_id ChIJEVNnUrqVbEsRCErVWtfkE2Q).
+- Admin : bouton « Demander un avis » (WhatsApp prérempli) sur chaque course + entrée « Demander un avis Google » dans Plus.
+- Mail automatique : `eps_queue_review_requests()` (pg_cron `eps-review-requests`, 10 h 07) met en file un mail FR/EN le lendemain d'une course confirmée (une seule fois, colonne `review_requested_at`) ; envoi par `eps-crm-outbox` (cron passé à tous les jours).

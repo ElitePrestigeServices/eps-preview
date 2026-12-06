@@ -326,3 +326,4 @@
 ## 2026-12-06 20:25 — Nos services : Mariages, Location de villas, Sécurité privée
 - 3 nouvelles vignettes (images d'Anthony) dans « Nos services » sur FR/EN/IT/ES (i18n) et /ru/, /zh/ : Mariages (lien page mariage), Location de villas et Sécurité privée en « Bientôt » avec bouton WhatsApp « Être prévenu ». Aucun prix, aucun nom de partenaire.
 - 20:45 : à la demande d'Anthony, images noires remplacées par des photos libres Unsplash (licence Unsplash) : cindy baffour (mariés en voiture), Michael Lock (piscine face à la mer), Job Moses (agent de sécurité). Crédits ajoutés, textes alternatifs traduits.
+- 20:55 : vignette « Équipages de yachts » (photo Unsplash Jannis Lucas, Port Hercule) dans Nos services, FR/EN/IT/ES/RU/ZH, lien vers la page yachting.

@@ -83,6 +83,28 @@ Deno.serve(async (req) => {
     return new Response(bin, { headers: { ...cors, 'Content-Type': 'application/pdf', 'Content-Disposition': 'inline; filename="' + f.filename + '"', 'Cache-Control': 'no-store' } });
   }
 
+  // Pancarte plein écran sur le site (/chauffeur/pancarte/?t=…) : jeton du chauffeur (lien de facture ou lien d'acceptation)
+  if (body?.action === 'pancarte_view' || body?.action === 'pancarte_pdf') {
+    const token = String(body.token || ''); if (!/^[a-f0-9]{64}$/.test(token)) return json({ result: 'lien invalide' });
+    const th = await sha(token); let resId = '';
+    const [c] = await (await rest('eps_group_candidates?select=reservation_id,status&access_token_hash=eq.' + th)).json();
+    if (c && c.status === 'confirmé') resId = c.reservation_id;
+    if (!resId) {
+      const [o] = await (await rest('eps_chauffeur_offers?select=reservation_id,chauffeur_email&token_hash=eq.' + th)).json();
+      if (o) { const [m] = await (await rest('eps_chauffeur_missions?select=status,chauffeur_email&reservation_id=eq.' + o.reservation_id)).json();
+        if (m && m.status === 'acceptée' && String(m.chauffeur_email).toLowerCase() === String(o.chauffeur_email).toLowerCase()) resId = o.reservation_id; }
+    }
+    if (!resId) return json({ result: 'lien invalide' });
+    const [r] = await (await rest('eps_reservations?select=reference,customer_name,departure,destination,date,time,status&id=eq.' + resId)).json();
+    if (!r || r.status === 'annulée') return json({ result: 'lien invalide' });
+    if (r.date && Date.now() > new Date(r.date + 'T23:59:59Z').getTime() + 3 * 86400000) return json({ result: 'expiré' });
+    if (body.action === 'pancarte_pdf') {
+      const [f] = await pancarte(r); if (!f) return json({ error: 'Pancarte indisponible' }, 503);
+      return new Response(Uint8Array.from(atob(f.content), ch => ch.charCodeAt(0)), { headers: { ...cors, 'Content-Type': 'application/pdf', 'Content-Disposition': 'inline; filename="' + f.filename + '"', 'Cache-Control': 'no-store' } });
+    }
+    return json({ result: 'ok', name: r.customer_name || 'Client', paris: /paris|cdg|roissy|orly|bourget|versailles|disney|marne/i.test(String(r.departure) + ' ' + String(r.destination)), date: r.date, time: String(r.time || '').slice(0, 5) });
+  }
+
   if (body?.action === 'notify') {
     const auth = req.headers.get('authorization') || '';
     if (!auth.startsWith('Bearer ')) return json({ error: 'Connexion admin requise' }, 401);
@@ -132,8 +154,8 @@ Deno.serve(async (req) => {
         shell('Course attribuée', [['Chauffeur', who + ' · ' + (p?.phone || '')], ...ride(r), ['Rémunération', eur(pr?.amount_cents || 0) + ' HT']], 'Le chauffeur a reçu les coordonnées du client.', ['Ouvrir le pilotage →', SITE + '/admin/']), 'eps-dispatch-admin-' + r.id);
       // 2. Chauffeur : confirmation avec les infos client
       const rows: [string, string][] = [...ride(r), ['Client', (r.customer_name || '') + ' · ' + (r.customer_phone || '')], ...(r.notes ? [['Notes', r.notes] as [string, string]] : []), ['Rémunération', eur(pr?.amount_cents || 0) + ' HT' + (p?.vat_registered ? ' + TVA' : '')]];
-      await mail([x.chauffeur_email], 'Course confirmée — ' + r.reference, ['La course est à vous.', ...rows.map(([k, v]) => k + ' : ' + v), '', 'Facture à adresser à Elite Prestige Services après la course (dépôt dans votre espace chauffeur).', SITE + '/chauffeur/'].join('\n'),
-        shell('La course est à vous', rows, 'Merci de prendre en charge le client à l’heure, en tenue et véhicule impeccables. La pancarte d’accueil au nom du client est jointe (PDF à afficher sur tablette ou à imprimer). Après la course, déposez votre facture dans votre espace chauffeur.', ['Mon espace chauffeur →', SITE + '/chauffeur/']), 'eps-dispatch-driver-' + r.id, await pancarte(r));
+      await mail([x.chauffeur_email], 'Course confirmée — ' + r.reference, ['La course est à vous.', ...rows.map(([k, v]) => k + ' : ' + v), '', 'Pancarte d’accueil en plein écran : ' + SITE + '/chauffeur/pancarte/?t=' + token, 'Facture à adresser à Elite Prestige Services après la course (dépôt dans votre espace chauffeur).', SITE + '/chauffeur/'].join('\n'),
+        shell('La course est à vous', rows, 'Merci de prendre en charge le client à l’heure, en tenue et véhicule impeccables. La pancarte d’accueil au nom du client s’affiche en plein écran ici : <a href="' + SITE + '/chauffeur/pancarte/?t=' + token + '" style="color:#e5c389">ouvrir la pancarte</a> (aussi jointe en PDF pour l’imprimer). Après la course, déposez votre facture dans votre espace chauffeur.', ['Mon espace chauffeur →', SITE + '/chauffeur/']), 'eps-dispatch-driver-' + r.id, await pancarte(r));
       // 3. Autres partenaires : course attribuée
       const others = await (await rest('eps_chauffeur_offers?select=chauffeur_email&emailed_at=not.is.null&reservation_id=eq.' + r.id)).json();
       for (const o of others) if (String(o.chauffeur_email).toLowerCase() !== x.chauffeur_email)
@@ -282,8 +304,8 @@ Deno.serve(async (req) => {
     const err = await mail([c.email], 'Bon de commande — ' + r.reference + ' — ' + day(r.date),
       ['Bonjour ' + c.first_name + ',', '', 'La course est à vous. Bon de commande :', ...rows.map(([k, v]) => k + ' : ' + v), '',
         'Accueil du client à votre nom, à l’heure, tenue et véhicule impeccables. Gardez ce bon de commande à bord (réservation préalable).',
-        'Pancarte d’accueil au nom du client jointe (PDF à afficher sur tablette ou à imprimer).', 'Après la course, envoyez votre facture à Elite Prestige Services par ce lien :', link, '', 'Elite Prestige Services'].join('\n'),
-      shell('Bon de commande', rows, 'La course est à vous. Accueil du client à votre nom, à l’heure, tenue et véhicule impeccables. Gardez ce bon de commande à bord : il prouve la réservation préalable. La pancarte d’accueil au nom du client est jointe (PDF à afficher sur tablette ou à imprimer). Après la course, envoyez votre facture à Elite Prestige Services par le bouton ci-dessous.', ['Envoyer ma facture →', link]), 'eps-group-bon-' + cid, await pancarte(r));
+        'Pancarte d’accueil en plein écran : ' + SITE + '/chauffeur/pancarte/?t=' + token + ' (aussi jointe en PDF pour l’imprimer).', 'Après la course, envoyez votre facture à Elite Prestige Services par ce lien :', link, '', 'Elite Prestige Services'].join('\n'),
+      shell('Bon de commande', rows, 'La course est à vous. Accueil du client à votre nom, à l’heure, tenue et véhicule impeccables. Gardez ce bon de commande à bord : il prouve la réservation préalable. La pancarte d’accueil au nom du client s’affiche en plein écran ici : <a href="' + SITE + '/chauffeur/pancarte/?t=' + token + '" style="color:#e5c389">ouvrir la pancarte</a> (aussi jointe en PDF pour l’imprimer). Après la course, envoyez votre facture à Elite Prestige Services par le bouton ci-dessous.', ['Envoyer ma facture →', link]), 'eps-group-bon-' + cid, await pancarte(r));
     return json({ ok: true, mailed: !err, error: err || undefined });
   }
 

@@ -394,7 +394,7 @@ async function loadDrivers() {
   ]);
   S.drivers = p.error ? [] : p.data; S.docs = dcs.error ? [] : dcs.data; S.missions = m.error ? [] : m.data;
 }
-async function reload() { cRows = null; cMonthLoaded = ''; await loadCore(); if (tab === 'crm' || S.contacts) await loadCrm(); if (tab === 'drivers' || S.drivers) await loadDrivers(); render(); }
+async function reload() { cRows = null; cMonthLoaded = ''; S.svc = null; await loadCore(); if (tab === 'crm' || S.contacts) await loadCrm(); if (tab === 'drivers' || S.drivers) await loadDrivers(); render(); }
 
 /* ================= Courses : statut & prix ================= */
 function stage(b) {
@@ -875,6 +875,70 @@ function renderPartners(v) {
     h('div', { class: 'stat' }, h('div', { class: 'v' }, eur(total)), h('div', { class: 'l' }, 'Commissions à reverser'))),
     h('p', { class: 'hint' }, 'Chaque partenaire a un lien personnel : ses réservations passent au tarif fixe, sans majoration, avec sa remise déjà déduite du prix affiché. Si tu lui as donné une commission à la place, tu la reverses sur les courses payées.'));
   v.append(h('div', { class: 'grid-desk' }, left, right));
+  v.append(renderSvcPartners());
+}
+/* ===== Partenaires prestations (hélicoptère, jet, yacht) : apport d'affaires ===== */
+const SVC_CAT = { helicoptere: 'Hélicoptère', jet: 'Jet privé', yacht: 'Yacht', autre: 'Autre' };
+const SVC_ST = ['à contacter', 'contacté', 'en discussion', 'contrat signé', 'refusé'];
+const SVC_CLS = { 'à contacter': 'wait', 'contacté': '', 'en discussion': 'partner', 'contrat signé': 'ok', 'refusé': 'alert' };
+const SVC_COLS = 'id,company_name,email,phone,city,notes,partner_category,partner_status,partner_commission,partner_website,partner_blurb,show_on_site,contract_signed_at';
+async function loadSvc() { const x = await db.from('eps_crm_contacts').select(SVC_COLS).eq('contact_type', 'partenaire').order('company_name'); S.svc = x.error ? [] : x.data; }
+const SVC_MAIL = {
+  helicoptere: ['Partenariat Elite Prestige Services : vols en hélicoptère pour nos clients', 'une compagnie d’hélicoptère pour les demandes de vols', 'vous assurez le vol et le facturez directement au client', 'chaque vol réalisé', 'vos passagers ont besoin d’un transfert entre l’héliport et leur hôtel ou leur villa'],
+  jet: ['Partenariat Elite Prestige Services : vols privés pour nos clients', 'un spécialiste du jet privé pour les demandes de vols', 'vous organisez le vol et le facturez directement au client', 'chaque vol réalisé', 'vos passagers ont besoin d’un transfert entre l’aéroport (Nice, Cannes-Mandelieu, Paris-Le Bourget) et leur hôtel ou leur villa'],
+  yacht: ['Partenariat Elite Prestige Services : sorties en mer pour nos clients', 'un partenaire yacht pour les demandes de sorties en mer', 'vous assurez la prestation et la facturez directement au client', 'chaque location réalisée', 'vos invités ont besoin d’un transfert jusqu’au port'],
+};
+function svcMail(cat) {
+  const m = SVC_MAIL[cat] || SVC_MAIL.jet;
+  return [m[0], 'Bonjour,\n\nJe suis Anthony, fondateur d’Elite Prestige Services, chauffeur privé haut de gamme basé à Cannes (Côte d’Azur et Paris).\n\nNous travaillons avec nos partenaires sur un modèle d’apport d’affaires, et nous souhaitons intégrer ' + m[1] + ' de nos clients (hôtels, événements, clientèle d’affaires).\n\nNotre fonctionnement :\n- nous vous transmettons le client et sa demande ;\n- ' + m[2] + ' ;\n- vous nous reversez une commission sur ' + m[3] + '.\n\nVous n’avez rien à avancer ni à gérer de notre côté : vous recevez simplement des clients en plus. Et si ' + m[4] + ', nous nous en chargeons avec le véhicule de leur choix : berline, van ou Classe S.\n\nSi ce fonctionnement vous convient, il vous suffit de me répondre avec votre taux de commission habituel et la personne à qui adresser les demandes.\n\nBien cordialement,\n\nAnthony\nElite Prestige Services\ncontact@elite-prestige-services.fr\nWhatsApp : +33 7 45 49 53 21\nelite-prestige-services.fr'];
+}
+function renderSvcPartners() {
+  const box = h('div', { style: 'margin-top:28px' });
+  box.append(h('h2', {}, 'Partenaires prestations : hélicoptère, jet, yacht'),
+    h('p', { class: 'hint' }, 'Apport d’affaires : tu leur envoies le client, ils le facturent et te reversent une commission. Ceux en « contrat signé » cochés « visible sur le site » apparaissent dans la section Partenaires du site.'));
+  if (!S.svc) { box.append(h('div', { class: 'empty-note' }, 'Chargement…')); loadSvc().then(() => tab === 'partners' && render()); return box; }
+  for (const cat of Object.keys(SVC_CAT)) {
+    const list = S.svc.filter(c => (c.partner_category || 'autre') === cat); if (!list.length) continue;
+    box.append(h('h3', { style: 'margin:16px 0 8px' }, SVC_CAT[cat] + ' (' + list.length + ')'));
+    const l = h('div', { class: 'list' });
+    for (const c of list) l.append(h('button', { class: 'row', onclick: () => openSvc(c.id) },
+      h('span', { class: 'dot ' + (c.partner_status === 'contrat signé' ? 'ok' : '') }),
+      h('span', { class: 'main' }, h('div', { class: 't' }, c.company_name), h('div', { class: 's' }, [c.city, c.email || 'pas d’e-mail'].filter(Boolean).join(' · '))),
+      h('span', { class: 'end' }, h('span', { class: 'badge ' + (SVC_CLS[c.partner_status] || '') }, c.partner_status), c.partner_commission ? Number(c.partner_commission) + ' %' : ''), chev()));
+    box.append(l);
+  }
+  box.append(h('div', { class: 'btns', style: 'max-width:420px' }, h('button', { class: 'btn quiet', onclick: () => openSvc(null) }, 'Ajouter un partenaire prestation')));
+  return box;
+}
+function openSvc(id) {
+  const c = id ? S.svc.find(x => x.id === id) : {};
+  const sel = (name, opts, val) => h('select', { name }, opts.map(([k, l]) => h('option', { value: k, selected: k === val ? true : null }, l)));
+  const notes = h('textarea', { name: 'notes', rows: '4' }); notes.value = c.notes || '';
+  const blurb = h('textarea', { name: 'partner_blurb', rows: '2', maxlength: '160', placeholder: 'Ex. Vols en hélicoptère depuis Cannes-Mandelieu' }); blurb.value = c.partner_blurb || '';
+  const f = h('form', { onsubmit: async e => {
+    e.preventDefault(); const v = Object.fromEntries(new FormData(f));
+    const row = { company_name: v.company_name.trim(), email: cleanEmail(v.email) || null, phone: v.phone || null, city: v.city || null, notes: v.notes || null,
+      partner_category: v.partner_category, partner_status: v.partner_status, partner_commission: v.partner_commission === '' ? null : Number(v.partner_commission),
+      partner_website: v.partner_website || null, partner_blurb: v.partner_blurb || null, show_on_site: !!v.show_on_site,
+      contract_signed_at: v.partner_status === 'contrat signé' ? (c.contract_signed_at || new Date().toISOString().slice(0, 10)) : null };
+    const x = id ? await db.from('eps_crm_contacts').update(row).eq('id', id) : await db.from('eps_crm_contacts').insert({ ...row, contact_type: 'partenaire', source: 'Partenaires prestations (admin)' });
+    if (x.error) return toast(x.error.message, true);
+    toast('Partenaire enregistré.'); closeSheet(); await loadSvc(); render();
+  } },
+    fld('Nom', h('input', { name: 'company_name', required: true, value: c.company_name || '' })),
+    h('div', { class: 'grid2' }, fld('Activité', sel('partner_category', Object.entries(SVC_CAT), c.partner_category || 'jet')), fld('Statut', sel('partner_status', SVC_ST.map(x => [x, x[0].toUpperCase() + x.slice(1)]), c.partner_status || 'à contacter'))),
+    h('div', { class: 'grid2' }, fld('E-mail', h('input', { name: 'email', type: 'email', value: c.email || '' })), fld('Téléphone', h('input', { name: 'phone', value: c.phone || '' }))),
+    h('div', { class: 'grid2' }, fld('Ville / base', h('input', { name: 'city', value: c.city || '' })), fld('Commission (%)', h('input', { name: 'partner_commission', type: 'number', min: '0', max: '50', step: '0.5', value: c.partner_commission ?? '' }))),
+    fld('Site web', h('input', { name: 'partner_website', type: 'url', placeholder: 'https://', value: c.partner_website || '' })),
+    fld('Phrase affichée sur le site', blurb, 'Visible seulement si le contrat est signé et la case ci-dessous cochée. Jamais de prix.'),
+    h('label', { class: 'field', style: 'flex-direction:row;align-items:center;gap:10px' }, h('input', { type: 'checkbox', name: 'show_on_site', checked: c.show_on_site ? true : null, style: 'width:auto' }), h('span', {}, 'Visible sur le site (section Partenaires)')),
+    fld('Notes', notes),
+    h('button', { class: 'btn primary', type: 'submit' }, id ? 'Enregistrer' : 'Ajouter'));
+  const body = h('div');
+  if (id && c.email) { const [sj, tx] = svcMail(c.partner_category); body.append(h('div', { class: 'btns' }, h('button', { class: 'btn', onclick: () => openCompose(c.email, c.id, c.company_name, sj, tx) }, 'Écrire le mail de partenariat'))); }
+  if (id && c.phone) body.append(h('div', { class: 'btns' }, h('a', { class: 'btn quiet', href: 'https://wa.me/' + c.phone.replace(/[^0-9]/g, '').replace(/^0/, '33'), target: '_blank', rel: 'noopener' }, 'WhatsApp')));
+  body.append(f);
+  openSheet(id ? c.company_name : 'Nouveau partenaire prestation', body);
 }
 const slug = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 20);
 function partnerDealText(p) {
@@ -1016,10 +1080,10 @@ function renderCrm(v) {
   v.append(h('div', { class: 'grid-desk rev' }, right, left));
 }
 /* 10/11/2026 (Anthony) : écrire / répondre depuis le CRM avec contact@elite-prestige-services.fr (plus l'appli Gmail du téléphone). */
-function openCompose(to, contactId, company) {
+function openCompose(to, contactId, company, preSubj, preText) {
   const toI = h('input', { type: 'email', inputmode: 'email', autocapitalize: 'none', value: to || '', placeholder: 'adresse@client.fr' });
-  const subj = h('input', { placeholder: 'Objet' });
-  const txt = h('textarea', { rows: '10' }); txt.value = 'Bonjour,\n\n\n\nAnthony\nElite Prestige Services\n07 45 49 53 21';
+  const subj = h('input', { placeholder: 'Objet', value: preSubj || '' });
+  const txt = h('textarea', { rows: preText ? '18' : '10' }); txt.value = preText || 'Bonjour,\n\n\n\nAnthony\nElite Prestige Services\n07 45 49 53 21';
   const st = h('p', { class: 'hint', 'aria-live': 'polite' });
   const send = h('button', { class: 'btn', onclick: async () => {
     const t = toI.value.trim(), s = subj.value.trim(), m = txt.value.trim();

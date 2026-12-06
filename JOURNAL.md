@@ -295,3 +295,9 @@
 - Nouvelle carte Jet privé (image `assets/v2/jet-flotte.webp`) entre Hélicoptère et Yacht, bouton WhatsApp « Être prévenu ».
 - Flotte passée en 4 colonnes (`.fleet.seven`) : 4 véhicules en haut, 3 « Bientôt » en dessous ; traductions EN/IT/ES/RU/ZH.
 - CRM : GreenBees Helico passé en « partenaire » ; ajout Azur Hélicoptère, Nautibliss, Yacht Miss Candy (partenaires, sans e-mail public).
+
+## 2026-12-06 18:40 — Partenaires prestations (hélico, jet, yacht)
+- Supabase : colonnes partenaire sur `eps_crm_contacts` (partner_category, partner_status, partner_commission, partner_website, partner_blurb, show_on_site, contract_signed_at) + fonction publique `eps_public_partners()` (seulement contrat signé + visible).
+- Admin, onglet Partenaires : nouvelle section « Partenaires prestations » par activité, fiche éditable, bouton « Écrire le mail de partenariat » (mail prérempli, Anthony appuie sur Envoyer).
+- Site : section « Nos partenaires » (`#partenaires`, `assets/v2/partners.js`), masquée tant qu'aucun partenaire n'est signé et visible ; traduite.
+- Contrat d'apporteur d'affaires rédigé (doc Claude).

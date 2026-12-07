@@ -371,3 +371,8 @@
 - Cause : périodes glissantes (« Aujourd’hui » = 24 h glissantes), et beaucoup de robots (Google rend les pages avec un fuseau américain, robots asiatiques) mal filtrés.
 - eps_admin_stats v3 (migration) : périodes calées sur minuit à Paris ; ne compte que les vrais visiteurs (fuseau européen/africain, ou venu d’un site référent, ou plusieurs pages / une action) ; spammeurs écartés (serpcraft ajouté) ; renvoie la période précédente.
 - Admin > Statistiques : chaque chiffre affiche ↑ / ↓ par rapport à la période précédente (hier, 7 jours d’avant…), période affichée en clair, « Vrais visiteurs ».
+
+## 2026-12-08 00:45 — IndexNow (Bing) : ne plus oublier de pages
+- Constat : le déploiement du retrait « eau et chargeurs » (32 pages) avait échoué pendant la panne GitHub ; le déploiement suivant ne signalait à Bing que les fichiers du dernier commit → ces 32 pages n’ont pas été signalées (Bing les reverra via le sitemap ; changement mineur).
+- Correctif : l’étape IndexNow compare maintenant avec le dernier déploiement réussi (repli : commit avant le push, puis HEAD~1) ; fetch-depth 50.
+- Vérifié : pages jet/hélico signalées le 07/12 (139 URL, réponse 200), pages villa/équipages (137 URL, 200), « Notre flotte » (32 URL, 200).

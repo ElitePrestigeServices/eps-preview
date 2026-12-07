@@ -1496,11 +1496,20 @@ async function renderStats(v) {
   const { data, error } = await db.rpc('eps_admin_stats', { p_days: statDays });
   box.replaceChildren();
   if (error || !data) { box.append(h('p', { class: 'hint' }, 'Statistiques indisponibles : ' + (error && error.message || 'réponse vide'))); return; }
-  const stat = (val, label) => h('div', { class: 'stat' }, h('div', { class: 'v' }, String(val ?? 0)), h('div', { class: 'l' }, label));
+  // 07/12/2026 : chaque chiffre est comparé à la période précédente de même durée (flèche verte ↑ / rouge ↓).
+  const P = data.precedent || {}, prevLbl = statDays === 1 ? 'hier' : statDays + ' jours d’avant';
+  const trend = (cur, prev) => {
+    cur = cur || 0; prev = prev || 0;
+    if (cur === prev) return h('div', { class: 'l', style: 'font-size:12px' }, '= pareil que ' + prevLbl + ' (' + prev + ')');
+    const up = cur > prev;
+    return h('div', { class: 'l', style: 'font-size:12px;font-weight:600;color:' + (up ? '#3fa66b' : '#d0574b') }, (up ? '↑ +' : '↓ ') + (cur - prev) + ' par rapport à ' + prevLbl + ' (' + prev + ')');
+  };
+  const stat = (key, label) => h('div', { class: 'stat' }, h('div', { class: 'v' }, String(data[key] ?? 0)), h('div', { class: 'l' }, label), trend(data[key], P[key]));
+  box.append(h('p', { class: 'hint', style: 'margin:0 0 10px' }, statDays === 1 ? 'Aujourd’hui, depuis minuit.' : 'Du ' + (data.depuis || '') + ' à aujourd’hui (' + statDays + ' jours).'));
   box.append(h('div', { class: 'stats', style: 'margin-bottom:16px' },
-    stat(data.visiteurs, 'Visiteurs'), stat(data.pages_vues, 'Pages vues'),
-    stat(data.formulaire_ouvert, 'Ont commencé une réservation'), stat(data.reservations_envoyees, 'Réservations envoyées'),
-    stat(data.clics_whatsapp, 'Clics WhatsApp'), stat(data.visiteurs ? Math.round(100 * (data.formulaire_ouvert || 0) / data.visiteurs) + ' %' : '0 %', 'Taux d’intérêt')));
+    stat('visiteurs', 'Vrais visiteurs'), stat('pages_vues', 'Pages vues'),
+    stat('formulaire_ouvert', 'Ont commencé une réservation'), stat('reservations_envoyees', 'Réservations envoyées'),
+    stat('clics_whatsapp', 'Clics WhatsApp')));
   const table = (title, rows, a, b, fmt) => {
     if (!rows || !rows.length) return;
     box.append(h('h2', {}, title), h('div', { class: 'list', style: 'margin-bottom:16px' }, ...rows.map(r =>
@@ -1508,7 +1517,7 @@ async function renderStats(v) {
   };
   const max = Math.max(1, ...(data.par_jour || []).map(r => r.visiteurs));
   if (data.par_jour && data.par_jour.length > 1) {
-    box.append(h('h2', {}, 'Visiteurs par jour'), h('div', { class: 'card', style: 'display:flex;align-items:flex-end;gap:4px;height:140px;overflow-x:auto' },
+    box.append(h('h2', {}, 'Vrais visiteurs par jour'), h('div', { class: 'card', style: 'display:flex;align-items:flex-end;gap:4px;height:140px;overflow-x:auto' },
       ...data.par_jour.map(r => h('div', { title: r.jour + ' : ' + r.visiteurs + ' visiteurs', style: 'flex:1;min-width:10px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:10px;color:var(--ink-2)' },
         h('div', { style: 'width:100%;background:var(--gold, #c9a35b);border-radius:3px 3px 0 0;height:' + Math.max(3, Math.round(100 * r.visiteurs / max)) + 'px' }), r.jour.slice(0, 2)))));
   }
@@ -1517,7 +1526,7 @@ async function renderStats(v) {
   table('Appareils', data.appareils, 'appareil', 'visiteurs');
   table('Langue du site', data.langues, 'langue', 'visiteurs');
   table('Fuseau horaire des visiteurs', data.fuseaux, 'fuseau', 'visiteurs', x => x.replace('_', ' '));
-  if (data.robots_ecartes) box.append(h('p', { class: 'hint' }, data.robots_ecartes + ' visite(s) de robots écartée(s) (fuseau UTC ou asiatique, faux sites référents) : seuls les vrais visiteurs sont comptés.'));
+  if (data.robots_ecartes) box.append(h('p', { class: 'hint' }, data.robots_ecartes + ' passage(s) de robots écarté(s) (robots de Google et des moteurs de recherche, outils SEO, spammeurs) : seuls les vrais visiteurs sont comptés.'));
   box.append(h('p', { class: 'hint' }, 'Statistiques anonymes, sans cookie. Ton appareil n’est pas compté si tu as touché ton nom dans les mentions légales ou ouvert le site avec #nostats (#stats pour être recompté).'));
 }
 

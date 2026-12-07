@@ -365,3 +365,9 @@
 
 ## 2026-12-07 20:20 — « À bord : eau et chargeurs » retiré
 - Demande d’Anthony (« c’est nul ») : phrase retirée partout (32 fichiers, 6 langues : accueil, pages aéroport/transferts, RU/ZH).
+
+## 2026-12-07 22:45 — Statistiques admin plus fiables
+- Anthony : « un coup 12, après 1, on ne sait plus si c’est en hausse ou en baisse ».
+- Cause : périodes glissantes (« Aujourd’hui » = 24 h glissantes), et beaucoup de robots (Google rend les pages avec un fuseau américain, robots asiatiques) mal filtrés.
+- eps_admin_stats v3 (migration) : périodes calées sur minuit à Paris ; ne compte que les vrais visiteurs (fuseau européen/africain, ou venu d’un site référent, ou plusieurs pages / une action) ; spammeurs écartés (serpcraft ajouté) ; renvoie la période précédente.
+- Admin > Statistiques : chaque chiffre affiche ↑ / ↓ par rapport à la période précédente (hier, 7 jours d’avant…), période affichée en clair, « Vrais visiteurs ».

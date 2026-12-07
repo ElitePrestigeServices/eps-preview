@@ -358,3 +358,7 @@
 
 ## 2026-12-07 19:30 — Message après la course : guide Clic&Site
 - Admin : le message WhatsApp « Demander un avis » (bouton sur chaque course + entrée Plus) ajoute « Nos bonnes adresses sur la Côte d’Azur » vers clicandsite.fr/cote-d-azur/ (FR) et clicandsite.com/french-riviera/ (EN), avec ?src=van-eps pour mesurer.
+
+## 2026-12-07 19:55 — « Notre flotte », sans mouchoirs
+- Accueil FR/EN/IT/ES/RU/ZH : titre « Nos véhicules » → « Notre flotte » (id #vehicules inchangé, menu inchangé), sous-titre « Quatre catégories Mercedes avec chauffeur, et l’hélicoptère, le jet privé ou le yacht avec nos partenaires. » ; i18n.js?v=20261207-flotte.
+- Demande d’Anthony : « mouchoirs » retiré partout (33 fichiers, 6 langues) → « À bord : eau et chargeurs de téléphone ».

@@ -362,3 +362,6 @@
 ## 2026-12-07 19:55 — « Notre flotte », sans mouchoirs
 - Accueil FR/EN/IT/ES/RU/ZH : titre « Nos véhicules » → « Notre flotte » (id #vehicules inchangé, menu inchangé), sous-titre « Quatre catégories Mercedes avec chauffeur, et l’hélicoptère, le jet privé ou le yacht avec nos partenaires. » ; i18n.js?v=20261207-flotte.
 - Demande d’Anthony : « mouchoirs » retiré partout (33 fichiers, 6 langues) → « À bord : eau et chargeurs de téléphone ».
+
+## 2026-12-07 20:20 — « À bord : eau et chargeurs » retiré
+- Demande d’Anthony (« c’est nul ») : phrase retirée partout (32 fichiers, 6 langues : accueil, pages aéroport/transferts, RU/ZH).

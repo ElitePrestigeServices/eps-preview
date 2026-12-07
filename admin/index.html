@@ -1165,7 +1165,7 @@ function openCampaign(camp) {
 }
 
 /* ================= Chauffeurs (documents + dispatch) ================= */
-const DOC_TYPES = { carte_vtc: 'Carte VTC (recto)', carte_vtc_verso: 'Carte VTC (verso)', permis_recto: 'Permis (recto)', permis_verso: 'Permis (verso)', identite_recto: 'Identité (recto)', identite_verso: 'Identité (verso)', registre_vtc: 'Registre VTC (EVTC)', identite_siret: 'Kbis / SIRET', rc_pro: 'RC Pro', assurance_auto: 'Assurance véhicule', carte_grise: 'Carte grise' };
+const DOC_TYPES = { photo_vehicule_1: 'Photo du véhicule', photo_vehicule_2: 'Photo du véhicule (2)', carte_vtc: 'Carte VTC (recto)', carte_vtc_verso: 'Carte VTC (verso)', permis_recto: 'Permis (recto)', permis_verso: 'Permis (verso)', identite_recto: 'Identité (recto)', identite_verso: 'Identité (verso)', registre_vtc: 'Registre VTC (EVTC)', identite_siret: 'Kbis / SIRET', rc_pro: 'RC Pro', assurance_auto: 'Assurance véhicule', carte_grise: 'Carte grise' };
 const DRIVER_STATE = { approved: ['Validé', 'ok'], pending: ['À valider', 'wait'], suspended: ['Suspendu', 'alert'], rejected: ['Refusé', ''] };
 function renderDrivers(v) {
   if (!S.drivers) { v.append(h('p', { class: 'hint' }, 'Chargement…')); return; }

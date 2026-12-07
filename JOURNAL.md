@@ -335,3 +335,4 @@
 ## 2026-12-07 01:00 — Inscription chauffeur simplifiée
 - Demande d'Anthony : trop de pièces. Obligatoires désormais : carte VTC (recto), Kbis/avis SIRET, et une assurance (transport de personnes OU RC Pro). Le reste (verso, registre VTC, permis, identité, carte grise) est facultatif.
 - Base : eps_chauffeur_documents_current() réécrite (migration eps_chauffeur_docs_minimum) ; espace chauffeur : liste « Obligatoire / Facultatif », compteur sur 3, textes mis à jour. IBAN toujours demandé seulement dans Paiements, après validation.
+- 01:15 : à la demande d'Anthony, pièces obligatoires = carte VTC recto + 1 photo du véhicule (2e facultative) + assurance (transport de personnes ou RC Pro). Kbis devient facultatif ; champ « SIREN ou SIRET » (9 ou 14 chiffres) ; zones et TVA facultatives (défauts en base). Nouveaux types photo_vehicule_1 / photo_vehicule_2 (contrainte + eps_chauffeur_documents_current mises à jour, libellés admin).

@@ -391,3 +391,6 @@ a.partner-card:hover{border-color:var(--gold,#c9ad73)}
 .partner-card h3{margin:0 0 6px}.partner-card p{margin:0;opacity:.8}.partner-card .city{margin-top:8px;font-size:14px;opacity:.6}
 .service .soon-btn{align-self:flex-start;margin-top:auto;background:var(--surface-2);color:var(--ink);border-radius:11px;padding:10px 14px;font-weight:700;font-size:14px;text-decoration:none}
 .service .soon-btn:hover{background:var(--gold);color:var(--gold-ink)}
+
+/* tableaux des pages de contenu (07/12/2026) */
+.page-body table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}.page-body th,.page-body td{text-align:left;padding:10px 12px;border-bottom:1px solid rgba(201,169,97,.25);vertical-align:top}.page-body th{color:var(--gold);font-weight:600}@media(max-width:640px){.page-body table{font-size:13.5px}.page-body th,.page-body td{padding:8px 6px}}

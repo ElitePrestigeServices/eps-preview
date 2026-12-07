@@ -337,3 +337,4 @@
 - Base : eps_chauffeur_documents_current() réécrite (migration eps_chauffeur_docs_minimum) ; espace chauffeur : liste « Obligatoire / Facultatif », compteur sur 3, textes mis à jour. IBAN toujours demandé seulement dans Paiements, après validation.
 - 01:15 : à la demande d'Anthony, pièces obligatoires = carte VTC recto + 1 photo du véhicule (2e facultative) + assurance (transport de personnes ou RC Pro). Kbis devient facultatif ; champ « SIREN ou SIRET » (9 ou 14 chiffres) ; zones et TVA facultatives (défauts en base). Nouveaux types photo_vehicule_1 / photo_vehicule_2 (contrainte + eps_chauffeur_documents_current mises à jour, libellés admin).
 - 01:20 : carte grise ajoutée aux pièces obligatoires (demande d'Anthony) — 4 pièces : carte VTC, photo du véhicule, carte grise, assurance.
+- 01:40 : vignette Sécurité privée : image fournie par Anthony (agents en costume près d'une berline noire), crédit Job Moses retiré, texte alternatif traduit.

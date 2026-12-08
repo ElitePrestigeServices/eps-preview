@@ -429,3 +429,6 @@
 - add_structured_data.py : pages aviation FR/EN → fil « Accueil › Aviation privée › … » (au lieu de « Destinations ») ; page d'ensemble jet + hélico sans niveau intermédiaire.
 - (suite) Page renommée « Transfert aéroport de Nice : vols commerciaux, jets privés et hélicoptères » (title, H1, description, surtitre) ; URL inchangée ; fil « Accueil › … » (la page /transfert-aeroport/ est une redirection noindex, donc pas de niveau intermédiaire).
 - (suite) Page aéroport de Nice : section « Les autres aéroports » (Cannes-Mandelieu, CDG, Orly, Le Bourget) juste sous le bouton. Nouvelles pages FR+EN Transfert aéroport Paris-Le Bourget (scripts/pages_le_bourget.py), sitemap + llms.txt.
+
+## 08/12/2026 (soir) — Plus de promesse de chauffeur « à l'arrivée » sur les vols
+- Demande d'Anthony (« enlève à l'arrivée, c'est moins sûr ») : retiré « un autre chauffeur vous attend à l'arrivée » (Monaco, Saint-Tropez, Ibiza…) sur les pages hélicoptère, jet, page d'ensemble (6 langues), pages modèles et trajets hélico. On garde : chauffeur jusqu'à l'héliport / au terminal ; au retour à Nice ou Cannes-Mandelieu il attend à la sortie. Paris – Nice garde le chauffeur à Nice (zone d'Anthony).

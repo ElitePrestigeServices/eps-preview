@@ -13,10 +13,10 @@ HELI_EN = ("/en/private-helicopter-french-riviera/", "Private helicopter French 
 
 ON_GROUND_FR = ("<p>Votre chauffeur Elite Prestige Services vient vous chercher à l’hôtel, à la villa ou au bureau et vous dépose au terminal "
  "d’aviation d’affaires : <a href=\"/aviation-privee-aeroport-nice/\">aéroport de Nice</a>, <a href=\"/aviation-privee-cannes-mandelieu/\">Cannes-Mandelieu</a> "
- "ou Paris-Le Bourget. À l’arrivée, un chauffeur vous attend à la sortie du terminal ou au pied de l’appareil quand l’aéroport le permet. "
+ "ou Paris-Le Bourget. À votre retour à Nice ou à Cannes-Mandelieu, il vous attend à la sortie du terminal ou au pied de l’appareil quand l’aéroport le permet. "
  "Les vols sont réalisés par des compagnies aériennes certifiées et facturés directement par le prestataire aérien ; nous nous occupons de vos trajets en voiture.</p>")
 ON_GROUND_EN = ("<p>Your Elite Prestige Services chauffeur picks you up at your hotel, villa or office and drops you at the business aviation "
- "terminal: Nice airport, Cannes-Mandelieu or Paris-Le Bourget. On arrival a chauffeur meets you at the terminal exit, or planeside where the "
+ "terminal: Nice airport, Cannes-Mandelieu or Paris-Le Bourget. When you fly back into Nice or Cannes-Mandelieu, he meets you at the terminal exit, or planeside where the "
  "airport allows it. Flights are operated by certified airlines and billed directly by the air charter provider; we take care of your car transfers.</p>")
 HOW_FR = ("<p>Écrivez-nous sur WhatsApp avec le départ, la destination, la date et le nombre de passagers et de bagages. Vous recevez un devis "
  "pour l’appareil proposé, avec d’autres modèles si un appareil plus adapté est disponible. Le prix dépend du trajet, de la date et de "
@@ -202,7 +202,7 @@ dict(slug="helicoptere-h125-cote-dazur", lang="fr", alt="en/h125-helicopter-char
   ("L’appareil", fig("fleet-helico.webp", "Hélicoptère Airbus H125") + specs([("Passagers", "5 à 6 selon l’aménagement"), ("Rayon d’action", "environ 600 km"), ("Vitesse de croisière", "environ 230 à 250 km/h"), ("Bagages", "soute latérale : bagages souples conseillés, à préciser dans la demande")], "fr")),
   ("Pour quels trajets ?", "<p>Nice – Monaco, Nice – Cannes, Nice ou Cannes – Saint-Tropez, mais aussi les stations des Alpes du Sud et les domaines privés équipés d’une hélisurface. Pour un groupe plus grand ou plus de bagages, un bimoteur comme le H145 ou l’AW109 peut être proposé. Voir aussi nos trajets <a href=\"/helicoptere-nice-monaco-saint-tropez/\">hélicoptère Nice, Monaco, Saint-Tropez</a>.</p>"),
   ("Comment demander un devis", HOW_FR),
-  ("Votre chauffeur à l’héliport", "<p>Votre chauffeur vous dépose à l’héliport ou au terminal de l’aéroport de Nice, et un autre chauffeur peut vous attendre à l’arrivée (héliport de Monaco, Cannes, Saint-Tropez) pour vous conduire à l’hôtel, à la villa ou au port. Si la météo empêche le vol, la route reste possible avec nos chauffeurs. Les vols sont réalisés par des compagnies aériennes certifiées et facturés directement par le prestataire aérien ; nous nous occupons de vos trajets en voiture.</p>"),
+  ("Votre chauffeur à l’héliport", "<p>Votre chauffeur vous dépose à l’héliport ou au terminal de l’aéroport de Nice. Si la météo empêche le vol, la route reste possible avec nos chauffeurs. Les vols sont réalisés par des compagnies aériennes certifiées et facturés directement par le prestataire aérien ; nous nous occupons de vos trajets en voiture.</p>"),
  ],
  faq=[("Combien de passagers dans un H125 ?", "En général 5 à 6 passagers selon l’aménagement, avec des bagages limités."),
       ("Quel est le prix d’un vol en hélicoptère Nice – Monaco ?", "Le prix dépend de l’appareil, de la date et de l’horaire : un devis est envoyé pour chaque demande."),
@@ -221,7 +221,7 @@ dict(slug="en/h125-helicopter-charter-french-riviera", lang="en", alt="helicopte
   ("The aircraft", fig("fleet-helico.webp", "Airbus H125 helicopter") + specs([("Passengers", "5 to 6 depending on layout"), ("Range", "about 600 km"), ("Cruise speed", "about 230 to 250 km/h"), ("Luggage", "side hold: soft bags recommended, mention them in your request")], "en")),
   ("Which routes?", "<p>Nice – Monaco, Nice – Cannes, Nice or Cannes – Saint-Tropez, as well as Southern Alps ski resorts and private estates with a helipad. For a larger group or more luggage, a twin-engine H145 or AW109 can be offered. See also <a href=\"/en/helicopter-nice-monaco-saint-tropez/\">helicopter Nice, Monaco, Saint-Tropez</a>.</p>"),
   ("How to get a quote", HOW_EN),
-  ("Your chauffeur at the heliport", "<p>Your chauffeur drops you at the heliport or Nice airport terminal, and another chauffeur can meet you on arrival (Monaco, Cannes or Saint-Tropez heliport) to drive you to your hotel, villa or harbour. If weather grounds the flight, our chauffeurs can still take you by road. Flights are operated by certified airlines and billed directly by the air charter provider; we take care of your car transfers.</p>"),
+  ("Your chauffeur at the heliport", "<p>Your chauffeur drops you at the heliport or Nice airport terminal. If weather grounds the flight, our chauffeurs can still take you by road. Flights are operated by certified airlines and billed directly by the air charter provider; we take care of your car transfers.</p>"),
  ],
  faq=[("How many passengers fit in an H125?", "Usually 5 to 6 passengers depending on layout, with limited luggage."),
       ("How much is a Nice – Monaco helicopter flight?", "It depends on the aircraft, date and time: a quote is sent for every request."),

@@ -157,12 +157,12 @@ dict(
 dict(
  slug="helicoptere-nice-monaco-saint-tropez", lang="fr", alt="en/helicopter-nice-monaco-saint-tropez",
  title="Hélicoptère Nice – Monaco et Saint-Tropez sur devis | EPS",
- desc="Hélicoptère depuis l’aéroport de Nice vers Monaco ou Saint-Tropez, sur devis, avec votre chauffeur à l’héliport et à l’arrivée.",
+ desc="Hélicoptère depuis l’aéroport de Nice vers Monaco ou Saint-Tropez, sur devis, avec votre chauffeur jusqu’à l’héliport.",
  eyebrow="Hélicoptère · Nice – Monaco · Nice – Saint-Tropez",
  h1="Hélicoptère Nice – Monaco et Nice – Saint-Tropez, avec votre chauffeur",
  intro=("En saison, la route entre l’aéroport de Nice, Monaco et le golfe de Saint-Tropez peut être très chargée. L’hélicoptère passe "
         "au-dessus : quelques minutes de vol pour Monaco, un peu plus pour Saint-Tropez. Elite Prestige Services organise le vol avec un "
-        "partenaire et prévoit les voitures : un chauffeur jusqu’à l’héliport, un autre à l’arrivée jusqu’à votre hôtel, votre villa ou votre bateau."),
+        "partenaire, et votre chauffeur vous conduit jusqu’à l’héliport."),
  cta="Demander un devis hélicoptère", cta_href=wa("Bonjour, je souhaite un devis pour un hélicoptère depuis Nice (Monaco ou Saint-Tropez)"),
  sections=[
   ("Les appareils", "<p>Les vols sont faits en hélicoptères de type <strong>Airbus H125 ou H145</strong> ou <strong>Leonardo AW109</strong>, "
@@ -193,12 +193,12 @@ dict(
 dict(
  slug="en/helicopter-nice-monaco-saint-tropez", lang="en", alt="helicoptere-nice-monaco-saint-tropez",
  title="Helicopter Nice – Monaco and Saint-Tropez on request | EPS",
- desc="Helicopter from Nice airport to Monaco or Saint-Tropez, on request, with your chauffeur at the heliport and on arrival.",
+ desc="Helicopter from Nice airport to Monaco or Saint-Tropez, on request, with your chauffeur to the heliport.",
  eyebrow="Helicopter · Nice – Monaco · Nice – Saint-Tropez",
  h1="Helicopter Nice – Monaco and Nice – Saint-Tropez, with your chauffeur",
  intro=("In season the road between Nice airport, Monaco and the Gulf of Saint-Tropez can be very busy. A helicopter flies over it: a few "
-        "minutes to Monaco, a little longer to Saint-Tropez. Elite Prestige Services arranges the flight with a partner and the cars: a "
-        "chauffeur to the heliport, another on arrival to your hotel, villa or boat."),
+        "minutes to Monaco, a little longer to Saint-Tropez. Elite Prestige Services arranges the flight, and your "
+        "chauffeur drives you to the heliport."),
  cta="Request a helicopter quote", cta_href=wa("Hello, I would like a quote for a helicopter from Nice (Monaco or Saint-Tropez)"),
  sections=[
   ("The aircraft", "<p>Flights use <strong>Airbus H125 or H145</strong> or <strong>Leonardo AW109</strong> helicopters, 1 to 7 passengers "

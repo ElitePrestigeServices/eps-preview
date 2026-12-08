@@ -52,10 +52,10 @@ dict(
  h1="Jet privé et hélicoptère sur devis, avec votre chauffeur jusqu’à l’appareil",
  intro=("Un vol Paris – Nice pour une réunion, un saut en hélicoptère vers Monaco ou Saint-Tropez, un week-end à Ibiza ou à Courchevel : "
         "Elite Prestige Services organise votre vol privé, et votre chauffeur vous dépose au pied de "
-        "l’avion puis vous attend à l’arrivée. Les vols sont réalisés par des compagnies aériennes certifiées et facturés directement par le prestataire aérien ; nous nous occupons de vos trajets en voiture."),
+        "l’avion. Les vols sont réalisés par des compagnies aériennes certifiées et facturés directement par le prestataire aérien ; nous nous occupons de vos trajets en voiture."),
  cta="Demander un devis de vol", cta_href="https://wa.me/33745495321?text=Bonjour%2C%20je%20souhaite%20un%20devis%20pour%20un%20vol%20priv%C3%A9%20(jet%20ou%20h%C3%A9licopt%C3%A8re)",
  sections=[
-  ("Comment réserver", "<p>Écrivez-nous sur WhatsApp avec le départ, la destination, la date et le nombre de passagers : vous recevez un devis, en général en quelques heures. Votre chauffeur vous conduit ensuite au terminal d’aviation d’affaires et un autre vous attend à l’arrivée.</p>"),
+  ("Comment réserver", "<p>Écrivez-nous sur WhatsApp avec le départ, la destination, la date et le nombre de passagers : vous recevez un devis, en général en quelques heures. Votre chauffeur vous conduit ensuite au terminal d’aviation d’affaires.</p>"),
   ("Exemples de trajets et temps de vol", ROUTES_FR),
   ("Quel appareil pour quel voyage ?", FLEET_FR),
   ("L’hélicoptère sur la Côte d’Azur", "<p>Depuis l’aéroport de Nice, l’hélicoptère relie Monaco, Cannes ou le golfe de Saint-Tropez en "
@@ -79,7 +79,7 @@ dict(
   ("Dans quel délai peut-on partir ?", "Il n’y a pas de délai minimum : selon la disponibilité des appareils, un départ peut être organisé le jour même. Plus la demande est anticipée, plus le choix est large."),
   ("Qui réalise le vol ?", "Une compagnie aérienne certifiée, titulaire d’un certificat de transporteur aérien, qui facture le vol. Elite Prestige Services s’occupe de votre demande et des trajets en voiture."),
   ("Le chauffeur peut-il aller jusqu’à l’avion ?", "Dans les terminaux d’aviation d’affaires, l’accès au pied de l’appareil est souvent possible selon les règles de l’aéroport ; sinon le chauffeur vous attend à la sortie du terminal."),
-  ("Peut-on réserver un hélicoptère de Nice à Monaco ?", "Oui, sur devis. Votre chauffeur peut vous déposer à l’héliport et un autre vous attendre à l’arrivée."),
+  ("Peut-on réserver un hélicoptère de Nice à Monaco ?", "Oui, sur devis. Votre chauffeur peut vous déposer à l’héliport."),
   ("Peut-on voyager avec des animaux ou beaucoup de bagages ?", "Oui, à préciser dans la demande : le choix de l’appareil en tient compte."),
  ],
  related=[("/jet-prive-cote-dazur/", "Jet privé sur devis"), ("/helicoptere-prive-cote-dazur/", "Hélicoptère sur la Côte d’Azur"), ("/aviation-privee-aeroport-nice/", "Aviation d’affaires à Nice"), ("/aviation-privee-cannes-mandelieu/", "Aéroport de Cannes-Mandelieu"),
@@ -98,7 +98,7 @@ dict(
         "you on arrival. Flights are operated by certified airlines and billed directly by the air charter provider; we take care of your car transfers."),
  cta="Request a flight quote", cta_href="https://wa.me/33745495321?text=Hello%2C%20I%20would%20like%20a%20quote%20for%20a%20private%20flight%20(jet%20or%20helicopter)",
  sections=[
-  ("How to book", "<p>Message us on WhatsApp with departure, destination, date and number of passengers: you receive a quote, usually within a few hours. Your chauffeur then drives you to the business aviation terminal and another meets you on arrival.</p>"),
+  ("How to book", "<p>Message us on WhatsApp with departure, destination, date and number of passengers: you receive a quote, usually within a few hours. Your chauffeur then drives you to the business aviation terminal.</p>"),
   ("Sample routes and flight times", ROUTES_EN),
   ("Which aircraft for which trip?", FLEET_EN),
   ("Helicopters on the French Riviera", "<p>From Nice airport, a helicopter reaches Monaco, Cannes or the Gulf of Saint-Tropez in minutes "
@@ -119,7 +119,7 @@ dict(
   ("How soon can we fly?", "There is no minimum notice: depending on aircraft availability, a same-day departure can be arranged. The earlier you ask, the wider the choice."),
   ("Who operates the flight?", "A certified airline holding an Air Operator Certificate, which bills the flight. Elite Prestige Services handles your request and car transfers."),
   ("Can the chauffeur drive to the aircraft?", "At business aviation terminals, planeside access is often possible depending on airport rules; otherwise the chauffeur waits at the terminal exit."),
-  ("Can we book a helicopter from Nice to Monaco?", "Yes, on request. A chauffeur can drop you at the heliport and another meet you on arrival."),
+  ("Can we book a helicopter from Nice to Monaco?", "Yes, on request. A chauffeur can drop you at the heliport."),
   ("Can we travel with pets or a lot of luggage?", "Yes, just say so in your request: the aircraft is chosen accordingly."),
  ],
  related=[("/en/private-jet-charter-french-riviera/", "Private jet charter"), ("/en/private-helicopter-french-riviera/", "Private helicopter French Riviera"), ("/en/private-chauffeur-cannes/", "Private chauffeur Cannes"), ("/en/nice-airport-monaco-private-transfer/", "Nice airport to Monaco"),

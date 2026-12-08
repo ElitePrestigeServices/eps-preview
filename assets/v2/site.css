@@ -394,3 +394,8 @@ a.partner-card:hover{border-color:var(--gold,#c9ad73)}
 
 /* tableaux des pages de contenu (07/12/2026) */
 .page-body table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}.page-body th,.page-body td{text-align:left;padding:10px 12px;border-bottom:1px solid rgba(201,169,97,.25);vertical-align:top}.page-body th{color:var(--gold);font-weight:600}@media(max-width:640px){.page-body table{font-size:13.5px}.page-body th,.page-body td{padding:8px 6px}}
+
+/* 08/12/2026 : intro « services » sous le H1 et note partenaires */
+.hero-sub{max-width:46ch;margin:4px auto 20px;font:500 clamp(15px,1.4vw,18px)/1.5 var(--sans);color:#ece6da;text-shadow:0 1px 12px rgba(0,0,0,.65)}
+.svc-note{margin:18px 0 6px;font-size:14px;color:var(--ink-2);max-width:72ch}
+@media(max-width:640px){.hero-sub{font-size:14.5px;margin:6px auto 16px;padding:0 6px}}

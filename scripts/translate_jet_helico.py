@@ -77,7 +77,7 @@ T = {
  h1='Jet privato ed elicottero su preventivo, con il vostro autista fino all’aereo',
  intro=('Un volo Parigi – Nizza per una riunione, un salto in elicottero verso Monaco o Saint-Tropez, un weekend a Ibiza o a Courchevel: '
         'Elite Prestige Services organizza il vostro volo privato con un broker aereo partner, e il vostro autista vi lascia ai piedi '
-        'dell’aereo e vi aspetta all’arrivo. Un unico referente su WhatsApp, da casa vostra fino all’hotel o alla villa.'),
+        'dell’aereo e vi aspetta all’arrivo. Il volo è fatturato direttamente dal nostro partner; noi ci occupiamo dei trasferimenti in auto.'),
  cta='Richiedere un preventivo di volo',
  sections=[
   ('Come funziona', '<p><strong>1. Ci scrivete</strong> su WhatsApp: partenza, destinazione, data, orario desiderato, numero di '
@@ -133,7 +133,7 @@ T = {
  h1='Jet privado y helicóptero bajo presupuesto, con su chófer hasta el avión',
  intro=('Un vuelo París – Niza para una reunión, un salto en helicóptero a Mónaco o Saint-Tropez, un fin de semana en Ibiza o en '
         'Courchevel: Elite Prestige Services organiza su vuelo privado con un bróker aéreo asociado, y su chófer le deja al pie del avión '
-        'y le espera a la llegada. Un único interlocutor por WhatsApp, desde su casa hasta el hotel o la villa.'),
+        'y le espera a la llegada. El vuelo lo factura directamente nuestro socio; nosotros nos ocupamos de sus traslados en coche.'),
  cta='Pedir un presupuesto de vuelo',
  sections=[
   ('Cómo funciona', '<p><strong>1. Nos escribe</strong> por WhatsApp: salida, destino, fecha, hora deseada, número de pasajeros y de '
@@ -189,7 +189,7 @@ T = {
  h1='Частный самолёт и вертолёт по запросу, с водителем до самого трапа',
  intro=('Перелёт Париж – Ницца на встречу, вертолёт до Монако или Сен-Тропе, выходные на Ибице или в Куршевеле: Elite Prestige Services '
         'организует ваш частный перелёт вместе с партнёрским авиаброкером, а ваш водитель довозит вас до самолёта и встречает по прилёте. '
-        'Один контакт в WhatsApp — от вашего дома до отеля или виллы.'),
+        'Перелёт оплачивается напрямую нашему партнёру; мы берём на себя трансферы на автомобиле.'),
  cta='Запросить предложение на перелёт',
  sections=[
   ('Как это работает', '<p><strong>1. Напишите нам</strong> в WhatsApp: откуда, куда, дата, желаемое время, число пассажиров и '

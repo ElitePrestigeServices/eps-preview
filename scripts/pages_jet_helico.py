@@ -51,7 +51,7 @@ dict(
  h1="Jet privé et hélicoptère sur devis, avec votre chauffeur jusqu’à l’appareil",
  intro=("Un vol Paris – Nice pour une réunion, un saut en hélicoptère vers Monaco ou Saint-Tropez, un week-end à Ibiza ou à Courchevel : "
         "Elite Prestige Services organise votre vol privé avec un courtier aérien partenaire, et votre chauffeur vous dépose au pied de "
-        "l’avion puis vous attend à l’arrivée. Un seul interlocuteur, sur WhatsApp, du départ de chez vous jusqu’à votre hôtel ou votre villa."),
+        "l’avion puis vous attend à l’arrivée. Le vol est facturé directement par notre partenaire ; nous nous occupons de vos trajets en voiture."),
  cta="Demander un devis de vol", cta_href="https://wa.me/33745495321?text=Bonjour%2C%20je%20souhaite%20un%20devis%20pour%20un%20vol%20priv%C3%A9%20(jet%20ou%20h%C3%A9licopt%C3%A8re)",
  sections=[
   ("Comment ça se passe", "<p><strong>1. Vous nous écrivez</strong> sur WhatsApp : départ, destination, date, heure souhaitée et nombre de "
@@ -102,7 +102,7 @@ dict(
  h1="Private jet and helicopter charter, with your chauffeur to the aircraft",
  intro=("A Paris – Nice flight for a meeting, a helicopter hop to Monaco or Saint-Tropez, a weekend in Ibiza or Courchevel: Elite Prestige "
         "Services arranges your private flight with a partner air charter broker, and your chauffeur drops you at the aircraft and meets "
-        "you on arrival. One point of contact on WhatsApp, from your door to your hotel or villa."),
+        "you on arrival. The flight is billed directly by our partner; we take care of your car transfers."),
  cta="Request a flight quote", cta_href="https://wa.me/33745495321?text=Hello%2C%20I%20would%20like%20a%20quote%20for%20a%20private%20flight%20(jet%20or%20helicopter)",
  sections=[
   ("How it works", "<p><strong>1. Message us</strong> on WhatsApp: departure, destination, date, preferred time, number of passengers "

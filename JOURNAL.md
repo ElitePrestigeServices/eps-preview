@@ -403,3 +403,6 @@
 
 ## 2026-12-08 12:30 — Formulaire : « dès X € » au lieu du prix exact
 - Anthony va mettre l’affichette QR dans le van, y compris pendant ses courses Uber : il ne veut plus de prix exact affiché. Liste des véhicules : « Business Van · dès 160 € » (prix de base, sans majoration) ; récapitulatif : « Prix à partir de … TTC · Prix définitif confirmé dans votre devis. » Traduit en 6 langues. script.js?v=20261208-des, i18n.js?v=20261208-des.
+
+## 08/12/2026 — Carte Yacht en « Sur devis »
+- Miss Candy (yacht, Bernard Beiner) contacté : carte Yacht de la flotte passée de « Bientôt / Être prévenu » à « Sur devis / Demander un devis » (lien WhatsApp devis yacht) sur /, /ru/, /zh/.

@@ -27,7 +27,7 @@ LANG = {
     "zh": {"home": "首页", "aria": "首页", "faq": ["常见问题", "FAQ"]},
 }
 # Pages françaises rangées sous /destinations/ (hub). Les autres pages FR sont directement sous l'accueil.
-NO_HUB_FR = {"destinations", "jet-prive-helicoptere-cote-dazur", "agenda-evenements-cote-dazur", "a-propos", "devenir-chauffeur-partenaire"}
+NO_HUB_FR = {"destinations", "aviation-privee-aeroport-nice", "jet-prive-helicoptere-cote-dazur", "agenda-evenements-cote-dazur", "a-propos", "devenir-chauffeur-partenaire"}
 
 
 def text(s):
@@ -67,7 +67,7 @@ def process(path):
     # pages aviation : fil « Aviation privée » vers la page d'ensemble jet + hélicoptère (08/12/2026)
     AV_FR = ("aviation-privee-", "jet-prive-", "helicoptere-", "pilatus-", "vol-prive-")
     AV_EN = ("en/private-jet", "en/private-helicopter", "en/private-flight", "en/helicopter-", "en/h125-", "en/citation-", "en/phenom-", "en/challenger-", "en/pilatus-")
-    if lang == "fr" and slug.startswith(AV_FR) and slug != "jet-prive-helicoptere-cote-dazur":
+    if lang == "fr" and slug.startswith(AV_FR) and slug not in ("jet-prive-helicoptere-cote-dazur", "aviation-privee-aeroport-nice"):
         trail.append(("Aviation privée", f"{BASE}/jet-prive-helicoptere-cote-dazur/", "/jet-prive-helicoptere-cote-dazur/"))
     elif lang == "en" and slug.startswith(AV_EN) and slug != "en/private-jet-helicopter-charter-french-riviera":
         trail.append(("Private aviation", f"{BASE}/en/private-jet-helicopter-charter-french-riviera/", "/en/private-jet-helicopter-charter-french-riviera/"))

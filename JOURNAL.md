@@ -427,3 +427,4 @@
 ## 08/12/2026 — Aéroport de Nice : vols commerciaux + fil d'Ariane aviation
 - /aviation-privee-aeroport-nice/ : intro « jet privé, hélicoptère ou vol commercial » + section « Vous arrivez sur un vol commercial ? » (terminaux 1 et 2, suivi du vol, liens transferts Cannes / Monaco / Saint-Tropez et accueil VIP). Demande d'Anthony.
 - add_structured_data.py : pages aviation FR/EN → fil « Accueil › Aviation privée › … » (au lieu de « Destinations ») ; page d'ensemble jet + hélico sans niveau intermédiaire.
+- (suite) Page renommée « Transfert aéroport de Nice : vols commerciaux, jets privés et hélicoptères » (title, H1, description, surtitre) ; URL inchangée ; fil « Accueil › … » (la page /transfert-aeroport/ est une redirection noindex, donc pas de niveau intermédiaire).

@@ -396,3 +396,4 @@
   - Liens entrants : hub destinations ; FR Événements VIP, Festival de Cannes, Entreprises, Hélicoptère Nice–Monaco, Aviation Cannes-Mandelieu, Aviation Nice, Monaco ; EN Corporate events, Cannes Film Festival, VIP meet and greet, Helicopter, Monaco, Jet/helicopter ; pages Cannes IT/ES/RU/ZH. Sitemap 163 URL ; llms.txt FR + EN ; données structurées ; audit « Aucun problème » ; contrôle production OK.
 - Enrichissements : Festival de Cannes 2027 = 80e édition, 11-22 mai 2027 (Screen Daily, palaisdesfestivals.com) sur les pages FR et EN ; Rolex Monte-Carlo Masters 2027 = 3-11 avril 2027 (cotedazurfrance.fr) sur la page FR. Carnaval de Nice et Fête du Citron 2027 déjà à jour.
 - Travaux Croisette / Martinez : rien de nouveau trouvé.
+- Contrôle du 08/12 à 08 h 45 : 07/12 = toujours 1 vrai visiteur (identique au relevé de 01 h 55) → le chiffre n’a pas baissé. Outbox : 82 mails à envoyer à partir d’aujourd’hui 9 h 40 (wedding planners puis équipages).

@@ -423,3 +423,7 @@
 - Accueil : carte Hélicoptère → page hélicoptère, carte Jet privé → page jet (FR/EN ; IT/ES/RU/ZH restent sur la page commune en attendant les traductions).
 - La page commune jet + hélicoptère reste la vue d'ensemble, avec liens vers les deux. Maillage mis à jour (pages modèles, Paris – Nice, Ibiza, hélicoptère Nice/Monaco).
 - Sitemap 177 URL, llms.txt, audit SEO OK.
+
+## 08/12/2026 — Aéroport de Nice : vols commerciaux + fil d'Ariane aviation
+- /aviation-privee-aeroport-nice/ : intro « jet privé, hélicoptère ou vol commercial » + section « Vous arrivez sur un vol commercial ? » (terminaux 1 et 2, suivi du vol, liens transferts Cannes / Monaco / Saint-Tropez et accueil VIP). Demande d'Anthony.
+- add_structured_data.py : pages aviation FR/EN → fil « Accueil › Aviation privée › … » (au lieu de « Destinations ») ; page d'ensemble jet + hélico sans niveau intermédiaire.

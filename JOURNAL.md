@@ -412,3 +412,8 @@
 - Hub jet/hélico (6 langues) : la liste « Quel appareil pour quel voyage ? » devient des cartes illustrées « Sur devis » + bouton WhatsApp (scripts/fleet_cards.py, idempotent, à relancer après régénération).
 - 10 pages modèles FR + EN (scripts/pages_appareils.py) : Citation CJ3/CJ4, Phenom 300, Challenger 350, Pilatus PC-12 (Courchevel / La Môle), hélicoptère H125. Aucun prix, chiffres indicatifs arrondis, vol facturé par le partenaire.
 - Sitemap production (171 URL), llms.txt, données structurées, audit SEO : aucun problème.
+
+## 08/12/2026 — Pages aviation plus discrètes (demande d'Anthony : ne pas donner d'idées aux concurrents)
+- Supprimé toute mention du « courtier » / broker et la section « Des opérateurs certifiés » ; les 4 étapes remplacées par un court « Comment réserver » (hub 6 langues, pages trajets jet/hélico/Courchevel, 10 pages modèles, aviation-privee-aeroport-nice).
+- Ligne conservée (obligation d'information, EPS n'est pas transporteur aérien) : « Les vols sont réalisés par des compagnies aériennes certifiées et facturés directement par le prestataire aérien ; nous nous occupons de vos trajets en voiture. »
+- zh : supprimé aussi « une seule personne de contact ».

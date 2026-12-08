@@ -1,4 +1,4 @@
-# Pages « modèle d'appareil » (08/12/2026, demande d'Anthony : pages par modèle à partir de la brochure du courtier partenaire).
+# Pages « modèle d'appareil » (08/12/2026, demande d'Anthony : pages par modèle à partir de la brochure du partenaire aérien).
 # RÈGLES : aucun prix, aucun nom du partenaire, chiffres arrondis « selon la configuration », vol facturé par l'opérateur / le partenaire,
 # EPS = mise en relation + trajets en voiture. Photos : brochure du partenaire (avec son accord), légendes génériques.
 WA = "https://wa.me/33745495321?text="
@@ -12,10 +12,10 @@ HUB_EN = ("/en/private-jet-helicopter-charter-french-riviera/", "Private jet & h
 ON_GROUND_FR = ("<p>Votre chauffeur Elite Prestige Services vient vous chercher à l’hôtel, à la villa ou au bureau et vous dépose au terminal "
  "d’aviation d’affaires : <a href=\"/aviation-privee-aeroport-nice/\">aéroport de Nice</a>, <a href=\"/aviation-privee-cannes-mandelieu/\">Cannes-Mandelieu</a> "
  "ou Paris-Le Bourget. À l’arrivée, un chauffeur vous attend à la sortie du terminal ou au pied de l’appareil quand l’aéroport le permet. "
- "Le vol est réservé auprès de notre partenaire et facturé directement par lui ; nous nous occupons de vos trajets en voiture.</p>")
+ "Les vols sont réalisés par des compagnies aériennes certifiées et facturés directement par le prestataire aérien ; nous nous occupons de vos trajets en voiture.</p>")
 ON_GROUND_EN = ("<p>Your Elite Prestige Services chauffeur picks you up at your hotel, villa or office and drops you at the business aviation "
  "terminal: Nice airport, Cannes-Mandelieu or Paris-Le Bourget. On arrival a chauffeur meets you at the terminal exit, or planeside where the "
- "airport allows it. The flight is booked with our partner and billed directly by them; we take care of your car transfers.</p>")
+ "airport allows it. Flights are operated by certified airlines and billed directly by the air charter provider; we take care of your car transfers.</p>")
 HOW_FR = ("<p>Écrivez-nous sur WhatsApp avec le départ, la destination, la date et le nombre de passagers et de bagages. Vous recevez un devis "
  "pour l’appareil proposé, avec d’autres modèles si un appareil plus adapté est disponible. Le prix dépend du trajet, de la date et de "
  "l’endroit où se trouve l’appareil : il est donné pour chaque demande, sans engagement.</p>")
@@ -49,7 +49,7 @@ dict(slug="jet-prive-citation-cj3-cj4", lang="fr", alt="en/citation-cj3-cj4-priv
  faq=[("Combien de passagers dans un Citation CJ3 ?", "En général 6 à 7 passagers, jusqu’à 8 selon l’aménagement, avec des bagages de taille raisonnable."),
       ("Le CJ3 peut-il atterrir à Cannes-Mandelieu ?", "Oui, les jets légers comme le Citation CJ3 et CJ4 fréquentent l’aéroport de Cannes-Mandelieu, sous réserve des règles et horaires de l’aéroport."),
       ("Quel est le prix d’un vol en Citation CJ3 ?", "Pour un Citation, le prix dépend surtout du trajet, de la date et de la base de l’avion : nous vous envoyons un devis à chaque demande."),
-      ("Qui exploite l’avion ?", "Une compagnie titulaire d’un certificat de transporteur aérien, choisie par notre courtier partenaire. Elite Prestige Services organise la demande et les trajets au sol.")],
+      ("Qui exploite l’avion ?", "Une compagnie aérienne certifiée, titulaire d’un certificat de transporteur aérien, qui facture le vol. Elite Prestige Services s’occupe de votre demande et des trajets en voiture.")],
  related=[HUB_FR, ("/jet-prive-paris-nice/", "Jet privé Paris – Nice"), ("/jet-prive-phenom-300/", "Phenom 300"), ("/aviation-privee-cannes-mandelieu/", "Aéroport de Cannes-Mandelieu")],
  wa_text="Bonjour, je souhaite un devis pour un vol en Citation CJ3 / CJ4"),
 dict(slug="en/citation-cj3-cj4-private-jet-charter", lang="en", alt="jet-prive-citation-cj3-cj4",
@@ -68,7 +68,7 @@ dict(slug="en/citation-cj3-cj4-private-jet-charter", lang="en", alt="jet-prive-c
  faq=[("How many passengers fit in a Citation CJ3?", "Usually 6 to 7 passengers, up to 8 depending on layout, with reasonably sized luggage."),
       ("Can the CJ3 land at Cannes-Mandelieu?", "Yes, light jets such as the Citation CJ3 and CJ4 use Cannes-Mandelieu airport, subject to the airport's rules and opening hours."),
       ("How much is a Citation CJ3 flight?", "For a Citation, the price mostly depends on the route, the date and the aircraft's home base: we send a quote for every request."),
-      ("Who operates the aircraft?", "An airline holding an Air Operator Certificate, chosen by our partner broker. Elite Prestige Services handles the request and ground transport.")],
+      ("Who operates the aircraft?", "A certified airline holding an Air Operator Certificate, which bills the flight. Elite Prestige Services handles your request and car transfers.")],
  related=[HUB_EN, ("/en/private-jet-paris-nice/", "Private jet Paris – Nice"), ("/en/phenom-300-private-jet-charter/", "Phenom 300"), ("/en/nice-airport-vip-meet-and-greet/", "Nice airport VIP meet & greet")],
  wa_text="Hello, I would like a quote for a Citation CJ3 / CJ4 flight"),
 # ---------------- Phenom 300 ----------------
@@ -200,7 +200,7 @@ dict(slug="helicoptere-h125-cote-dazur", lang="fr", alt="en/h125-helicopter-char
   ("L’appareil", fig("fleet-helico.webp", "Hélicoptère Airbus H125") + specs([("Passagers", "5 à 6 selon l’aménagement"), ("Rayon d’action", "environ 600 km"), ("Vitesse de croisière", "environ 230 à 250 km/h"), ("Bagages", "soute latérale : bagages souples conseillés, à préciser dans la demande")], "fr")),
   ("Pour quels trajets ?", "<p>Nice – Monaco, Nice – Cannes, Nice ou Cannes – Saint-Tropez, mais aussi les stations des Alpes du Sud et les domaines privés équipés d’une hélisurface. Pour un groupe plus grand ou plus de bagages, un bimoteur comme le H145 ou l’AW109 peut être proposé. Voir aussi nos trajets <a href=\"/helicoptere-nice-monaco-saint-tropez/\">hélicoptère Nice, Monaco, Saint-Tropez</a>.</p>"),
   ("Comment demander un devis", HOW_FR),
-  ("Votre chauffeur à l’héliport", "<p>Votre chauffeur vous dépose à l’héliport ou au terminal de l’aéroport de Nice, et un autre chauffeur peut vous attendre à l’arrivée (héliport de Monaco, Cannes, Saint-Tropez) pour vous conduire à l’hôtel, à la villa ou au port. Si la météo empêche le vol, la route reste possible avec nos chauffeurs. Le vol est facturé directement par notre partenaire ; nous nous occupons de vos trajets en voiture.</p>"),
+  ("Votre chauffeur à l’héliport", "<p>Votre chauffeur vous dépose à l’héliport ou au terminal de l’aéroport de Nice, et un autre chauffeur peut vous attendre à l’arrivée (héliport de Monaco, Cannes, Saint-Tropez) pour vous conduire à l’hôtel, à la villa ou au port. Si la météo empêche le vol, la route reste possible avec nos chauffeurs. Les vols sont réalisés par des compagnies aériennes certifiées et facturés directement par le prestataire aérien ; nous nous occupons de vos trajets en voiture.</p>"),
  ],
  faq=[("Combien de passagers dans un H125 ?", "En général 5 à 6 passagers selon l’aménagement, avec des bagages limités."),
       ("Quel est le prix d’un vol en hélicoptère Nice – Monaco ?", "Le prix dépend de l’appareil, de la date et de l’horaire : un devis est envoyé pour chaque demande."),
@@ -219,7 +219,7 @@ dict(slug="en/h125-helicopter-charter-french-riviera", lang="en", alt="helicopte
   ("The aircraft", fig("fleet-helico.webp", "Airbus H125 helicopter") + specs([("Passengers", "5 to 6 depending on layout"), ("Range", "about 600 km"), ("Cruise speed", "about 230 to 250 km/h"), ("Luggage", "side hold: soft bags recommended, mention them in your request")], "en")),
   ("Which routes?", "<p>Nice – Monaco, Nice – Cannes, Nice or Cannes – Saint-Tropez, as well as Southern Alps ski resorts and private estates with a helipad. For a larger group or more luggage, a twin-engine H145 or AW109 can be offered. See also <a href=\"/en/helicopter-nice-monaco-saint-tropez/\">helicopter Nice, Monaco, Saint-Tropez</a>.</p>"),
   ("How to get a quote", HOW_EN),
-  ("Your chauffeur at the heliport", "<p>Your chauffeur drops you at the heliport or Nice airport terminal, and another chauffeur can meet you on arrival (Monaco, Cannes or Saint-Tropez heliport) to drive you to your hotel, villa or harbour. If weather grounds the flight, our chauffeurs can still take you by road. The flight is billed directly by our partner; we take care of your car transfers.</p>"),
+  ("Your chauffeur at the heliport", "<p>Your chauffeur drops you at the heliport or Nice airport terminal, and another chauffeur can meet you on arrival (Monaco, Cannes or Saint-Tropez heliport) to drive you to your hotel, villa or harbour. If weather grounds the flight, our chauffeurs can still take you by road. Flights are operated by certified airlines and billed directly by the air charter provider; we take care of your car transfers.</p>"),
  ],
  faq=[("How many passengers fit in an H125?", "Usually 5 to 6 passengers depending on layout, with limited luggage."),
       ("How much is a Nice – Monaco helicopter flight?", "It depends on the aircraft, date and time: a quote is sent for every request."),

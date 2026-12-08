@@ -76,18 +76,11 @@ T = {
  eyebrow='Aviazione privata · Jet ed elicottero · Su preventivo',
  h1='Jet privato ed elicottero su preventivo, con il vostro autista fino all’aereo',
  intro=('Un volo Parigi – Nizza per una riunione, un salto in elicottero verso Monaco o Saint-Tropez, un weekend a Ibiza o a Courchevel: '
-        'Elite Prestige Services organizza il vostro volo privato con un broker aereo partner, e il vostro autista vi lascia ai piedi '
-        'dell’aereo e vi aspetta all’arrivo. Il volo è fatturato direttamente dal nostro partner; noi ci occupiamo dei trasferimenti in auto.'),
+        'Elite Prestige Services organizza il vostro volo privato, e il vostro autista vi lascia ai piedi '
+        'dell’aereo e vi aspetta all’arrivo. I voli sono effettuati da compagnie aeree certificate e fatturati direttamente dal fornitore aereo; noi ci occupiamo dei trasferimenti in auto.'),
  cta='Richiedere un preventivo di volo',
  sections=[
-  ('Come funziona', '<p><strong>1. Ci scrivete</strong> su WhatsApp: partenza, destinazione, data, orario desiderato, numero di '
-   'passeggeri e bagagli. <strong>2. Ricevete una selezione di aerei</strong> con il preventivo, di solito in poche ore. '
-   '<strong>3. Confermate</strong>: il volo è confermato con contratto elettronico con l’operatore. <strong>4. Il vostro autista</strong> '
-   'vi accompagna al terminal dell’aviazione d’affari, il più vicino possibile all’aereo; all’arrivo un autista vi aspetta ai piedi della '
-   'scaletta o all’uscita del terminal. I voli si prenotano uno alla volta: nessun pacchetto di ore né abbonamento.</p>'),
-  ('Operatori certificati', '<p>I voli sono effettuati da compagnie aeree titolari di un certificato di operatore aereo (COA / AOC), '
-   'scelte dal nostro broker partner tra migliaia di aerei in Europa e nel mondo. Elite Prestige Services non gestisce aerei né '
-   'elicotteri: vi mettiamo in contatto e ci occupiamo dei trasferimenti a terra. Il contratto di volo è stipulato con l’operatore.</p>'),
+  ('Come prenotare', '<p>Scriveteci su WhatsApp con partenza, destinazione, data e numero di passeggeri: ricevete un preventivo, di solito in poche ore. Il vostro autista vi accompagna poi al terminal dell’aviazione d’affari e un altro vi aspetta all’arrivo.</p>'),
   ('Esempi di tratte e tempi di volo', table('it')),
   ('Quale aereo per quale viaggio?', '<ul>'
    '<li><strong>Elicotteri</strong> (Airbus H125 / H145, Leonardo AW109): da 1 a 7 passeggeri, brevi voli punto a punto, stazioni sciistiche, tenute private.</li>'
@@ -115,7 +108,7 @@ T = {
  faq=[
   ('Quanto costa un volo in jet privato?', 'Dipende dall’aereo, dalla tratta, dalla data e da dove si trova l’aereo al momento della richiesta. Vi inviamo un preventivo preciso per ogni richiesta.'),
   ('Con quanto anticipo si può partire?', 'Non c’è un anticipo minimo: secondo la disponibilità degli aerei si può organizzare una partenza in giornata. Più la richiesta è anticipata, più la scelta è ampia.'),
-  ('Chi effettua il volo?', 'Una compagnia aerea titolare di un certificato di operatore aereo, scelta dal nostro broker partner. Elite Prestige Services organizza la richiesta e i trasferimenti a terra.'),
+  ('Chi effettua il volo?', 'Una compagnia aerea certificata, titolare di un certificato di operatore aereo, che fattura il volo. Elite Prestige Services si occupa della richiesta e dei trasferimenti in auto.'),
   ('L’autista può arrivare fino all’aereo?', 'Nei terminal dell’aviazione d’affari l’accesso sotto l’aereo è spesso possibile secondo le regole dell’aeroporto; altrimenti l’autista vi aspetta all’uscita del terminal.'),
   ('Si può prenotare un elicottero da Nizza a Monaco?', 'Sì, su preventivo. Il vostro autista può lasciarvi all’eliporto e un altro aspettarvi all’arrivo.'),
   ('Si può viaggiare con animali o molti bagagli?', 'Sì, basta indicarlo nella richiesta: la scelta dell’aereo ne tiene conto.'),
@@ -132,18 +125,11 @@ T = {
  eyebrow='Aviación privada · Jet y helicóptero · Bajo presupuesto',
  h1='Jet privado y helicóptero bajo presupuesto, con su chófer hasta el avión',
  intro=('Un vuelo París – Niza para una reunión, un salto en helicóptero a Mónaco o Saint-Tropez, un fin de semana en Ibiza o en '
-        'Courchevel: Elite Prestige Services organiza su vuelo privado con un bróker aéreo asociado, y su chófer le deja al pie del avión '
-        'y le espera a la llegada. El vuelo lo factura directamente nuestro socio; nosotros nos ocupamos de sus traslados en coche.'),
+        'Courchevel: Elite Prestige Services organiza su vuelo privado, y su chófer le deja al pie del avión '
+        'y le espera a la llegada. Los vuelos los realizan compañías aéreas certificadas y los factura directamente el proveedor aéreo; nosotros nos ocupamos de sus traslados en coche.'),
  cta='Pedir un presupuesto de vuelo',
  sections=[
-  ('Cómo funciona', '<p><strong>1. Nos escribe</strong> por WhatsApp: salida, destino, fecha, hora deseada, número de pasajeros y de '
-   'maletas. <strong>2. Recibe una selección de aviones</strong> con su presupuesto, normalmente en pocas horas. <strong>3. Confirma</strong>: '
-   'el vuelo se cierra mediante contrato electrónico con el operador. <strong>4. Su chófer</strong> le recoge y le lleva a la terminal de '
-   'aviación de negocios, lo más cerca posible del avión; a la llegada, un chófer le espera al pie de la escalerilla o a la salida de la '
-   'terminal. Los vuelos se reservan uno a uno: sin paquetes de horas ni cuotas.</p>'),
-  ('Operadores certificados', '<p>Los vuelos los realizan compañías aéreas titulares de un certificado de operador aéreo (AOC), '
-   'seleccionadas por nuestro bróker asociado entre miles de aviones en Europa y en el mundo. Elite Prestige Services no opera aviones ni '
-   'helicópteros: le ponemos en contacto y nos ocupamos de los traslados por carretera. El contrato de vuelo se firma con el operador.</p>'),
+  ('Cómo reservar', '<p>Escríbanos por WhatsApp con salida, destino, fecha y número de pasajeros: recibe un presupuesto, normalmente en pocas horas. Su chófer le lleva después a la terminal de aviación de negocios y otro le espera a la llegada.</p>'),
   ('Ejemplos de trayectos y tiempos de vuelo', table('es')),
   ('¿Qué avión para qué viaje?', '<ul>'
    '<li><strong>Helicópteros</strong> (Airbus H125 / H145, Leonardo AW109): de 1 a 7 pasajeros, vuelos cortos punto a punto, estaciones de esquí, fincas privadas.</li>'
@@ -171,7 +157,7 @@ T = {
  faq=[
   ('¿Cuánto cuesta un vuelo en jet privado?', 'Depende del avión, del trayecto, de la fecha y de dónde se encuentre el avión en el momento de la solicitud. Le enviamos un presupuesto preciso para cada solicitud.'),
   ('¿Con cuánta antelación se puede salir?', 'No hay antelación mínima: según la disponibilidad de los aviones, se puede organizar una salida en el mismo día. Cuanto antes lo pida, más opciones tendrá.'),
-  ('¿Quién realiza el vuelo?', 'Una compañía aérea titular de un certificado de operador aéreo, elegida por nuestro bróker asociado. Elite Prestige Services organiza la solicitud y los traslados por carretera.'),
+  ('¿Quién realiza el vuelo?', 'Una compañía aérea certificada, titular de un certificado de operador aéreo, que factura el vuelo. Elite Prestige Services se ocupa de su solicitud y de los traslados en coche.'),
   ('¿Puede el chófer llegar hasta el avión?', 'En las terminales de aviación de negocios, el acceso al pie del avión suele ser posible según las normas del aeropuerto; si no, el chófer le espera a la salida de la terminal.'),
   ('¿Se puede reservar un helicóptero de Niza a Mónaco?', 'Sí, bajo presupuesto. Su chófer puede dejarle en el helipuerto y otro esperarle a la llegada.'),
   ('¿Se puede viajar con mascotas o mucho equipaje?', 'Sí, basta con indicarlo en la solicitud: la elección del avión lo tiene en cuenta.'),
@@ -188,18 +174,11 @@ T = {
  eyebrow='Частная авиация · Самолёт и вертолёт · По запросу',
  h1='Частный самолёт и вертолёт по запросу, с водителем до самого трапа',
  intro=('Перелёт Париж – Ницца на встречу, вертолёт до Монако или Сен-Тропе, выходные на Ибице или в Куршевеле: Elite Prestige Services '
-        'организует ваш частный перелёт вместе с партнёрским авиаброкером, а ваш водитель довозит вас до самолёта и встречает по прилёте. '
-        'Перелёт оплачивается напрямую нашему партнёру; мы берём на себя трансферы на автомобиле.'),
+        'организует ваш частный перелёт, а ваш водитель довозит вас до самолёта и встречает по прилёте. '
+        'Перелёты выполняют сертифицированные авиакомпании, счёт выставляет напрямую авиационный поставщик; мы берём на себя трансферы на автомобиле.'),
  cta='Запросить предложение на перелёт',
  sections=[
-  ('Как это работает', '<p><strong>1. Напишите нам</strong> в WhatsApp: откуда, куда, дата, желаемое время, число пассажиров и '
-   'багажа. <strong>2. Вы получаете подборку самолётов</strong> с предложениями, обычно в течение нескольких часов. <strong>3. Вы '
-   'подтверждаете</strong>: перелёт оформляется электронным договором с авиакомпанией. <strong>4. Ваш водитель</strong> отвозит вас в '
-   'терминал деловой авиации, как можно ближе к самолёту; по прилёте водитель ждёт у трапа или на выходе из терминала. Каждый перелёт '
-   'бронируется отдельно: без пакетов часов и членских взносов.</p>'),
-  ('Сертифицированные авиакомпании', '<p>Перелёты выполняют авиакомпании с сертификатом эксплуатанта (AOC), которых наш '
-   'партнёрский брокер выбирает среди тысяч самолётов в Европе и мире. Elite Prestige Services не эксплуатирует самолёты и вертолёты: мы '
-   'связываем вас с брокером и берём на себя наземные трансферы. Договор на перелёт заключается с авиакомпанией.</p>'),
+  ('Как забронировать', '<p>Напишите нам в WhatsApp: откуда, куда, дата и число пассажиров — вы получите предложение, обычно в течение нескольких часов. Водитель отвезёт вас в терминал деловой авиации, а другой встретит по прилёте.</p>'),
   ('Примеры маршрутов и время полёта', table('ru')),
   ('Какой самолёт для какой поездки?', '<ul>'
    '<li><strong>Вертолёты</strong> (Airbus H125 / H145, Leonardo AW109): от 1 до 7 пассажиров, короткие перелёты, горнолыжные курорты, частные поместья.</li>'
@@ -226,7 +205,7 @@ T = {
  faq=[
   ('Сколько стоит перелёт на частном самолёте?', 'Это зависит от самолёта, маршрута, даты и того, где находится самолёт в момент запроса. На каждый запрос мы присылаем точное предложение.'),
   ('За сколько времени можно вылететь?', 'Минимального срока нет: в зависимости от наличия самолётов вылет можно организовать в тот же день. Чем раньше запрос, тем шире выбор.'),
-  ('Кто выполняет перелёт?', 'Авиакомпания с сертификатом эксплуатанта, выбранная нашим партнёрским брокером. Elite Prestige Services организует запрос и наземные трансферы.'),
+  ('Кто выполняет перелёт?', 'Сертифицированная авиакомпания с сертификатом эксплуатанта, которая и выставляет счёт за перелёт. Elite Prestige Services берёт на себя ваш запрос и трансферы на автомобиле.'),
   ('Может ли водитель подъехать к самолёту?', 'В терминалах деловой авиации подъезд к самолёту часто возможен по правилам аэропорта; иначе водитель ждёт на выходе из терминала.'),
   ('Можно ли заказать вертолёт из Ниццы в Монако?', 'Да, по запросу. Водитель может довезти вас до вертолётной площадки, а другой — встретить по прилёте.'),
   ('Можно ли лететь с животными или большим багажом?', 'Да, просто укажите это в запросе: самолёт подберут с учётом этого.'),
@@ -242,15 +221,11 @@ T = {
  eyebrow='私人航空 · 公务机与直升机 · 按需报价',
  h1='私人飞机与直升机按需报价，司机送您直到飞机旁',
  intro=('无论是为一场会议从巴黎飞往尼斯，乘直升机前往摩纳哥或圣特罗佩，还是去伊维萨或高雪维尔度周末：Elite Prestige Services '
-        '与合作的航空经纪公司为您安排私人航班，司机将您送到飞机旁，并在目的地等候接机。通过 WhatsApp 只需一位联系人，'
-        '从您家门口一直到酒店或别墅。'),
+        '为您安排私人航班，司机将您送到飞机旁，并在目的地等候接机。航班由持证航空公司执飞，并由航空服务商直接收费；'
+        '我们负责您的用车接送。'),
  cta='获取航班报价',
  sections=[
-  ('服务流程', '<p><strong>1. 通过 WhatsApp 联系我们</strong>：出发地、目的地、日期、期望时间、乘客人数和行李数量。'
-   '<strong>2. 您将收到可选机型及报价</strong>，通常在几小时内。<strong>3. 确认后</strong>，通过电子合同与航空运营商确认航班。'
-   '<strong>4. 司机</strong>接您前往公务航空候机楼，尽量靠近飞机；抵达时，司机在舷梯旁或候机楼出口等候。按次预订，无需购买小时套餐或会员。</p>'),
-  ('持证运营商', '<p>航班由持有航空运营人证书（AOC）的航空公司执飞，由我们的合作经纪公司从欧洲及全球数千架飞机中挑选。'
-   'Elite Prestige Services 不运营飞机或直升机：我们负责对接并提供地面接送。飞行合同由您与运营商签订。</p>'),
+  ('如何预订', '<p>通过 WhatsApp 告诉我们出发地、目的地、日期和乘客人数，通常几小时内即可收到报价。司机会送您前往公务航空候机楼，另一位司机在目的地等候。</p>'),
   ('航线示例与飞行时间', table('zh-Hans')),
   ('不同行程选择哪种机型？', '<ul>'
    '<li><strong>直升机</strong>（空客 H125 / H145、莱昂纳多 AW109）：1至7名乘客，短途点对点飞行、滑雪胜地、私人庄园。</li>'
@@ -273,7 +248,7 @@ T = {
  faq=[
   ('私人飞机的费用是多少？', '取决于机型、航线、日期以及询价时飞机所在的位置。每次询价我们都会发送详细报价。'),
   ('最快多久可以出发？', '没有最短提前期：视飞机供应情况，可安排当天出发。越早询价，可选机型越多。'),
-  ('由谁执飞？', '由我们合作经纪公司选定、持有航空运营人证书的航空公司执飞。Elite Prestige Services 负责安排询价和地面接送。'),
+  ('由谁执飞？', '由持有航空运营人证书的持证航空公司执飞，并由其收取航班费用。Elite Prestige Services 负责您的询价和用车接送。'),
   ('司机能开到飞机旁吗？', '在公务航空候机楼，视机场规定通常可以开到飞机旁；否则司机在候机楼出口等候。'),
   ('可以预订从尼斯到摩纳哥的直升机吗？', '可以，按需报价。司机可送您到直升机场，另一位司机在目的地接您。'),
   ('可以携带宠物或大量行李吗？', '可以，请在询价时说明，我们会据此选择机型。'),

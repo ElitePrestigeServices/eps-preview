@@ -1,4 +1,4 @@
-# Pages « Jet privé et hélicoptère sur devis » (07/12/2026, demande d'Anthony à partir de la brochure de notre courtier partenaire).
+# Pages « Jet privé et hélicoptère sur devis » (07/12/2026, demande d'Anthony à partir de la brochure de notre partenaire aérien).
 # NB (08/12/2026) : après régénération de ces pages, relancer scripts/fleet_cards.py (cartes « Nos appareils » avec photos).
 # Faits repris de la brochure (temps de vol, catégories d'appareils, modèles, places, rayons d'action, altiports, FBO, opérateurs CTA).
 # RÈGLES : aucun prix, aucun nom de partenaire, textes rédigés par nous (pas de copie de la brochure). Devis sur demande via WhatsApp.
@@ -51,19 +51,11 @@ dict(
  eyebrow="Aviation privée · Jet & hélicoptère · Sur devis",
  h1="Jet privé et hélicoptère sur devis, avec votre chauffeur jusqu’à l’appareil",
  intro=("Un vol Paris – Nice pour une réunion, un saut en hélicoptère vers Monaco ou Saint-Tropez, un week-end à Ibiza ou à Courchevel : "
-        "Elite Prestige Services organise votre vol privé avec un courtier aérien partenaire, et votre chauffeur vous dépose au pied de "
-        "l’avion puis vous attend à l’arrivée. Le vol est facturé directement par notre partenaire ; nous nous occupons de vos trajets en voiture."),
+        "Elite Prestige Services organise votre vol privé, et votre chauffeur vous dépose au pied de "
+        "l’avion puis vous attend à l’arrivée. Les vols sont réalisés par des compagnies aériennes certifiées et facturés directement par le prestataire aérien ; nous nous occupons de vos trajets en voiture."),
  cta="Demander un devis de vol", cta_href="https://wa.me/33745495321?text=Bonjour%2C%20je%20souhaite%20un%20devis%20pour%20un%20vol%20priv%C3%A9%20(jet%20ou%20h%C3%A9licopt%C3%A8re)",
  sections=[
-  ("Comment ça se passe", "<p><strong>1. Vous nous écrivez</strong> sur WhatsApp : départ, destination, date, heure souhaitée et nombre de "
-   "passagers et de bagages. <strong>2. Vous recevez une sélection d’appareils</strong> avec leur devis, en général en quelques heures. "
-   "<strong>3. Vous validez</strong> : le vol est confirmé par contrat électronique avec l’opérateur. <strong>4. Votre chauffeur</strong> "
-   "vient vous chercher et vous conduit au terminal d’aviation d’affaires, au plus près de l’appareil ; à l’arrivée, un chauffeur vous "
-   "attend au pied de la passerelle ou à la sortie du terminal. Les vols sont réservés à l’unité : pas de forfait d’heures ni d’adhésion.</p>"),
-  ("Des opérateurs certifiés", "<p>Les vols sont réalisés par des compagnies aériennes titulaires d’un certificat de transporteur aérien "
-   "(CTA / AOC), sélectionnées par notre courtier partenaire parmi des milliers d’appareils en Europe et dans le monde. Elite Prestige "
-   "Services n’exploite pas d’avions ni d’hélicoptères : nous vous mettons en relation et nous assurons les trajets au sol. Le contrat de "
-   "vol est conclu avec l’opérateur.</p>"),
+  ("Comment réserver", "<p>Écrivez-nous sur WhatsApp avec le départ, la destination, la date et le nombre de passagers : vous recevez un devis, en général en quelques heures. Votre chauffeur vous conduit ensuite au terminal d’aviation d’affaires et un autre vous attend à l’arrivée.</p>"),
   ("Exemples de trajets et temps de vol", ROUTES_FR),
   ("Quel appareil pour quel voyage ?", FLEET_FR),
   ("L’hélicoptère sur la Côte d’Azur", "<p>Depuis l’aéroport de Nice, l’hélicoptère relie Monaco, Cannes ou le golfe de Saint-Tropez en "
@@ -85,7 +77,7 @@ dict(
  faq=[
   ("Combien coûte un vol en jet privé ?", "Le prix dépend de l’appareil, du trajet, de la date et de l’endroit où se trouve l’avion au moment de la demande. Nous vous envoyons un devis précis pour chaque demande."),
   ("Dans quel délai peut-on partir ?", "Il n’y a pas de délai minimum : selon la disponibilité des appareils, un départ peut être organisé le jour même. Plus la demande est anticipée, plus le choix est large."),
-  ("Qui réalise le vol ?", "Une compagnie aérienne titulaire d’un certificat de transporteur aérien, choisie par notre courtier partenaire. Elite Prestige Services organise la demande et les trajets au sol."),
+  ("Qui réalise le vol ?", "Une compagnie aérienne certifiée, titulaire d’un certificat de transporteur aérien, qui facture le vol. Elite Prestige Services s’occupe de votre demande et des trajets en voiture."),
   ("Le chauffeur peut-il aller jusqu’à l’avion ?", "Dans les terminaux d’aviation d’affaires, l’accès au pied de l’appareil est souvent possible selon les règles de l’aéroport ; sinon le chauffeur vous attend à la sortie du terminal."),
   ("Peut-on réserver un hélicoptère de Nice à Monaco ?", "Oui, sur devis. Votre chauffeur peut vous déposer à l’héliport et un autre vous attendre à l’arrivée."),
   ("Peut-on voyager avec des animaux ou beaucoup de bagages ?", "Oui, à préciser dans la demande : le choix de l’appareil en tient compte."),
@@ -102,18 +94,11 @@ dict(
  eyebrow="Private aviation · Jet & helicopter · On request",
  h1="Private jet and helicopter charter, with your chauffeur to the aircraft",
  intro=("A Paris – Nice flight for a meeting, a helicopter hop to Monaco or Saint-Tropez, a weekend in Ibiza or Courchevel: Elite Prestige "
-        "Services arranges your private flight with a partner air charter broker, and your chauffeur drops you at the aircraft and meets "
-        "you on arrival. The flight is billed directly by our partner; we take care of your car transfers."),
+        "Services arranges your private flight, and your chauffeur drops you at the aircraft and meets "
+        "you on arrival. Flights are operated by certified airlines and billed directly by the air charter provider; we take care of your car transfers."),
  cta="Request a flight quote", cta_href="https://wa.me/33745495321?text=Hello%2C%20I%20would%20like%20a%20quote%20for%20a%20private%20flight%20(jet%20or%20helicopter)",
  sections=[
-  ("How it works", "<p><strong>1. Message us</strong> on WhatsApp: departure, destination, date, preferred time, number of passengers "
-   "and bags. <strong>2. You receive a choice of aircraft</strong> with quotes, usually within a few hours. <strong>3. You confirm</strong>: "
-   "the flight is booked by e-contract with the operator. <strong>4. Your chauffeur</strong> picks you up and drives you to the business "
-   "aviation terminal, as close to the aircraft as allowed; on arrival a chauffeur waits at the steps or at the terminal exit. Flights are "
-   "booked one at a time: no hour packages, no membership.</p>"),
-  ("Certified operators", "<p>Flights are operated by airlines holding an Air Operator Certificate (AOC), selected by our partner broker "
-   "from thousands of aircraft in Europe and worldwide. Elite Prestige Services does not operate aircraft: we make the introduction and "
-   "handle the ground transport. The flight contract is with the operator.</p>"),
+  ("How to book", "<p>Message us on WhatsApp with departure, destination, date and number of passengers: you receive a quote, usually within a few hours. Your chauffeur then drives you to the business aviation terminal and another meets you on arrival.</p>"),
   ("Sample routes and flight times", ROUTES_EN),
   ("Which aircraft for which trip?", FLEET_EN),
   ("Helicopters on the French Riviera", "<p>From Nice airport, a helicopter reaches Monaco, Cannes or the Gulf of Saint-Tropez in minutes "
@@ -132,7 +117,7 @@ dict(
  faq=[
   ("How much does a private jet flight cost?", "It depends on the aircraft, the route, the date and where the aircraft is when you ask. We send a detailed quote for every request."),
   ("How soon can we fly?", "There is no minimum notice: depending on aircraft availability, a same-day departure can be arranged. The earlier you ask, the wider the choice."),
-  ("Who operates the flight?", "An airline holding an Air Operator Certificate, chosen by our partner broker. Elite Prestige Services handles the request and the ground transport."),
+  ("Who operates the flight?", "A certified airline holding an Air Operator Certificate, which bills the flight. Elite Prestige Services handles your request and car transfers."),
   ("Can the chauffeur drive to the aircraft?", "At business aviation terminals, planeside access is often possible depending on airport rules; otherwise the chauffeur waits at the terminal exit."),
   ("Can we book a helicopter from Nice to Monaco?", "Yes, on request. A chauffeur can drop you at the heliport and another meet you on arrival."),
   ("Can we travel with pets or a lot of luggage?", "Yes, just say so in your request: the aircraft is chosen accordingly."),

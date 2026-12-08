@@ -1,5 +1,5 @@
 # Pages trajets jet / hélicoptère (nuit du 08/12/2026), FR + EN.
-# Faits repris de la brochure du courtier partenaire : Paris – Nice ≈ 1 h 20 en jet léger (Citation CJ3 / CJ4),
+# Faits repris de la brochure du partenaire aérien : Paris – Nice ≈ 1 h 20 en jet léger (Citation CJ3 / CJ4),
 # Nice – Ibiza ≈ 1 h 25 en jet super léger (Phenom 300), hélicoptères H125 / H145 / AW109 (1 à 7 passagers),
 # turbopropulseurs PC-12 / King Air pour les pistes courtes et altiports (Courchevel, La Môle).
 # Genève – Nice : pas de temps de vol dans la brochure (seulement Paris – Genève) → pas de page.
@@ -24,7 +24,7 @@ dict(
  eyebrow="Jet privé · Paris – Nice · Sur devis",
  h1="Jet privé Paris – Nice : 1 h 20 de vol, un chauffeur à chaque bout",
  intro=("Entre Paris et la Côte d’Azur, le jet privé part du Bourget à l’heure que vous choisissez et se pose à Nice environ 1 h 20 plus "
-        "tard, en jet léger de type Citation CJ3 ou CJ4. Elite Prestige Services organise le vol avec un courtier aérien partenaire et "
+        "tard, en jet léger de type Citation CJ3 ou CJ4. Elite Prestige Services organise votre vol et "
         "s’occupe de la route : un chauffeur vous dépose au Bourget, un autre vous attend à Nice pour Cannes, Monaco ou Saint-Tropez."),
  cta="Demander un devis Paris – Nice", cta_href=wa("Bonjour, je souhaite un devis pour un jet privé Paris – Nice"),
  sections=[
@@ -63,7 +63,7 @@ dict(
  eyebrow="Private jet · Paris – Nice · On request",
  h1="Private jet Paris – Nice: about 1 h 20 in the air, a chauffeur at both ends",
  intro=("Between Paris and the French Riviera, a private jet leaves Le Bourget when you choose and lands in Nice about 1 h 20 later, in a "
-        "light jet such as a Citation CJ3 or CJ4. Elite Prestige Services arranges the flight with a partner air charter broker and takes "
+        "light jet such as a Citation CJ3 or CJ4. Elite Prestige Services arranges your flight and takes "
         "care of the road: a chauffeur drops you at Le Bourget, another meets you in Nice for Cannes, Monaco or Saint-Tropez."),
  cta="Request a Paris – Nice quote", cta_href=wa("Hello, I would like a quote for a private jet Paris – Nice"),
  sections=[
@@ -99,7 +99,7 @@ dict(
  eyebrow="Jet privé · Nice – Ibiza · Sur devis",
  h1="Jet privé Nice – Ibiza : environ 1 h 25, votre chauffeur jusqu’à l’avion",
  intro=("Côte d’Azur et Baléares sont à moins d’une heure et demie l’une de l’autre en jet privé : environ 1 h 25 entre Nice et Ibiza en "
-        "jet super léger de type Phenom 300. Elite Prestige Services organise le vol avec un courtier aérien partenaire et vous conduit à "
+        "jet super léger de type Phenom 300. Elite Prestige Services organise votre vol et vous conduit à "
         "l’aéroport depuis votre hôtel, votre villa ou votre yacht, et vous récupère au retour."),
  cta="Demander un devis Nice – Ibiza", cta_href=wa("Bonjour, je souhaite un devis pour un jet privé Nice – Ibiza"),
  sections=[
@@ -131,7 +131,7 @@ dict(
  eyebrow="Private jet · Nice – Ibiza · On request",
  h1="Private jet Nice – Ibiza: about 1 h 25, your chauffeur to the aircraft",
  intro=("The French Riviera and the Balearics are less than an hour and a half apart by private jet: about 1 h 25 between Nice and Ibiza in a "
-        "super light jet such as a Phenom 300. Elite Prestige Services arranges the flight with a partner air charter broker, drives you to "
+        "super light jet such as a Phenom 300. Elite Prestige Services arranges your flight, drives you to "
         "the airport from your hotel, villa or yacht, and collects you on your return."),
  cta="Request a Nice – Ibiza quote", cta_href=wa("Hello, I would like a quote for a private jet Nice – Ibiza"),
  sections=[
@@ -231,14 +231,14 @@ dict(
  eyebrow="Vol privé · Altiport de Courchevel · Sur devis",
  h1="Vol privé vers l’altiport de Courchevel, avec votre chauffeur jusqu’à l’avion",
  intro=("L’altiport de Courchevel est une piste courte et en pente, au cœur de la station : seuls certains appareils et des pilotes "
-        "qualifiés peuvent s’y poser. Pour y aller depuis la Côte d’Azur ou Paris, un courtier aérien partenaire vous propose un "
+        "qualifiés peuvent s’y poser. Pour y aller depuis la Côte d’Azur ou Paris, nous vous proposons un "
         "turbopropulseur ou un hélicoptère adapté, et Elite Prestige Services vous conduit jusqu’à l’appareil."),
  cta="Demander un devis Courchevel", cta_href=wa("Bonjour, je souhaite un devis pour un vol privé vers l’altiport de Courchevel"),
  sections=[
   ("Quels appareils pour l’altiport", "<p>Les <strong>turbopropulseurs</strong> comme le <strong>Pilatus PC-12</strong> ou le "
    "<strong>King Air</strong> (4 à 8 passagers) font partie des appareils capables de se poser sur les pistes courtes et les altiports. "
    "L’<strong>hélicoptère</strong> (H125, H145, AW109, 1 à 7 passagers) est une autre solution pour rejoindre directement la station. "
-   "Indiquez-nous votre chalet ou votre hôtel : le courtier vérifie la faisabilité et la météo, qui compte beaucoup en montagne.</p>"),
+   "Indiquez-nous votre chalet ou votre hôtel : nous vérifions la faisabilité et la météo, qui compte beaucoup en montagne.</p>"),
   ("Au départ de la Côte d’Azur", "<p>Votre chauffeur vous conduit avec skis et bagages au terminal d’aviation d’affaires de "
    "<a href=\"/aviation-privee-aeroport-nice/\">Nice</a> ou à <a href=\"/aviation-privee-cannes-mandelieu/\">Cannes-Mandelieu</a>, "
    "depuis votre hôtel, votre villa ou votre bureau.</p>"),
@@ -265,13 +265,13 @@ dict(
  eyebrow="Private flight · Courchevel altiport · On request",
  h1="Private flight to the Courchevel altiport, with your chauffeur to the aircraft",
  intro=("The Courchevel altiport is a short, sloping runway in the heart of the resort: only some aircraft and qualified pilots can land "
-        "there. To get there from the Riviera or Paris, a partner air charter broker offers a suitable turboprop or helicopter, and Elite "
+        "there. To get there from the Riviera or Paris, we offer a suitable turboprop or helicopter, and Elite "
         "Prestige Services drives you to the aircraft."),
  cta="Request a Courchevel quote", cta_href=wa("Hello, I would like a quote for a private flight to the Courchevel altiport"),
  sections=[
   ("Which aircraft for the altiport", "<p><strong>Turboprops</strong> such as the <strong>Pilatus PC-12</strong> or the <strong>King "
    "Air</strong> (4 to 8 passengers) are among the aircraft able to land on short runways and altiports. A <strong>helicopter</strong> "
-   "(H125, H145, AW109, 1 to 7 passengers) is another way to reach the resort directly. Tell us your chalet or hotel: the broker checks "
+   "(H125, H145, AW109, 1 to 7 passengers) is another way to reach the resort directly. Tell us your chalet or hotel: we check "
    "feasibility and weather, which matters a lot in the mountains.</p>"),
   ("Leaving the Riviera", "<p>Your chauffeur drives you with skis and luggage to the business aviation terminal in Nice or Cannes-Mandelieu, "
    "from your hotel, villa or office.</p>"),

@@ -6,8 +6,10 @@ import urllib.parse
 def wa(t): return WA + urllib.parse.quote(t, safe="")
 def fig(src, alt): return f'<figure style="margin:0 0 18px;max-width:720px"><img src="/assets/v2/aviation/{src}" alt="{alt}" width="800" height="450" loading="eager" decoding="async" style="width:100%;height:auto;border-radius:14px;display:block"></figure>'
 
-HUB_FR = ("/jet-prive-helicoptere-cote-dazur/", "Jet privé et hélicoptère : tous les appareils")
-HUB_EN = ("/en/private-jet-helicopter-charter-french-riviera/", "Private jet & helicopter: all aircraft")
+HUB_FR = ("/jet-prive-cote-dazur/", "Jet privé : tous les appareils")
+HELI_FR = ("/helicoptere-prive-cote-dazur/", "Hélicoptère sur la Côte d’Azur")
+HUB_EN = ("/en/private-jet-charter-french-riviera/", "Private jet: all aircraft")
+HELI_EN = ("/en/private-helicopter-french-riviera/", "Private helicopter French Riviera")
 
 ON_GROUND_FR = ("<p>Votre chauffeur Elite Prestige Services vient vous chercher à l’hôtel, à la villa ou au bureau et vous dépose au terminal "
  "d’aviation d’affaires : <a href=\"/aviation-privee-aeroport-nice/\">aéroport de Nice</a>, <a href=\"/aviation-privee-cannes-mandelieu/\">Cannes-Mandelieu</a> "
@@ -206,7 +208,7 @@ dict(slug="helicoptere-h125-cote-dazur", lang="fr", alt="en/h125-helicopter-char
       ("Quel est le prix d’un vol en hélicoptère Nice – Monaco ?", "Le prix dépend de l’appareil, de la date et de l’horaire : un devis est envoyé pour chaque demande."),
       ("Que se passe-t-il en cas de mauvais temps ?", "Le vol peut être annulé ou décalé par l’opérateur. Nos chauffeurs peuvent assurer le trajet par la route."),
       ("Peut-on réserver un vol privé (sans autres passagers) ?", "Oui, l’hélicoptère est réservé pour vous seul ou votre groupe.")],
- related=[HUB_FR, ("/helicoptere-nice-monaco-saint-tropez/", "Hélicoptère Nice, Monaco, Saint-Tropez"), ("/chauffeur-prive-monaco/", "Chauffeur privé Monaco"), ("/pilatus-pc-12-courchevel-saint-tropez/", "Pilatus PC-12")],
+ related=[HELI_FR, ("/helicoptere-nice-monaco-saint-tropez/", "Hélicoptère Nice, Monaco, Saint-Tropez"), ("/chauffeur-prive-monaco/", "Chauffeur privé Monaco"), ("/pilatus-pc-12-courchevel-saint-tropez/", "Pilatus PC-12")],
  wa_text="Bonjour, je souhaite un devis pour un vol en hélicoptère H125"),
 dict(slug="en/h125-helicopter-charter-french-riviera", lang="en", alt="helicoptere-h125-cote-dazur",
  title="H125 helicopter charter on the French Riviera | EPS",
@@ -225,6 +227,6 @@ dict(slug="en/h125-helicopter-charter-french-riviera", lang="en", alt="helicopte
       ("How much is a Nice – Monaco helicopter flight?", "It depends on the aircraft, date and time: a quote is sent for every request."),
       ("What happens in bad weather?", "The operator may cancel or delay the flight. Our chauffeurs can drive you instead."),
       ("Can we book a private flight with no other passengers?", "Yes, the helicopter is reserved for you or your group only.")],
- related=[HUB_EN, ("/en/helicopter-nice-monaco-saint-tropez/", "Helicopter Nice, Monaco, Saint-Tropez"), ("/en/nice-airport-monaco-private-transfer/", "Nice airport to Monaco"), ("/en/pilatus-pc-12-charter-courchevel-saint-tropez/", "Pilatus PC-12")],
+ related=[HELI_EN, ("/en/helicopter-nice-monaco-saint-tropez/", "Helicopter Nice, Monaco, Saint-Tropez"), ("/en/nice-airport-monaco-private-transfer/", "Nice airport to Monaco"), ("/en/pilatus-pc-12-charter-courchevel-saint-tropez/", "Pilatus PC-12")],
  wa_text="Hello, I would like a quote for an H125 helicopter flight"),
 ]

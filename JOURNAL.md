@@ -417,3 +417,9 @@
 - Supprimé toute mention du « courtier » / broker et la section « Des opérateurs certifiés » ; les 4 étapes remplacées par un court « Comment réserver » (hub 6 langues, pages trajets jet/hélico/Courchevel, 10 pages modèles, aviation-privee-aeroport-nice).
 - Ligne conservée (obligation d'information, EPS n'est pas transporteur aérien) : « Les vols sont réalisés par des compagnies aériennes certifiées et facturés directement par le prestataire aérien ; nous nous occupons de vos trajets en voiture. »
 - zh : supprimé aussi « une seule personne de contact ».
+
+## 08/12/2026 — Pages séparées Jet privé / Hélicoptère (idée d'Anthony)
+- Nouvelles pages FR+EN : /jet-prive-cote-dazur/, /en/private-jet-charter-french-riviera/, /helicoptere-prive-cote-dazur/, /en/private-helicopter-french-riviera/ (scripts/pages_jet_helico_split.py + scripts/fleet_cards_split.py pour les cartes). Aucun prix, aucune mention du partenaire.
+- Accueil : carte Hélicoptère → page hélicoptère, carte Jet privé → page jet (FR/EN ; IT/ES/RU/ZH restent sur la page commune en attendant les traductions).
+- La page commune jet + hélicoptère reste la vue d'ensemble, avec liens vers les deux. Maillage mis à jour (pages modèles, Paris – Nice, Ibiza, hélicoptère Nice/Monaco).
+- Sitemap 177 URL, llms.txt, audit SEO OK.

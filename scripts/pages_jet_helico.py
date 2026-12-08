@@ -1,4 +1,5 @@
 # Pages « Jet privé et hélicoptère sur devis » (07/12/2026, demande d'Anthony à partir de la brochure de notre courtier partenaire).
+# NB (08/12/2026) : après régénération de ces pages, relancer scripts/fleet_cards.py (cartes « Nos appareils » avec photos).
 # Faits repris de la brochure (temps de vol, catégories d'appareils, modèles, places, rayons d'action, altiports, FBO, opérateurs CTA).
 # RÈGLES : aucun prix, aucun nom de partenaire, textes rédigés par nous (pas de copie de la brochure). Devis sur demande via WhatsApp.
 import runpy, os

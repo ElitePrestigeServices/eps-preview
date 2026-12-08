@@ -406,3 +406,9 @@
 
 ## 08/12/2026 — Carte Yacht en « Sur devis »
 - Miss Candy (yacht, Bernard Beiner) contacté : carte Yacht de la flotte passée de « Bientôt / Être prévenu » à « Sur devis / Demander un devis » (lien WhatsApp devis yacht) sur /, /ru/, /zh/.
+
+## 08/12/2026 — Appareils jet privé / hélicoptère (brochure du partenaire, accord d'Anthony)
+- Photos extraites de la brochure du courtier partenaire → assets/v2/aviation/ (6 silhouettes par catégorie + 2 photos).
+- Hub jet/hélico (6 langues) : la liste « Quel appareil pour quel voyage ? » devient des cartes illustrées « Sur devis » + bouton WhatsApp (scripts/fleet_cards.py, idempotent, à relancer après régénération).
+- 10 pages modèles FR + EN (scripts/pages_appareils.py) : Citation CJ3/CJ4, Phenom 300, Challenger 350, Pilatus PC-12 (Courchevel / La Môle), hélicoptère H125. Aucun prix, chiffres indicatifs arrondis, vol facturé par le partenaire.
+- Sitemap production (171 URL), llms.txt, données structurées, audit SEO : aucun problème.

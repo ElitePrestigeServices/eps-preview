@@ -400,3 +400,6 @@
 
 ## 2026-12-08 11:40 — « Un seul interlocuteur » retiré (partenaires)
 - Anthony : les partenaires facturent eux-mêmes, « un seul interlocuteur » est trompeur. Accueil (phrase sous le titre + note Services) et pages jet/hélico en 6 langues : « nous vous mettons en relation », « les partenaires facturent directement leur prestation », « nous nous occupons de vos trajets en voiture ». Les mentions « un seul interlocuteur » des pages chauffeur (événements, Paris…) restent : elles parlent du service chauffeur d’EPS.
+
+## 2026-12-08 12:30 — Formulaire : « dès X € » au lieu du prix exact
+- Anthony va mettre l’affichette QR dans le van, y compris pendant ses courses Uber : il ne veut plus de prix exact affiché. Liste des véhicules : « Business Van · dès 160 € » (prix de base, sans majoration) ; récapitulatif : « Prix à partir de … TTC · Prix définitif confirmé dans votre devis. » Traduit en 6 langues. script.js?v=20261208-des, i18n.js?v=20261208-des.

@@ -167,7 +167,7 @@ form.addEventListener('submit', event => {
   currentRequest.estimate = window.epsEstimatePrice?.(currentRequest) || null;
   // Sans préférence de véhicule : on montre le prix fixe de chaque catégorie pour aider à choisir.
   currentRequest.estimateOptions = (!currentRequest.estimate && currentRequest.vehicle === 'Sans préférence')
-    ? ['Business Class', 'Business Van', 'First Class'].map(v => ({ vehicle: v, estimate: window.epsEstimatePrice?.({ ...currentRequest, vehicle: v }) || null })).filter(o => o.estimate).map(o => ({ vehicle: o.vehicle, amount: o.estimate.amount }))
+    ? ['Business Class', 'Business Van', 'First Class'].map(v => ({ vehicle: v, estimate: window.epsEstimatePrice?.({ ...currentRequest, vehicle: v }) || null })).filter(o => o.estimate).map(o => ({ vehicle: o.vehicle, amount: o.estimate.base || o.estimate.amount }))
     : [];
   renderReview();
   review.hidden = false;
@@ -192,8 +192,9 @@ function renderReview() {
   addDetail('E-mail', currentRequest.customerEmail);
   addDetail('Téléphone', currentRequest.customerPhone);
   const eur = n => Number(n).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
-  if (currentRequest.estimate) { const e = currentRequest.estimate; addDetail(e.partner ? 'Tarif partenaire TTC' : 'Prix fixe TTC', eur(e.amount) + (e.partner ? ' — ' + e.partner + (e.discount ? ' (remise ' + e.discount + ' % incluse)' : '') : '')); }
-  else if (currentRequest.estimateOptions?.length) addDetail('Prix fixe TTC', currentRequest.estimateOptions.map(o => T(o.vehicle) + ' ' + eur(o.amount)).join(' · '));
+  // 08/12/2026 (Anthony) : plus de prix exact affiché, seulement « à partir de » (prix de base sans majoration) ; le prix définitif est dans le devis.
+  if (currentRequest.estimate) { const e = currentRequest.estimate; addDetail('Prix à partir de', eur(e.base || e.amount) + ' TTC · ' + T('Prix définitif confirmé dans votre devis.')); }
+  else if (currentRequest.estimateOptions?.length) addDetail('Prix à partir de', currentRequest.estimateOptions.map(o => T(o.vehicle) + ' ' + eur(o.amount)).join(' · ') + ' · ' + T('Prix définitif confirmé dans votre devis.'));
   else addDetail('Tarif', T('Sur devis après étude du trajet'));
   if (currentRequest.notes) addDetail('Informations utiles', currentRequest.notes);
   if (currentRequest.type === 'Transfert' && currentRequest.departure && currentRequest.destination) {
@@ -306,7 +307,7 @@ sendButton.addEventListener('click', async () => {
       if (!o.value) return;
       if (o.dataset.label == null) o.dataset.label = o.textContent;
       const e = window.epsEstimatePrice?.({ type, departure: g('departure'), destination: g('destination'), date: g('date'), time: g('time'), vehicle: o.value === 'Electric Class' ? 'Business Class' : o.value, skiDay: g('ski_day'), partnerCode: window.epsPartner?.code || '' });
-      o.textContent = T(o.dataset.label) + (e ? ' · ' + eur(e.amount) : '');
+      o.textContent = T(o.dataset.label) + (e ? ' · ' + T('dès') + ' ' + eur(e.base || e.amount) : ''); // 08/12/2026 : « à partir de » (prix de base), le prix exact est confirmé dans le devis
     });
   };
   ['input', 'change'].forEach(ev => f.addEventListener(ev, e => { if (e.target !== sel) setTimeout(update, 0); }));

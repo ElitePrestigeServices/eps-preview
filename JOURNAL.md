@@ -445,3 +445,4 @@
 
 ## 09/12/2026 — Devenir chauffeur partenaire : véhicules premium uniquement
 - Après une candidature WhatsApp en XPeng (refusée par Anthony : « mêmes véhicules qu'Uber à prix double, ça sert à rien »), la page précise : véhicules premium récents ; Electric Class = Mercedes EQE / EQS, BMW i5 / i7 ou équivalent premium ; marques généralistes refusées.
+- (suite 09/12) Parcours inscription chauffeur : les boutons « Créer mon espace chauffeur » menaient à l'écran de CONNEXION de /chauffeur/ (le lien d'inscription était un petit texte gris en bas). Les stats montrent le candidat du soir : page partenaire → retour accueil → WhatsApp. Corrigé : boutons → /chauffeur/inscription/ (ouvre directement « Créer mon compte »), lien « Pas encore de compte ? » transformé en vrai bouton doré, message WhatsApp pré-rempli de la page = « question avant de créer mon espace ».

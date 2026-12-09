@@ -10,7 +10,7 @@ dict(
         "courses haut de gamme ? Elite Prestige Services, basée à Cannes, confie à ses partenaires les transferts et mises à "
         "disposition qu’elle ne peut pas assurer elle-même : sur la Côte d’Azur quand le planning est complet, et ailleurs en France "
         "pour les clients qui voyagent. Vous voyez la course et sa rémunération avant d’accepter, et vous restez libre de refuser."),
- cta="Créer mon espace chauffeur", cta_href="/chauffeur/",
+ cta="Créer mon espace chauffeur", cta_href="/chauffeur/inscription/",
  sections=[
   ("Comment ça marche", "<ol><li><strong>Vous créez votre espace chauffeur</strong> et déposez vos documents.</li>"
    "<li><strong>Nous vérifions votre dossier</strong> et validons votre compte.</li>"
@@ -41,7 +41,7 @@ dict(
   ("Agences, hôtels et conciergeries", "<p>Vous n’êtes pas chauffeur mais vous avez des clients à transporter sur la Côte d’Azur ? "
    "Consultez notre page <a href=\"/hotels-conciergeries-cote-dazur/\">hôtels et conciergeries</a> ou "
    "<a href=\"/chauffeur-entreprises-evenements/\">entreprises et événements</a>.</p>"
-   '<a class="cta" href="/chauffeur/">Créer mon espace chauffeur</a>'),
+   '<a class="cta" href="/chauffeur/inscription/">Créer mon espace chauffeur</a>'),
  ],
  faq=[
   ("L’inscription est-elle payante ?", "Non, l’inscription et l’espace chauffeur sont gratuits."),
@@ -51,6 +51,6 @@ dict(
   ("Puis-je m’inscrire en dehors de la Côte d’Azur ?", "Oui, partout en France. Vous recevez les courses de vos zones dès qu’il y en a."),
  ],
  related=[("/chauffeur/", "Espace chauffeur"), ("/hotels-conciergeries-cote-dazur/", "Hôtels et conciergeries")],
- wa="Devenir chauffeur partenaire", wa_text="Bonjour, je suis chauffeur VTC et je souhaite devenir partenaire d’Elite Prestige Services.",
+ wa="Devenir chauffeur partenaire", wa_text="Bonjour, j’ai une question avant de créer mon espace chauffeur partenaire.",
 ),
 ]

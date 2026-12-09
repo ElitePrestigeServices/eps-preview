@@ -26,9 +26,9 @@ dict(
    "nous avons le plus de demandes, puis à Paris et dans les grandes villes. Les chauffeurs équipés pour la montagne sont aussi les "
    "bienvenus pour les transferts vers les stations de ski des Alpes en hiver. Indiquez vos zones lors de votre inscription : "
    "nous ne vous proposons que des courses qui y correspondent.</p>"),
-  ("Les véhicules acceptés", "<p>Quatre catégories, en bon état et récentes : <strong>Business Class</strong> (Mercedes Classe E / "
+  ("Les véhicules acceptés", "<p>Quatre catégories, uniquement des véhicules premium récents et en parfait état : <strong>Business Class</strong> (Mercedes Classe E / "
    "EQE ou équivalent), <strong>Business Van</strong> (Mercedes Classe V ou équivalent, jusqu’à 7 passagers), <strong>First "
-   "Class</strong> (Mercedes Classe S / EQS ou équivalent) et <strong>Electric Class</strong> (100 % électrique). Un chauffeur en "
+   "Class</strong> (Mercedes Classe S / EQS ou équivalent) et <strong>Electric Class</strong> (Mercedes EQE / EQS, BMW i5 / i7 ou équivalent premium). Les marques et modèles généralistes ne sont pas acceptés, même récents : nos clients paient un service haut de gamme et doivent le voir dès l’arrivée du véhicule. Un chauffeur en "
    "Business Van peut aussi recevoir les courses Business Class.</p>"),
   ("Les documents demandés", "<p>Pour valider votre compte, onze pièces à jour sont nécessaires : carte professionnelle VTC "
    "(recto et verso), permis de conduire (recto et verso), pièce d’identité (recto et verso), inscription au registre des VTC, "

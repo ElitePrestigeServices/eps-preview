@@ -442,3 +442,6 @@
 - SEO priorité 0 f — page mariage FR enrichie : « Travailler avec votre wedding planner » (plan de transport, coordinateur qui joint le chauffeur, codes d’un mariage) et « Nous pouvons aussi vous mettre en relation avec nos partenaires » (wedding planners, hélicoptère, jet, yachts, villas ; chacun facture sa prestation) ; 2 FAQ ; liens villa et hélicoptère. Aucun nom, aucun prix.
 - Données structurées, audit « Aucun problème », contrôle production OK, Playwright 390/1280 px : 0 débordement, 0 erreur JS.
 - Travaux Croisette/Martinez/gare/aéroport : rien de nouveau de source fiable.
+
+## 09/12/2026 — Devenir chauffeur partenaire : véhicules premium uniquement
+- Après une candidature WhatsApp en XPeng (refusée par Anthony : « mêmes véhicules qu'Uber à prix double, ça sert à rien »), la page précise : véhicules premium récents ; Electric Class = Mercedes EQE / EQS, BMW i5 / i7 ou équivalent premium ; marques généralistes refusées.

@@ -459,3 +459,4 @@
   - Liens : toutes les pages EN qui pointaient vers les versions FR (pied de page / related) pointent maintenant vers les versions EN ; pages Cannes IT/ES/RU/ZH (lien FR Mandelieu remplacé + mariage ajouté) ; EN Cannes, villa, corporate events, jet, heliport, festival. Sitemap 193 URL ; llms.txt (FR Mandelieu, FR mariage précisé, EN x2).
 - Données structurées, audit « Aucun problème », contrôle production OK, Playwright 390/1280 px : 0 débordement, 0 erreur JS.
 - Travaux Croisette/Martinez/gare/aéroport : rien de nouveau de source fiable.
+- 10/12 19 h (Search Console, propriété de domaine) : les 11 pages de la nuit (mariage et Cannes-Mandelieu en EN/IT/ES/RU/ZH + FR Mandelieu) sont déjà indexées ; aucune demande d'indexation nécessaire. La propriété « URL » https://www.elite-prestige-services.fr/ refuse l'accès au compte abracadeal@gmail.com : utiliser la propriété de domaine.

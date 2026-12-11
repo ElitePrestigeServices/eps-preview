@@ -4,4 +4,24 @@ Disallow: /functions/
 Disallow: /chauffeur/pancarte-modele.pdf
 Disallow: /avis/
 
+# Assistants et moteurs IA : bienvenus
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: meta-externalagent
+User-agent: MistralAI-User
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /functions/
+Disallow: /chauffeur/pancarte-modele.pdf
+Disallow: /avis/
+
 Sitemap: https://www.elite-prestige-services.fr/sitemap.xml

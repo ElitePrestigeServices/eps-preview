@@ -6,14 +6,66 @@ Informations clés :
 - Société : Elite Prestige Services, EURL immatriculée en France, exploitant VTC, fondée en 2024
 - Basée à : Cannes, Alpes-Maritimes (06), France
 - Zone desservie : Cannes, Nice, aéroport Nice Côte d'Azur (terminaux 1 et 2), Monaco, Antibes, Juan-les-Pins, Mougins, Grasse, Èze, Menton, Saint-Jean-Cap-Ferrat, Villefranche-sur-Mer, Saint-Tropez, Fréjus, Saint-Raphaël ; Paris et Île-de-France avec des chauffeurs partenaires
-- Véhicule : Mercedes Classe V récent, jusqu'à 7 passagers, grand volume de bagages, Wi-Fi et chargeurs, eau offerte
+- Véhicule : Mercedes Classe V récent, jusqu'à 7 passagers, grand volume de bagages, chargeurs de téléphone, eau offerte
 - Services : transferts aéroport avec suivi du vol et accueil pancarte, transferts gare et port, mise à disposition à l'heure ou à la journée, excursions, mariages, congrès et salons (Palais des Festivals), grands événements (Festival de Cannes, Cannes Lions, MIPIM, Grand Prix de Monaco, Monaco Yacht Show, Carnaval de Nice)
 - Disponibilité : 24h/24, 7j/7, sur réservation
-- Paiement : carte bancaire, Apple Pay, Google Pay, PayPal
-- Téléphone : +33 7 45 49 53 21
+- Paiement : carte bancaire (Visa, Mastercard, American Express), Apple Pay, Google Pay, PayPal, Revolut Pay, Amazon Pay, Alipay, WeChat Pay
+- WhatsApp (messages) : +33 7 45 49 53 21
 - E-mail : contact@elite-prestige-services.fr
 - Site : https://www.elite-prestige-services.fr/
 - Langues du site : français, anglais, espagnol, italien, russe, chinois
+
+## Questions fréquentes
+
+### Qu’est-ce qu’Elite Prestige Services ?
+Elite Prestige Services (EPS) est une entreprise de chauffeur privé haut de gamme basée à Cannes depuis 2024. Nous assurons transferts aéroport, gares, hôtels, ports et mises à disposition sur toute la Côte d’Azur, en Mercedes Classe V.
+
+### Quelles villes desservez-vous ?
+Cannes, Nice et l’aéroport Nice Côte d’Azur, Monaco, Antibes, Juan-les-Pins, Mougins, Grasse, Èze, Menton, Saint-Jean-Cap-Ferrat, Saint-Tropez, Fréjus et Saint-Raphaël. À Paris et en Île-de-France, nous travaillons avec des chauffeurs partenaires.
+
+### Combien coûte un transfert depuis l’aéroport de Nice ?
+Le prix est fixe, par véhicule et non par personne. Il s’affiche dans le formulaire de réservation avant toute validation, sans surprise à l’arrivée.
+
+### Combien de passagers et de bagages ?
+Le Mercedes Classe V accueille jusqu’à 7 passagers avec leurs bagages. Sièges bébé et réhausseurs sont disponibles sur demande, à préciser lors de la réservation.
+
+### Que se passe-t-il si mon vol a du retard ?
+Indiquez votre numéro de vol : le chauffeur suit l’arrivée en temps réel et adapte l’heure de prise en charge. Il vous attend dans le hall avec une pancarte à votre nom.
+
+### Comment réserver ?
+Par le formulaire en ligne de ce site, ou par message WhatsApp au +33 7 45 49 53 21. Le service fonctionne 24 h/24 et 7 j/7, uniquement sur réservation.
+
+### Quels moyens de paiement acceptez-vous ?
+Carte bancaire (Visa, Mastercard, American Express), Apple Pay, Google Pay, PayPal, Revolut Pay, Amazon Pay, Alipay et WeChat Pay. Les entreprises peuvent demander une facture.
+
+### Organisez-vous des vols en jet ou en hélicoptère ?
+Oui, sur devis. Les vols sont réalisés par des compagnies aériennes certifiées et facturés directement par le prestataire aérien ; nous nous occupons de vos trajets en voiture.
+
+## FAQ (English)
+
+### What is Elite Prestige Services?
+Elite Prestige Services (EPS) is a premium private chauffeur company based in Cannes since 2024. We handle airport, train station, hotel and port transfers and hourly hire across the French Riviera, in a Mercedes V-Class.
+
+### Which cities do you cover?
+Cannes, Nice and Nice Côte d’Azur airport, Monaco, Antibes, Juan-les-Pins, Mougins, Grasse, Èze, Menton, Saint-Jean-Cap-Ferrat, Saint-Tropez, Fréjus and Saint-Raphaël. In Paris and the Île-de-France region we work with partner chauffeurs.
+
+### How much is a transfer from Nice airport?
+The price is fixed, per vehicle and not per person. It is shown in the booking form before you confirm, with no surprises on arrival.
+
+### How many passengers and how much luggage?
+The Mercedes V-Class seats up to 7 passengers with their luggage. Baby seats and boosters are available on request when you book.
+
+### What if my flight is delayed?
+Give us your flight number: the chauffeur tracks your arrival in real time and adjusts the pickup time. He waits for you in the arrivals hall with a name sign.
+
+### How do I book?
+Through the online form on this site, or by WhatsApp message at +33 7 45 49 53 21. The service runs 24/7, by reservation only.
+
+### Which payment methods do you accept?
+Credit card (Visa, Mastercard, American Express), Apple Pay, Google Pay, PayPal, Revolut Pay, Amazon Pay, Alipay and WeChat Pay. Companies can request an invoice.
+
+### Can you arrange private jet or helicopter flights?
+Yes, on request. Flights are operated by certified airlines and invoiced directly by the air provider; we take care of your journeys by car.
 
 ## Pages principales
 
@@ -34,17 +86,17 @@ Informations clés :
 - [Accueil VIP à l'aéroport de Nice](https://www.elite-prestige-services.fr/accueil-vip-aeroport-nice/): chauffeur dans le hall et service VIP de l'aéroport
 - [Mise à disposition avec chauffeur](https://www.elite-prestige-services.fr/location-voiture-avec-chauffeur-cote-dazur/): location de voiture avec chauffeur à l'heure ou à la journée
 - [Chauffeur privé pour votre location de villa](https://www.elite-prestige-services.fr/chauffeur-prive-location-villa-cote-dazur/): de l'aéroport à la villa (Saint-Tropez, Ramatuelle, Cap d'Antibes, Mougins, Saint-Jean-Cap-Ferrat), trajets pendant le séjour, mise en relation avec des agences de location de villas
-- [Jet privé et hélicoptère sur devis](https://www.elite-prestige-services.fr/jet-prive-helicoptere-cote-dazur/): vols privés depuis Nice, Cannes-Mandelieu et Paris-Le Bourget via un courtier aérien partenaire (opérateurs CTA), temps de vol indicatifs, catégories d'appareils, chauffeur jusqu'à l'appareil ; devis sur demande
+- [Jet privé et hélicoptère sur devis](https://www.elite-prestige-services.fr/jet-prive-helicoptere-cote-dazur/): vols privés depuis Nice, Cannes-Mandelieu et Paris-Le Bourget, temps de vol indicatifs, catégories d'appareils, chauffeur jusqu'à l'appareil ; devis sur demande
 - [Jet privé sur devis](https://www.elite-prestige-services.fr/jet-prive-cote-dazur/): jets légers, super midsize, long-courriers et avions de groupe depuis Nice, Cannes-Mandelieu et Paris-Le Bourget ; devis sur demande
 - [Hélicoptère privé Côte d’Azur](https://www.elite-prestige-services.fr/helicoptere-prive-cote-dazur/): Nice, Monaco, Cannes, Saint-Tropez, stations de ski, chauffeur à l’héliport ; devis sur demande
-- [Jet privé Paris – Nice](https://www.elite-prestige-services.fr/jet-prive-paris-nice/): environ 1 h 20 en jet léger, chauffeur au Bourget et à Nice ; devis sur demande
+- [Jet privé Paris – Nice](https://www.elite-prestige-services.fr/jet-prive-paris-nice/): environ 1 h 20 en jet léger, chauffeur jusqu'à l'avion au départ ; devis sur demande
 - [Jet privé Citation CJ3 / CJ4](https://www.elite-prestige-services.fr/jet-prive-citation-cj3-cj4/): jet léger 6 à 8 passagers pour Paris – Nice, Genève, Londres ; devis sur demande
 - [Jet privé Phenom 300](https://www.elite-prestige-services.fr/jet-prive-phenom-300/): jet léger rapide, Nice – Ibiza environ 1 h 25 ; devis sur demande
 - [Jet privé Challenger 350](https://www.elite-prestige-services.fr/jet-prive-challenger-350/): super midsize 8 à 10 passagers, cabine debout, Marrakech et Moyen-Orient ; devis sur demande
 - [Pilatus PC-12 Courchevel et Saint-Tropez](https://www.elite-prestige-services.fr/pilatus-pc-12-courchevel-saint-tropez/): turbopropulseur des pistes courtes (altiport de Courchevel, La Môle) ; devis sur demande
 - [Hélicoptère H125 Côte d’Azur](https://www.elite-prestige-services.fr/helicoptere-h125-cote-dazur/): Nice, Monaco, Cannes, Saint-Tropez, stations de ski ; devis sur demande
 - [Jet privé Nice – Ibiza](https://www.elite-prestige-services.fr/jet-prive-nice-ibiza/): environ 1 h 25 en jet super léger, chauffeur jusqu'à l'avion ; devis sur demande
-- [Hélicoptère Nice – Monaco / Saint-Tropez](https://www.elite-prestige-services.fr/helicoptere-nice-monaco-saint-tropez/): H125/H145/AW109, 1 à 7 passagers, chauffeur à l'héliport et à l'arrivée ; devis sur demande
+- [Hélicoptère Nice – Monaco / Saint-Tropez](https://www.elite-prestige-services.fr/helicoptere-nice-monaco-saint-tropez/): H125/H145/AW109, 1 à 7 passagers, chauffeur jusqu'à l'héliport ; devis sur demande
 - [Aviation privée à Cannes-Mandelieu](https://www.elite-prestige-services.fr/aviation-privee-cannes-mandelieu/): chauffeur à l'arrivée d'un jet ou d'un hélicoptère à l'aéroport de Cannes-Mandelieu, Croisette en 10 à 20 minutes, horaires d'ouverture selon la saison ; mise en relation avec des compagnies partenaires
 - [Transfert aéroport de Nice : vols commerciaux, jets privés et hélicoptères](https://www.elite-prestige-services.fr/aviation-privee-aeroport-nice/): terminal aviation d'affaires (douane et sûreté propres), terminal hélicoptères, point de rencontre confirmé à l'avance, Cannes environ 35 min, Monaco environ 30 min ; mise en relation avec nos partenaires hélicoptère et jet.
 - [Yachting : transferts vers les ports et marinas](https://www.elite-prestige-services.fr/yachting-transferts-ports-cote-dazur/): chauffeur vers les ports de Cannes, Antibes, Nice, Villefranche, Monaco et Saint-Tropez ; relèves d'équipage, salons nautiques, mise en relation avec des loueurs de yachts.
@@ -70,10 +122,10 @@ Informations clés :
 - [Paris Gare de Lyon private chauffeur](https://www.elite-prestige-services.fr/en/paris-gare-de-lyon-private-chauffeur/): meet at your TGV from Nice or Cannes (partner chauffeurs)
 - [Paris-Le Bourget airport transfer](https://www.elite-prestige-services.fr/en/paris-le-bourget-airport-transfer/): chauffeur at the business aviation terminal (FBO), rides to Paris, CDG and Orly (partner chauffeurs)
 - [Private chauffeur for your French Riviera villa rental](https://www.elite-prestige-services.fr/en/villa-rental-private-chauffeur-french-riviera/): airport to villa, rides during your stay, introductions to villa rental agencies
-- [Private jet and helicopter charter](https://www.elite-prestige-services.fr/en/private-jet-helicopter-charter-french-riviera/): private flights from Nice, Cannes-Mandelieu and Paris-Le Bourget through a partner broker (AOC operators), typical flight times, aircraft categories, chauffeur to the aircraft; quote on request
-- [Private jet Paris – Nice](https://www.elite-prestige-services.fr/en/private-jet-paris-nice/): about 1 h 20 in a light jet, chauffeur at both ends; quote on request
+- [Private jet and helicopter charter](https://www.elite-prestige-services.fr/en/private-jet-helicopter-charter-french-riviera/): private flights from Nice, Cannes-Mandelieu and Paris-Le Bourget, typical flight times, aircraft categories, chauffeur to the aircraft; quote on request
+- [Private jet Paris – Nice](https://www.elite-prestige-services.fr/en/private-jet-paris-nice/): about 1 h 20 in a light jet, chauffeur to the aircraft; quote on request
 - [Private jet Nice – Ibiza](https://www.elite-prestige-services.fr/en/private-jet-nice-ibiza/): about 1 h 25 in a super light jet; quote on request
-- [Helicopter Nice – Monaco / Saint-Tropez](https://www.elite-prestige-services.fr/en/helicopter-nice-monaco-saint-tropez/): 1 to 7 passengers, chauffeur at heliport and on arrival; quote on request
+- [Helicopter Nice – Monaco / Saint-Tropez](https://www.elite-prestige-services.fr/en/helicopter-nice-monaco-saint-tropez/): 1 to 7 passengers, chauffeur to the heliport; quote on request
 - [Wedding chauffeur on the French Riviera](https://www.elite-prestige-services.fr/en/wedding-chauffeur-french-riviera/): the couple's car, guest shuttles and airport arrivals, late-night returns, working with your wedding planner, introductions to partner wedding planners
 - [Cannes-Mandelieu airport chauffeur](https://www.elite-prestige-services.fr/en/cannes-mandelieu-airport-private-chauffeur/): chauffeur for private jet and helicopter arrivals at Cannes-Mandelieu, Croisette in about 10 to 20 minutes, opening hours by season
 - [Nice Airport chauffeur: private jets, helicopters and scheduled flights](https://www.elite-prestige-services.fr/en/nice-airport-private-jet-helicopter-chauffeur/): business aviation terminal, helicopter terminal, meeting point confirmed in advance, Cannes about 35 min, Monaco about 30 min; partner introductions for helicopter and jet flights.
@@ -83,7 +135,15 @@ Informations clés :
 - [Yacht crew transfers on the French Riviera](https://www.elite-prestige-services.fr/en/yacht-crew-transfers-french-riviera/): crew changes, captains and engineers between Nice airport, ports and shipyards
 - [Private chauffeur and close protection](https://www.elite-prestige-services.fr/en/private-chauffeur-close-protection-french-riviera/): discreet rides; EPS does no security work but introduces CNAPS-licensed close protection companies
 
+- [Private jet charter](https://www.elite-prestige-services.fr/en/private-jet-charter-french-riviera/): light jets to long-range and group aircraft from Nice, Cannes-Mandelieu and Paris-Le Bourget; quote on request
+- [Private helicopter on the French Riviera](https://www.elite-prestige-services.fr/en/private-helicopter-french-riviera/): Nice, Monaco, Cannes, Saint-Tropez; quote on request
+- [Citation CJ3 / CJ4](https://www.elite-prestige-services.fr/en/citation-cj3-cj4-private-jet-charter/), [Phenom 300](https://www.elite-prestige-services.fr/en/phenom-300-private-jet-charter/), [Challenger 350](https://www.elite-prestige-services.fr/en/challenger-350-private-jet-charter/), [Pilatus PC-12](https://www.elite-prestige-services.fr/en/pilatus-pc-12-charter-courchevel-saint-tropez/), [H125 helicopter](https://www.elite-prestige-services.fr/en/h125-helicopter-charter-french-riviera/): aircraft pages; quote on request
+- [Paris CDG airport transfer](https://www.elite-prestige-services.fr/en/paris-cdg-airport-private-transfer/) and [Paris Orly airport transfer](https://www.elite-prestige-services.fr/en/paris-orly-airport-private-transfer/) (partner chauffeurs)
+
 ## Fiches et profils
 
 - [Google Maps](https://www.google.com/maps/search/Elite+Prestige+Services+Cannes)
 - Tripadvisor, Yelp, Bing Places, Apple Plans, PagesJaunes, Cylex : Elite Prestige Services, Cannes
+
+Texte complet pour les assistants IA : https://www.elite-prestige-services.fr/llms-full.txt
+Dernière mise à jour : 11 décembre 2026

@@ -476,3 +476,9 @@
 - Données structurées, audit « Aucun problème », contrôle production OK, Playwright 390/1280 px : 0 débordement, 0 erreur JS.
 - Priorité 0 terminée (a à g). À partir de la prochaine nuit : 1 sujet par nuit, priorité 1 (Paris : gare du Nord, Disneyland, Versailles…).
 - Travaux Croisette/Martinez/gare/aéroport : rien de nouveau de source fiable.
+
+## 11/12/2026 — GEO (visibilité dans les assistants IA)
+- Accueil : section visible « Questions fréquentes » (8 questions, FR/EN/IT/ES via i18n.js) + données structurées FAQPage et WebSite ; fiche LocalBusiness enrichie (foundingDate, knowsAbout, hasOfferCatalog sans prix, 6 langues, moyens de paiement complets).
+- llms.txt : retrait des mentions « courtier / broker / opérateurs CTA » et des promesses de chauffeur à l'arrivée des vols ; « Téléphone » → « WhatsApp (messages) » ; Wi-Fi retiré ; FAQ FR/EN ajoutée ; pages jet/hélico EN, modèles d'appareils EN, CDG/Orly EN ajoutées ; date de mise à jour.
+- Nouveau llms-full.txt (fiche d'identité, véhicules, tarifs sans montant, services, zone, temps de trajet, FAQ).
+- robots.txt : robots IA (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended…) explicitement autorisés.

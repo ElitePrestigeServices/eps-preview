@@ -460,3 +460,19 @@
 - Données structurées, audit « Aucun problème », contrôle production OK, Playwright 390/1280 px : 0 débordement, 0 erreur JS.
 - Travaux Croisette/Martinez/gare/aéroport : rien de nouveau de source fiable.
 - 10/12 19 h (Search Console, propriété de domaine) : les 11 pages de la nuit (mariage et Cannes-Mandelieu en EN/IT/ES/RU/ZH + FR Mandelieu) sont déjà indexées ; aucune demande d'indexation nécessaire. La propriété « URL » https://www.elite-prestige-services.fr/ refuse l'accès au compte abracadeal@gmail.com : utiliser la propriété de domaine.
+
+## 2026-12-11 — Nuit (Claude)
+- Santé : déploiements OK (dernier run 10/12 18:14 UTC, succès). 0 réservation, 0 demande client, 0 bon de commande en 24 h. Candidature « pending » = profil d’Anthony du 28/09. 0 course « proposée », 0 échec d’e-mail partenaire. Advisors Supabase inchangés.
+- Robot de prospection 10/12 16:50 UTC : « failed », 0 contact sélectionné, 0 tentative, 0 échec (rien touché). Outbox : 86 envoyés (21 en 24 h), 17 « à envoyer », 0 échec, 0 bloqué.
+- Stats 24 h (hors UTC/Asie/gipkd/baidu) : 60 sessions dont 50 « Los Angeles » à 1 page (robots probables) ; 7 sessions Europe (6 Paris, 1 Zurich), 1 venue de Google (agenda Paris) ; 63 pages vues ; 0 formulaire ouvert ; 0 réservation ; 0 clic WhatsApp.
+- Gmail : rien d’EPS (Search Console Clic&Site/Abracadeal, Stripe marketing).
+- Compta : aucun nouveau justificatif en 48 h.
+- SEO priorité 0 g — 2 sujets, 5 langues chacun (scripts/translate_aviation_nice.py, scripts/translate_yachting.py), 7 sections et 6 FAQ chacun :
+  - Aéroport de Nice (jets, hélicoptères, vols) : /en/nice-airport-private-jet-helicopter-chauffeur/, /it/autista-privato-aeroporto-nizza/, /es/chofer-privado-aeropuerto-niza/, /ru/chastnyj-shofer-aeroport-nicca/, /zh/nice-airport-private-driver/.
+  - Yachting / ports : /en/yacht-port-transfers-french-riviera/, /it/autista-privato-porti-yacht-costa-azzurra/, /es/chofer-privado-puertos-yates-costa-azul/, /ru/chastnyj-shofer-porty-yakhty-lazurnyj-bereg/, /zh/french-riviera-yacht-ports-private-driver/.
+  - FR aéroport de Nice : mention d’une société d’hélicoptère tierce (Green Bees) retirée, remplacée par « Nous pouvons aussi vous mettre en relation avec nos partenaires » ; faits ajoutés (terminal aviation d’affaires ouvert en 2010, douane et sûreté propres, 3 FBO ; terminal hélicoptères depuis 2015, 14 postes — source btob.nice.aeroport.fr) ; FAQ « Vendez-vous les vols » alignée (mise en relation).
+  - FR yachting : section partenaires (loueurs de yachts, hélicoptère, villas ; sans nom ni prix) + Monaco Yacht Show 2027 du 22 au 25 septembre (yachtbuyer.com).
+  - Liens : toutes les pages EN/IT/ES/RU/ZH qui pointaient vers ces 2 pages FR pointent vers leur langue (dont vignettes /ru/ et /zh/) ; related ajoutés sur Cannes EN/IT/ES/RU/ZH, équipages de yachts (5 langues), EN Nice–Cannes, jet/hélico, héliport ; doublon Mandelieu retiré du related EN Cannes. Sitemap 201 URL ; llms.txt (FR x2, EN x2).
+- Données structurées, audit « Aucun problème », contrôle production OK, Playwright 390/1280 px : 0 débordement, 0 erreur JS.
+- Priorité 0 terminée (a à g). À partir de la prochaine nuit : 1 sujet par nuit, priorité 1 (Paris : gare du Nord, Disneyland, Versailles…).
+- Travaux Croisette/Martinez/gare/aéroport : rien de nouveau de source fiable.

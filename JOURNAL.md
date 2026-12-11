@@ -482,3 +482,4 @@
 - llms.txt : retrait des mentions « courtier / broker / opérateurs CTA » et des promesses de chauffeur à l'arrivée des vols ; « Téléphone » → « WhatsApp (messages) » ; Wi-Fi retiré ; FAQ FR/EN ajoutée ; pages jet/hélico EN, modèles d'appareils EN, CDG/Orly EN ajoutées ; date de mise à jour.
 - Nouveau llms-full.txt (fiche d'identité, véhicules, tarifs sans montant, services, zone, temps de trajet, FAQ).
 - robots.txt : robots IA (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended…) explicitement autorisés.
+- robots.txt : le script de mise en ligne écrasait le robots.txt du dépôt ; il le garde désormais (bug corrigé).

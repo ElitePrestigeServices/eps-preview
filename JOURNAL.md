@@ -483,3 +483,15 @@
 - Nouveau llms-full.txt (fiche d'identité, véhicules, tarifs sans montant, services, zone, temps de trajet, FAQ).
 - robots.txt : robots IA (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended…) explicitement autorisés.
 - robots.txt : le script de mise en ligne écrasait le robots.txt du dépôt ; il le garde désormais (bug corrigé).
+
+## 2026-12-12 — Nuit (Claude)
+- Santé : déploiements OK (dernier run 11/12 12:46 UTC, succès). 0 réservation, 0 demande client, 0 bon de commande en 24 h. Candidature « pending » = profil d’Anthony du 28/09. 0 course « proposée », 0 échec d’e-mail partenaire. Advisors Supabase inchangés.
+- Robot de prospection 11/12 16:50 UTC : « failed », 0 contact sélectionné, 0 tentative, 0 échec (rien touché). Outbox : 103 envoyés (17 en 24 h), file vide, 0 échec, 0 bloqué.
+- Stats 24 h (hors UTC/Asie/gipkd/baidu) : 11 sessions (5 Paris, 1 Vienne, 5 USA), 14 pages vues ; 4 venues de Google, 1 de Facebook ; pages lues : accueil, hélicoptère, devenir chauffeur partenaire, /ru/ et page russe « chauffeur et sécurité privée » ; 0 formulaire ouvert, 0 réservation, 0 clic WhatsApp.
+- Gmail : rien d’EPS (OVH marketing, GitHub Clic&Site).
+- Compta : aucun nouveau justificatif en 48 h.
+- SEO priorité 1 (Paris) — Gare du Nord en 6 langues (scripts/pages_2026_12_12.py, scripts/translate_gare_du_nord.py) : /chauffeur-gare-du-nord-paris/, /en/paris-gare-du-nord-private-chauffeur/, /it/autista-privato-gare-du-nord-parigi/, /es/chofer-privado-gare-du-nord-paris/, /ru/chastnyj-shofer-gare-du-nord-parizh/, /zh/paris-gare-du-nord-private-driver/. 8 sections, 5 FAQ : halls et voies Eurostar (seat61.com), parvis piéton rue de Dunkerque et taxis rue de Maubeuge depuis 2024, 720 000 voyageurs/jour (garesetconnexions.sncf), contrôles Eurostar Londres fermés 30 min avant (15 min Premier) + EES (help.eurostar.com), temps Londres 2 h 17 / Bruxelles 1 h 22 / Amsterdam 3 h 20 (sncf-voyageurs.com), consigne, salons, liaison Gare de Lyon. Chauffeurs partenaires, aucun prix.
+- Liens entrants : hub destinations, chauffeur-prive-paris, Gare de Lyon FR/EN/IT/ES/RU/ZH, CDG FR/EN, private-chauffeur-paris, pages Cannes IT/ES/RU/ZH. Sitemap 209 URL ; llms.txt FR + EN.
+- Enrichi /chauffeur-prive-menton/ : Fête du Citron 2027 du 13 au 28 février (corsos des fruits d’or 14, 21, 28 fév. 14 h 30 ; corsos nocturnes 18 et 25 fév. 21 h ; jardins Biovès — source jds.fr, cotedazurfrance.fr), en même temps que le Carnaval de Nice (9-28 fév. 2027).
+- Données structurées, audit « Aucun problème », contrôle production OK, Playwright 390/1280 px : 0 débordement, 0 erreur JS.
+- Travaux Croisette/Martinez/gare/aéroport : rien de nouveau de source fiable.

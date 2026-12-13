@@ -495,3 +495,15 @@
 - Enrichi /chauffeur-prive-menton/ : Fête du Citron 2027 du 13 au 28 février (corsos des fruits d’or 14, 21, 28 fév. 14 h 30 ; corsos nocturnes 18 et 25 fév. 21 h ; jardins Biovès — source jds.fr, cotedazurfrance.fr), en même temps que le Carnaval de Nice (9-28 fév. 2027).
 - Données structurées, audit « Aucun problème », contrôle production OK, Playwright 390/1280 px : 0 débordement, 0 erreur JS.
 - Travaux Croisette/Martinez/gare/aéroport : rien de nouveau de source fiable.
+
+## 2026-12-13 — Nuit (Claude)
+- Santé : déploiements OK (dernier run 12/12 01:30 UTC, succès). 0 réservation, 0 demande client, 0 bon de commande en 24 h. Candidature « pending » = profil d’Anthony du 28/09. 0 course « proposée », 0 échec d’e-mail partenaire. Advisors Supabase inchangés.
+- Robot de prospection : dernière ligne 11/12 16:50 UTC (« failed », 0 contact sélectionné, 0 tentative, 0 échec ; pas de run le 12/12). Outbox : 103 envoyés, file vide, 0 échec, 0 bloqué.
+- Stats 24 h (hors UTC/Asie/gipkd/baidu) : 13 sessions (11 USA à 1 page, robots probables ; 1 Paris, 1 Rome), 13 pages vues (accueil, pages IT sécurité et yachting, EN/RU yachting, ES/RU Gare du Nord) ; 1 venue de Google, 1 de clicandsite.fr ; 0 formulaire ouvert, 0 réservation, 0 clic WhatsApp.
+- Gmail : rien d’EPS (GitHub Abracadeal, Supabase organisation abracadeal).
+- Compta : 5 justificatifs déposés le 12/12 ; 4 déjà saisis le 12/12 (AdBlue, gazole 09/12, Uber et Bolt novembre). Le 5e (docs/ventes/2026-11_mxkl3pkd_…Invoice_ID_300297390…pdf) est un DOUBLON de la facture Sixt 300297390 déjà saisie le 04/12 (même relevé : 350,65 €, courses 40058195, 40060468, 40055976) : non saisi. Les 4 lignes Sixt de la facture 300298358 (saisies le 12/12) n’ont pas de justificatif rattaché.
+- SEO priorité 1 (Paris) — Disneyland Paris en 6 langues (scripts/pages_2026_12_13.py, scripts/translate_disneyland.py) : /chauffeur-disneyland-paris/, /en/disneyland-paris-private-chauffeur/, /it/autista-privato-disneyland-paris/, /es/chofer-privado-disneyland-paris/, /ru/chastnyj-shofer-disnejlend-parizh/, /zh/disneyland-paris-private-driver/. 9 sections, 6 FAQ : 35 km à l’est, A4 sortie 14, 35-45 min hors pointe, bouchons 7 h 30-9 h au pont de Nogent (sortiraparis.com, disneylandparisexplorer.fr), CDG ~40 min / Orly ~50 min / Beauvais ~1 h 30 (dlpguide.com), navettes 45-70 min, Disney Adventure World depuis le 29/03/2026 avec World of Frozen (wdwnt.com), hôtels Disney et Davy Crockett Ranch, sièges enfants, venir de la Côte d’Azur. Chauffeurs partenaires, aucun prix.
+- Liens entrants : hub destinations, chauffeur-prive-paris, CDG FR/EN, Orly FR/EN, Gare du Nord FR/EN, private-chauffeur-paris, pages Cannes IT/ES/RU/ZH. Sitemap 215 URL ; llms.txt FR + EN.
+- Enrichi Rallye Monte-Carlo FR/EN : départ officiel jeudi 21/01/2027 au port Hercule (3 spéciales le soir), Power Stage La Bollène-Vésubie – Moulinet et cérémonie de clôture dimanche 24/01 vers 17 h au port Hercule (source jds.fr).
+- Données structurées, audit « Aucun problème », contrôle production OK, Playwright 390/1280 px : 0 débordement, 0 erreur JS.
+- Travaux Croisette/Martinez/gare/aéroport : rien de nouveau de source fiable.

@@ -519,3 +519,4 @@
 - Enrichi chauffeur-prive-paris FR/EN : section « Disneyland Paris et Versailles » → fermeture du tunnel de Saint-Cloud jusqu’à fin août 2027 + liens vers les deux pages.
 - Données structurées, audit « Aucun problème », contrôle production OK, Playwright 390/1280 px : 0 débordement, 0 erreur JS, 0 lien interne cassé.
 - Travaux Croisette/Martinez/gare/aéroport : rien de nouveau de source fiable.
+- 14/12/2026 : contrôle complet des liens (260 pages, aucun lien interne cassé en production sauf le retour de /client/ corrigé). Inscription chauffeur en panne : SMTP Supabase Auth « 535 Invalid username » (réglage du tableau de bord, à corriger par Anthony).

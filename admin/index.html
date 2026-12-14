@@ -1170,7 +1170,8 @@ const DRIVER_STATE = { approved: ['Validé', 'ok'], pending: ['À valider', 'wai
 function renderDrivers(v) {
   if (!S.drivers) { v.append(h('p', { class: 'hint' }, 'Chargement…')); return; }
   const left = h('div'), right = h('div');
-  left.append(h('h2', { style: 'margin-top:4px' }, 'Chauffeurs'));
+  left.append(h('div', { style: 'display:flex;align-items:center;justify-content:space-between;gap:12px' }, h('h2', { style: 'margin-top:4px' }, 'Chauffeurs'),
+    h('button', { class: 'btn primary small', style: 'width:auto;padding:0 14px', onclick: openAddDriver }, '+ Ajouter un chauffeur')));
   const l = h('div', { class: 'list' });
   for (const p of S.drivers) {
     const st = DRIVER_STATE[p.status] || [p.status, ''];
@@ -1227,6 +1228,21 @@ function openDriver(uid) {
   }
   body.append(docs);
   openSheet(name, body);
+}
+/* 14/12/2026 : « Ajouter un chauffeur » : invitation à créer son espace (WhatsApp ou e-mail), le chauffeur s'inscrit lui-même avec ses documents */
+function openAddDriver() {
+  const LINK = 'https://www.elite-prestige-services.fr/chauffeur/inscription/';
+  const name = h('input', { type: 'text', placeholder: 'Prénom' });
+  const phone = h('input', { type: 'tel', placeholder: 'Téléphone WhatsApp, ex. 06 12 34 56 78' });
+  const mail = h('input', { type: 'email', placeholder: 'E-mail (facultatif)' });
+  const msg = () => 'Bonjour' + (name.value.trim() ? ' ' + name.value.trim() : '') + ', c\u2019est Anthony d\u2019Elite Prestige Services. Pour travailler avec nous comme chauffeur partenaire, créez votre espace ici (2 minutes, avec vos documents : carte VTC, assurance, carte grise\u2026) : ' + LINK + ' \u2014 Je valide votre dossier dès réception. À bientôt !';
+  const intl = v => { let d = v.replace(/[^0-9+]/g, ''); if (d.startsWith('+')) d = d.slice(1); else if (d.startsWith('00')) d = d.slice(2); else if (d.startsWith('0')) d = '33' + d.slice(1); return d; };
+  const wa = h('button', { class: 'btn primary', onclick: () => { const n = intl(phone.value); if (n.length < 9) return toast('Mets son numéro de téléphone.', true); window.open('https://wa.me/' + n + '?text=' + encodeURIComponent(msg()), '_blank'); } }, 'Envoyer l\u2019invitation sur WhatsApp');
+  const em = h('button', { class: 'btn quiet', onclick: () => { if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value.trim())) return toast('Mets son e-mail.', true); location.href = 'mailto:' + encodeURIComponent(mail.value.trim()) + '?subject=' + encodeURIComponent('Devenir chauffeur partenaire \u2013 Elite Prestige Services') + '&body=' + encodeURIComponent(msg()); } }, 'Envoyer par e-mail');
+  const cp = h('button', { class: 'btn quiet', onclick: async () => { try { await navigator.clipboard.writeText(LINK); toast('Lien copié.'); } catch (_) { toast(LINK); } } }, 'Copier le lien d\u2019inscription');
+  openSheet('Ajouter un chauffeur', h('div', {},
+    h('div', { class: 'card' }, h('p', { class: 'hint', style: 'margin-top:0' }, 'Le chauffeur reçoit le lien pour créer son espace. Il y dépose ses documents, puis il apparaît ici « À valider ».'), name, phone, mail),
+    h('div', { class: 'btns' }, wa, em, cp)));
 }
 async function reviewDriver(p, action, label) {
   if (!confirm(label + ' ?')) return;

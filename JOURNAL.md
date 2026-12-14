@@ -507,3 +507,15 @@
 - Enrichi Rallye Monte-Carlo FR/EN : départ officiel jeudi 21/01/2027 au port Hercule (3 spéciales le soir), Power Stage La Bollène-Vésubie – Moulinet et cérémonie de clôture dimanche 24/01 vers 17 h au port Hercule (source jds.fr).
 - Données structurées, audit « Aucun problème », contrôle production OK, Playwright 390/1280 px : 0 débordement, 0 erreur JS.
 - Travaux Croisette/Martinez/gare/aéroport : rien de nouveau de source fiable.
+
+## 2026-12-14 — Nuit (Claude)
+- Santé : déploiements OK (dernier run 13/12 01:30 UTC, succès). 0 réservation, 0 demande client, 0 bon de commande en 24 h. Candidature « pending » = profil d’Anthony du 28/09. 0 course « proposée », 0 échec d’e-mail partenaire. Advisors Supabase inchangés (fonctions SECURITY DEFINER, protection mots de passe compromis désactivée, RLS sans policy sur eps_crm_prospecting_runs).
+- Robot de prospection : dernière ligne toujours 11/12 16:50 UTC (« failed », 0 contact sélectionné, 0 tentative, 0 échec ; pas de run les 12 et 13/12). Outbox : 103 envoyés, file vide, 0 échec, 0 bloqué.
+- Stats 24 h (hors UTC/Asie/gipkd/baidu) : 16 sessions (15 USA à 1 page, robots probables ; 1 Paris), 18 pages vues (accueil, Disneyland FR/IT/ES, Gare du Nord EN/ZH, sécurité privée, croisière Villefranche, PC-12…), aucun référent ; 0 formulaire ouvert, 0 réservation, 0 clic WhatsApp.
+- Gmail : rien d’EPS (GitHub Clic&Site, DMARC Abracadeal).
+- Compta : aucun nouveau justificatif (les 5 du 12/12 déjà traités la nuit dernière).
+- SEO priorité 1 (Paris) — Château de Versailles en 6 langues (scripts/pages_2026_12_14.py, scripts/translate_versailles.py) : /chauffeur-prive-versailles/, /en/versailles-palace-private-chauffeur/, /it/autista-privato-versailles/, /es/chofer-privado-versailles/, /ru/chastnyj-shofer-versal/, /zh/versailles-private-driver/. 10 sections, 6 FAQ : 25-35 min de Paris, 20-25 min de La Défense, Orly 35-50 min, CDG 1 h-1 h 30 (versailles-tourisme.com) ; tunnel de Saint-Cloud (A13) fermé sens Paris → province du 16/11/2026 à fin août 2027, déviations RD910/RN118 ou RN13/A14 (interieur.gouv.fr) ; fermé le lundi, 25/12, 1/01, 1/05, horaires château et Trianon, parkings place d’Armes, dépose PMR cour d’Honneur entrée B (chateauversailles.fr) ; Grandes Eaux musicales / Jardins musicaux / nocturnes (chateauversailles.fr). Chauffeurs partenaires, aucun prix.
+- Liens entrants : hub destinations ; related FR (Paris, Disneyland, Orly, Gare de Lyon) et EN (idem) ; Cannes et Disneyland IT/ES/RU/ZH. Sitemap 221 URL ; llms.txt FR + EN.
+- Enrichi chauffeur-prive-paris FR/EN : section « Disneyland Paris et Versailles » → fermeture du tunnel de Saint-Cloud jusqu’à fin août 2027 + liens vers les deux pages.
+- Données structurées, audit « Aucun problème », contrôle production OK, Playwright 390/1280 px : 0 débordement, 0 erreur JS, 0 lien interne cassé.
+- Travaux Croisette/Martinez/gare/aéroport : rien de nouveau de source fiable.

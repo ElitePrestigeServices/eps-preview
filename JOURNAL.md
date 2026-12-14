@@ -522,3 +522,4 @@
 - 14/12/2026 : contrôle complet des liens (260 pages, aucun lien interne cassé en production sauf le retour de /client/ corrigé). Inscription chauffeur en panne : SMTP Supabase Auth « 535 Invalid username » (réglage du tableau de bord, à corriger par Anthony).
 - 14/12/2026 : formulaire de réservation, la carte du trajet appelait /api/map-preview (route de l'ancien hébergement Cloudflare, inexistante sur o2switch) : remplacé par un géocodage OpenStreetMap direct.
 - 14/12/2026 : admin, Messages : une notification « Nouvelle réservation » s'ouvre au toucher sur la course (et passe en lue) ; nom du client et statut affichés ; bouton « Lu » renommé « Marquer comme lu ».
+- 14/12/2026 : admin, fiche chauffeur : « Modifier zones et TVA » ouvre un vrai formulaire (villes à cocher, TVA oui/non avec explication) au lieu des fenêtres prompt/confirm. Zones du compte test d'Anthony corrigées (« Cannes ok » → « Cannes »).

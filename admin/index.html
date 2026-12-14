@@ -1239,10 +1239,25 @@ async function reviewDoc(d, status) {
   if (error) return toast(error.message, true); toast('Document mis à jour.'); await loadDrivers(); openDriver(d.chauffeur_id); render();
 }
 async function editDriverDispatch(p) {
-  const z = prompt('Zones de ' + (p.first_name || p.email) + ' (séparées par des virgules)', (p.zones || []).join(', ')); if (z === null) return;
-  const vat = confirm('Sa société facture-t-elle la TVA ?\nOK = oui · Annuler = non (franchise)');
-  const r = await db.rpc('eps_admin_set_driver_dispatch', { p_chauffeur: p.user_id, p_zones: z.split(',').map(x => x.trim()).filter(Boolean), p_vat: vat });
-  if (r.error) return toast(r.error.message, true); toast('Profil mis à jour.'); await loadDrivers(); openDriver(p.user_id); render();
+  /* 14/12/2026 : vrai formulaire (zones à cocher + TVA oui/non) à la place des fenêtres prompt/confirm */
+  const ZONES = ['Cannes', 'Nice', 'Antibes', 'Monaco', 'Saint-Tropez', 'Grasse', 'Fréjus / Saint-Raphaël', 'Menton', 'Paris', 'Île-de-France', 'Courchevel / Alpes'];
+  const cur = (p.zones || []).map(String);
+  const boxes = ZONES.map(z => h('label', { class: 'check' }, h('input', { type: 'checkbox', value: z, checked: cur.some(c => c.toLowerCase() === z.toLowerCase()) }), h('span', {}, z)));
+  const other = h('input', { type: 'text', placeholder: 'Autres zones, séparées par des virgules', value: cur.filter(c => !ZONES.some(z => z.toLowerCase() === c.toLowerCase())).join(', ') });
+  const vatYes = h('input', { type: 'radio', name: 'vat', checked: !!p.vat_registered }), vatNo = h('input', { type: 'radio', name: 'vat', checked: !p.vat_registered });
+  const save = h('button', { class: 'btn primary', onclick: async () => {
+    const zones = boxes.map(b => b.querySelector('input')).filter(i => i.checked).map(i => i.value).concat(other.value.split(',').map(x => x.trim()).filter(Boolean));
+    save.disabled = true;
+    const r = await db.rpc('eps_admin_set_driver_dispatch', { p_chauffeur: p.user_id, p_zones: zones, p_vat: vatYes.checked });
+    save.disabled = false;
+    if (r.error) return toast(r.error.message, true); toast('Profil mis à jour.'); closeSheet(); await loadDrivers(); openDriver(p.user_id); render();
+  } }, 'Enregistrer');
+  openSheet('Zones et TVA · ' + (p.first_name || p.email), h('div', {},
+    h('div', { class: 'card' }, h('h3', {}, 'Zones où il travaille'), h('p', { class: 'hint' }, 'Coche les villes. Les courses de ces zones lui seront proposées en priorité.'), h('div', { style: 'display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:4px 12px' }, boxes), other),
+    h('div', { class: 'card' }, h('h3', {}, 'TVA'), h('p', { class: 'hint' }, 'Regarde sur ses factures : « TVA 10 % » = oui ; « TVA non applicable, art. 293 B du CGI » = non.'),
+      h('label', { class: 'check' }, vatYes, h('span', {}, 'Oui, sa société facture la TVA')),
+      h('label', { class: 'check' }, vatNo, h('span', {}, 'Non, franchise de TVA (auto-entrepreneur)'))),
+    h('div', { class: 'btns' }, save)));
 }
 async function openDispatch(b) {
   const body = h('div', {}, h('p', { class: 'hint' }, 'Recherche des chauffeurs validés pour ' + b.vehicle + '…'));

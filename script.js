@@ -224,9 +224,12 @@ function renderReview() {
     row.append(map, link, note);
     details.append(row);
     const requestId = currentRequest.requestId;
-    fetch('/api/map-preview?from=' + encodeURIComponent(currentRequest.departure) +
-      '&to=' + encodeURIComponent(currentRequest.destination), { cache: 'no-store' })
-      .then(response => response.ok ? response.json() : null)
+    /* 14/12/2026 : l'ancienne route /api/map-preview n'existe plus sur l'hébergement actuel : géocodage direct OpenStreetMap */
+    const geo = q => fetch('https://nominatim.openstreetmap.org/search?' + new URLSearchParams({ format: 'json', limit: '1', q }), { headers: { 'Accept': 'application/json' } })
+      .then(r => r.ok ? r.json() : []).then(j => j && j[0] ? { lat: +j[0].lat, lon: +j[0].lon } : null);
+    Promise.all([geo(currentRequest.departure), geo(currentRequest.destination)])
+      .then(([departure, arrival]) => departure && arrival ? { ok: true, departure, arrival } : null)
+      .catch(() => null)
       .then(data => {
         if (!data?.ok || currentRequest?.requestId !== requestId || !row.isConnected) return;
         const a = data.departure, b = data.arrival;

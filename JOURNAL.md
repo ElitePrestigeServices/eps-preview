@@ -520,3 +520,4 @@
 - Données structurées, audit « Aucun problème », contrôle production OK, Playwright 390/1280 px : 0 débordement, 0 erreur JS, 0 lien interne cassé.
 - Travaux Croisette/Martinez/gare/aéroport : rien de nouveau de source fiable.
 - 14/12/2026 : contrôle complet des liens (260 pages, aucun lien interne cassé en production sauf le retour de /client/ corrigé). Inscription chauffeur en panne : SMTP Supabase Auth « 535 Invalid username » (réglage du tableau de bord, à corriger par Anthony).
+- 14/12/2026 : formulaire de réservation, la carte du trajet appelait /api/map-preview (route de l'ancien hébergement Cloudflare, inexistante sur o2switch) : remplacé par un géocodage OpenStreetMap direct.

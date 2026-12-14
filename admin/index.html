@@ -1389,11 +1389,14 @@ function renderInbox(v) {
   left.append(l);
   right.append(h('h2', { style: 'margin-top:4px' }, 'Notifications'));
   const l2 = h('div', { class: 'list' });
-  for (const n of S.notifs.slice(0, 30)) l2.append(h('div', { class: 'row static' }, h('span', { class: 'dot ' + (n.read_at ? '' : 'wait') }),
-    h('span', { class: 'main' }, h('div', { class: 't', style: 'white-space:normal' }, n.summary), h('div', { class: 's' }, fmtDate(n.created_at))),
+  /* 14/12/2026 : une notification de réservation ouvre la course (et la marque comme lue) ; statut de la course affiché */
+  const markRead = async n => { if (n.read_at) return; const z = await db.from('eps_admin_notifications').update({ read_at: new Date().toISOString() }).eq('id', n.id).is('read_at', null); if (!z.error) n.read_at = new Date().toISOString(); };
+  for (const n of S.notifs.slice(0, 30)) { const course = n.kind === 'reservation' ? S.res.find(b => b.id === n.source_id) : null;
+    l2.append(h('div', { class: 'row' + (course ? '' : ' static'), style: course ? 'cursor:pointer' : '', onclick: course ? async () => { await markRead(n); openCourse(course.id); } : null }, h('span', { class: 'dot ' + (n.read_at ? '' : 'wait') }),
+    h('span', { class: 'main' }, h('div', { class: 't', style: 'white-space:normal' }, n.summary), h('div', { class: 's' }, fmtDate(n.created_at) + (course ? ' · ' + (course.customer_name || '') + ' · ' + stage(course).label + ' · toucher pour ouvrir' : (n.kind === 'reservation' ? ' · course supprimée' : '')))),
     h('span', { class: 'end', style: 'display:flex;gap:6px' },
-      !n.read_at ? h('button', { class: 'btn quiet small', style: 'width:auto;padding:0 12px', onclick: async () => { const z = await db.from('eps_admin_notifications').update({ read_at: new Date().toISOString() }).eq('id', n.id).is('read_at', null); if (z.error) return toast(z.error.message, true); n.read_at = new Date().toISOString(); render(); } }, 'Lu') : null,
-      h('button', { class: 'btn danger small', style: 'width:auto;padding:0 12px', 'aria-label': 'Supprimer', onclick: async () => { if (!confirm('Supprimer cette notification ?')) return; const z = await db.from('eps_admin_notifications').delete().eq('id', n.id); if (z.error) return toast(z.error.message, true); S.notifs = S.notifs.filter(x => x.id !== n.id); render(); } }, '×'))));
+      !n.read_at ? h('button', { class: 'btn quiet small', style: 'width:auto;padding:0 12px', onclick: async e => { e.stopPropagation(); await markRead(n); render(); } }, 'Marquer comme lu') : null,
+      h('button', { class: 'btn danger small', style: 'width:auto;padding:0 12px', 'aria-label': 'Supprimer', onclick: async e => { e.stopPropagation(); if (!confirm('Supprimer cette notification ?')) return; const z = await db.from('eps_admin_notifications').delete().eq('id', n.id); if (z.error) return toast(z.error.message, true); S.notifs = S.notifs.filter(x => x.id !== n.id); render(); } }, '×')))); }
   if (!S.notifs.length) l2.append(h('div', { class: 'empty-note' }, 'Aucune notification.'));
   right.append(l2);
   v.append(h('div', { class: 'grid-desk' }, left, right));

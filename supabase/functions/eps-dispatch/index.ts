@@ -4,6 +4,7 @@
 // Courses partagées dans un groupe WhatsApp (06/12/2026) :
 // group_create (admin) · group_view / group_apply (public, lien du groupe) · group_confirm / group_reject (admin)
 // invoice_view / invoice_upload (public, lien personnel du chauffeur) · group_paid (admin)
+// 15/12/2026 : messages d'erreur vus par les chauffeurs passés au vouvoiement
 import { PDFDocument, StandardFonts, rgb } from 'npm:pdf-lib@1.17.1';
 const url = Deno.env.get('SUPABASE_URL') || '', service = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || '', resend = Deno.env.get('RESEND_API_KEY') || '';
 const ADMIN_TO = Deno.env.get('EPS_TO_EMAIL') || 'contact@elite-prestige-services.fr';
@@ -226,13 +227,13 @@ Deno.serve(async (req) => {
     const c = { first_name: v('first_name', 60), last_name: v('last_name', 60), email: v('email', 160).toLowerCase(), phone: v('phone', 30), company: v('company', 120),
       siret: v('siret', 20).replace(/\s/g, ''), revtc: v('revtc', 40), vehicle: v('vehicle', 120), plate: v('plate', 15).toUpperCase(), vat_registered: body.vat === 'true', certify: body.certify === 'true' };
     if (!c.first_name || !c.last_name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.email) || c.phone.replace(/\D/g, '').length < 9 || !c.vehicle)
-      return json({ error: 'Remplis ton nom, ton e-mail, ton téléphone et ton véhicule.' }, 400);
+      return json({ error: 'Merci d’indiquer votre nom, votre e-mail, votre téléphone et votre véhicule.' }, 400);
     if (!/^\d{14}$/.test(c.siret)) return json({ error: 'Le SIRET doit faire 14 chiffres.' }, 400);
-    if (!c.certify) return json({ error: 'Coche la case : carte VTC et assurance à jour.' }, 400);
+    if (!c.certify) return json({ error: 'Merci de cocher la case : carte VTC et assurance à jour.' }, 400);
     const prof = await one('eps_chauffeur_profiles?select=user_id,status&status=eq.approved&email=ilike.' + encodeURIComponent(c.email));
     const fv = fileOf('doc_vtc'), fa = fileOf('doc_insurance');
     if (badFile(fv) || badFile(fa)) return json({ error: 'Documents en PDF, JPG ou PNG, 10 Mo maximum.' }, 400);
-    if (!prof && (!fv || !fa)) return json({ error: 'Ajoute la photo de ta carte VTC et de ton attestation d’assurance.' }, 400);
+    if (!prof && (!fv || !fa)) return json({ error: 'Merci d’ajouter la photo de votre carte VTC et de votre attestation d’assurance.' }, 400);
     // premier arrivé : on verrouille l'offre avant tout envoi de fichier
     const lock = await rest('eps_group_offers?id=eq.' + o.id + '&status=eq.ouverte', { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ status: 'en_validation' }) });
     const locked = lock.ok ? await lock.json() : [];
@@ -249,14 +250,14 @@ Deno.serve(async (req) => {
     if (!prof && (!paths.doc_vtc_path || !paths.doc_insurance_path)) {
       await patch('eps_group_offers?id=eq.' + o.id, { status: 'ouverte' });
       await patch('eps_chauffeur_missions?reservation_id=eq.' + r.id, { status: 'proposée', chauffeur_email: '', assigned_at: null });
-      return json({ error: 'L’envoi des documents a échoué, réessaie.' }, 500);
+      return json({ error: 'L’envoi des documents a échoué, merci de réessayer.' }, 500);
     }
     const ins = await rest('eps_group_candidates', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ id: cid, offer_id: o.id, reservation_id: r.id, ...c, registered_driver: !!prof, ...paths }) });
     if (!ins.ok) {
       console.error('group_apply', ins.status, await ins.text());
       await patch('eps_group_offers?id=eq.' + o.id, { status: 'ouverte' });
       await patch('eps_chauffeur_missions?reservation_id=eq.' + r.id, { status: 'proposée', chauffeur_email: '', assigned_at: null });
-      return json({ error: 'Service indisponible, réessaie.' }, 503);
+      return json({ error: 'Service indisponible, merci de réessayer.' }, 503);
     }
     const who = c.first_name + ' ' + c.last_name + (c.company ? ' (' + c.company + ')' : '');
     await rest('eps_admin_notifications', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ kind: 'dispatch', source_id: cid, summary: 'Course ' + r.reference + ' prise par ' + who + ' via le groupe : à valider' }) });
@@ -320,10 +321,10 @@ Deno.serve(async (req) => {
     if (body.action === 'invoice_view') return json({ result: 'ok', ride: info });
     const f = fileOf('invoice'); if (!f || badFile(f)) return json({ error: 'Facture en PDF, JPG ou PNG, 10 Mo maximum.' }, 400);
     const amount = Math.round(Number(String(body.amount || '').replace(',', '.')) * 100);
-    if (!Number.isInteger(amount) || amount < 100) return json({ error: 'Indique le montant TTC de ta facture.' }, 400);
+    if (!Number.isInteger(amount) || amount < 100) return json({ error: 'Merci d’indiquer le montant TTC de votre facture.' }, 400);
     const stamp = new Date().toISOString().slice(0, 10);
     const path = 'groupe/' + c.id + '/' + Date.now() + '-facture.' + extOf(f);
-    if (!await store('eps-chauffeur-factures', path, f)) return json({ error: 'Envoi impossible, réessaie.' }, 500);
+    if (!await store('eps-chauffeur-factures', path, f)) return json({ error: 'Envoi impossible, merci de réessayer.' }, 500);
     // copie dans la compta (Mes achats) : Claude la lit et saisit la ligne
     await store('eps-compta', 'docs/achats/' + stamp + '-facture-chauffeur-' + safe(r.reference) + '-' + safe(c.last_name) + '-' + String(Date.now()).slice(-6) + '.' + extOf(f), f);
     await patch('eps_group_candidates?id=eq.' + c.id, { invoice_path: path, invoice_filename: safe(f.name || 'facture'), invoice_amount_cents: amount, invoice_at: new Date().toISOString() });

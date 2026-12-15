@@ -536,3 +536,4 @@
 - Enrichi Grand Prix de Monaco FR/EN : édition 2027 du 4 au 6 juin, première course sprint à Monaco (calendrier F1 2027, espn.com / motorsport.com).
 - Données structurées, audit « Aucun problème », contrôle production OK, Playwright 390/1280 px : 0 débordement, 0 erreur JS, 0 lien interne cassé.
 - Travaux Croisette/Martinez/gare/aéroport : rien de nouveau de source fiable.
+- 15/12/2026 : accueil (FR/EN/IT/ES/RU/ZH) : retrait du paragraphe « Le chauffeur, c'est nous… sociétés partenaires qui facturent directement… mise en relation » et des mentions « nous vous mettons en relation / avec nos partenaires » (demande d'Anthony : ne pas donner d'idées aux concurrents) ; remplacé par « sur devis ». llms-full.txt aligné.

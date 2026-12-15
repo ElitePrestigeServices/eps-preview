@@ -31,7 +31,7 @@ a{color:var(--gold)}
 .wrap{max-width:560px;margin:0 auto;padding:0 16px}
 
 /* En-tête */
-.top{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 70%,transparent);padding:calc(env(safe-area-inset-top) + 14px) 0 12px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(env(safe-area-inset-top) + 14px) 0 14px;border-bottom:1px solid var(--line);margin-bottom:12px}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .top h1{margin:0;font:600 26px/1.1 var(--serif);letter-spacing:-.01em}
 .top .sub{color:var(--ink-3);font-size:13px}
@@ -255,7 +255,7 @@ body:has(.tabs.hidden){padding-bottom:24px}
   <div class="wrap">
     <img src="../assets/v2/logo-eps-256.webp?v=20261120logo" alt="Logo Elite Prestige Services" width="84" height="84" style="display:block;margin-bottom:18px">
     <h1 class="brand">Elite Prestige<br>Services</h1>
-    <p id="login-lead">Espace chauffeur : tes courses, ton dossier et tes paiements.</p>
+    <p id="login-lead">Espace chauffeur : vos courses, votre dossier et vos paiements.</p>
     <form id="loginform">
       <label class="field"><span>E-mail</span><input id="email" type="email" autocomplete="email" required></label>
       <label class="field"><span>Mot de passe</span><input id="password" type="password" autocomplete="current-password" required minlength="6"></label>
@@ -430,7 +430,7 @@ function renderApply(v) {
     const r = await db.from('eps_chauffeur_profiles').insert({ ...val, zones, vat_registered: val.vat_registered === 'true', siret: val.siret.replace(/\s/g, ''), user_id: S.user.id, email: S.user.email, status: 'pending' });
     btn.disabled = false;
     if (r.error) return toast(r.error.message, true);
-    toast('Candidature envoyée. Ajoute maintenant tes justificatifs.'); await loadAll(); go('dossier');
+    toast('Candidature envoyée. Ajoutez maintenant vos justificatifs.'); await loadAll(); go('dossier');
   } });
   f.append(
     h('div', { class: 'grid2' }, fld('Prénom', h('input', { name: 'first_name', required: true, maxlength: '100', autocomplete: 'given-name' })), fld('Nom', h('input', { name: 'last_name', required: true, maxlength: '100', autocomplete: 'family-name' }))),
@@ -438,14 +438,14 @@ function renderApply(v) {
     fld('Société', h('input', { name: 'company', required: true, maxlength: '150' })),
     fld('SIREN ou SIRET', h('input', { name: 'siret', required: true, inputmode: 'numeric', pattern: '[0-9 ]{9,17}' }), '9 ou 14 chiffres'),
     fld('Catégorie de véhicule', h('select', { name: 'vehicle', required: true }, h('option', { value: '' }, 'Choisir'), ['Business Class', 'Business Van', 'First Class', 'Electric Class'].map(x => h('option', {}, x)))),
-    fld('Zones où tu travailles (facultatif)', h('input', { name: 'zones', maxlength: '200', placeholder: 'Ex. Cannes, Nice, Monaco' }), 'Villes ou secteurs, séparés par des virgules'),
+    fld('Zones où vous travaillez (facultatif)', h('input', { name: 'zones', maxlength: '200', placeholder: 'Ex. Cannes, Nice, Monaco' }), 'Villes ou secteurs, séparés par des virgules'),
     fld('TVA (facultatif)', h('select', { name: 'vat_registered' }, h('option', { value: '' }, 'Je ne sais pas encore'), h('option', { value: 'true' }, 'Ma société facture la TVA'), h('option', { value: 'false' }, 'Franchise en base (pas de TVA)'))),
     h('button', { class: 'btn primary', type: 'submit' }, 'Envoyer ma candidature'));
   v.append(h('div', { class: 'grid-desk' }, h('div', {}, h('div', { class: 'card' }, f)),
     h('div', {}, h('div', { class: 'card' }, h('h3', {}, 'Comment ça marche'),
-      h('p', { class: 'hint', style: 'margin:0 0 10px' }, 'Tu envoies ta candidature, puis les pièces obligatoires ci-dessous. EPS les vérifie. Une fois ton compte validé, tu reçois les courses de ta catégorie : le premier qui accepte obtient la mission.')),
-      h('div', { class: 'card' }, h('h3', {}, 'Pièces obligatoires'), h('ul', { style: 'margin:0;padding-left:18px;color:var(--ink-2);font-size:15px;line-height:1.8' }, h('li', {}, 'Carte professionnelle VTC (recto)'), h('li', {}, '1 ou 2 photos de ton véhicule'), h('li', {}, 'Carte grise du véhicule'), h('li', {}, 'Assurance transport de personnes ou RC Pro exploitation')),
-        h('p', { class: 'hint' }, 'Les autres pièces (Kbis, permis, identité, registre VTC…) sont facultatives : tu pourras les ajouter plus tard.'),
+      h('p', { class: 'hint', style: 'margin:0 0 10px' }, 'Vous envoyez votre candidature, puis les pièces obligatoires ci-dessous. EPS les vérifie. Une fois votre compte validé, vous recevez les courses de votre catégorie : le premier qui accepte obtient la mission.')),
+      h('div', { class: 'card' }, h('h3', {}, 'Pièces obligatoires'), h('ul', { style: 'margin:0;padding-left:18px;color:var(--ink-2);font-size:15px;line-height:1.8' }, h('li', {}, 'Carte professionnelle VTC (recto)'), h('li', {}, '1 ou 2 photos de votre véhicule'), h('li', {}, 'Carte grise du véhicule'), h('li', {}, 'Assurance transport de personnes ou RC Pro exploitation')),
+        h('p', { class: 'hint' }, 'EPS peut vous demander d’autres pièces si besoin.'),
         h('p', { class: 'hint' }, 'PDF, JPG ou PNG, 10 Mo maximum par pièce.')))));
 }
 
@@ -453,13 +453,13 @@ function renderApply(v) {
 function renderCourses(v) {
   const left = h('div'), right = h('div');
   if (!docsCurrent()) left.append(h('div', { class: 'card' }, h('h3', {}, 'Dossier à mettre à jour'),
-    h('p', { class: 'hint', style: 'margin:0' }, 'Les courses s’affichent seulement quand tes pièces obligatoires (carte VTC, photo du véhicule, carte grise, assurance) sont validées et à jour.'),
+    h('p', { class: 'hint', style: 'margin:0' }, 'Les courses s’affichent seulement quand vos pièces obligatoires (carte VTC, photo du véhicule, carte grise, assurance) sont validées et à jour.'),
     h('div', { class: 'btns' }, h('button', { class: 'btn quiet', onclick: () => go('dossier') }, 'Voir mon dossier'))));
   const avail = S.board.filter(r => r.offer_status === 'disponible'), mine = S.board.filter(r => r.offer_status === 'acceptée');
   left.append(h('h2', { style: 'margin-top:4px' }, 'Courses proposées'));
   const l = h('div', { class: 'list' });
   avail.forEach(r => l.append(rideRow(r)));
-  if (!avail.length) l.append(h('div', { class: 'empty-note' }, 'Aucune course proposée pour le moment. Les nouvelles offres de ta catégorie apparaîtront ici.'));
+  if (!avail.length) l.append(h('div', { class: 'empty-note' }, 'Aucune course proposée pour le moment. Les nouvelles offres de votre catégorie apparaîtront ici.'));
   left.append(l, h('p', { class: 'hint' }, 'Le premier chauffeur qui accepte obtient la course. Une offre attribuée disparaît automatiquement.'));
   right.append(h('h2', { style: 'margin-top:4px' }, 'Mes courses'));
   const m = h('div', { class: 'list' });
@@ -483,7 +483,7 @@ function openRide(r) {
   const bon = S.orders.find(o => o.reservation_id === r.reservation_id);
   const body = h('div');
   body.append(h('div', { class: 'card' },
-    h('div', { class: 'badges' }, h('span', { class: 'badge ' + (mine ? 'ok' : 'wait') }, mine ? 'Course acceptée' : 'Disponible'), h('span', { class: 'badge partner' }, 'Ta rémunération ' + eur(r.remuneration_cents))),
+    h('div', { class: 'badges' }, h('span', { class: 'badge ' + (mine ? 'ok' : 'wait') }, mine ? 'Course acceptée' : 'Disponible'), h('span', { class: 'badge partner' }, 'Votre rémunération ' + eur(r.remuneration_cents))),
     h('dl', { class: 'kv' },
       h('dt', {}, 'Quand'), h('dd', {}, fmtLongDay(r.ride_date) + ' à ' + String(r.ride_time || '').slice(0, 5)),
       h('dt', {}, 'Départ'), h('dd', {}, r.departure), h('dt', {}, 'Arrivée'), h('dd', {}, r.destination || '—'),
@@ -491,7 +491,7 @@ function openRide(r) {
       h('dt', {}, 'Référence'), h('dd', {}, r.reference || '—'))));
   if (!mine) {
     const btn = h('button', { class: 'btn primary', onclick: async () => {
-      if (!confirm('Accepter cette course pour ' + eur(r.remuneration_cents) + ' ? Tu t’engages à la réaliser.')) return;
+      if (!confirm('Accepter cette course pour ' + eur(r.remuneration_cents) + ' ? Vous vous engagez à la réaliser.')) return;
       btn.disabled = true; btn.textContent = 'Acceptation…';
       const a = await db.rpc('eps_accept_chauffeur_offer', { p_reservation_id: r.reservation_id });
       if (a.error) { btn.disabled = false; btn.textContent = 'Accepter la course'; return toast(a.error.message, true); }
@@ -508,7 +508,7 @@ function openRide(r) {
     const inv = S.invoices.find(x => x.reservation_id === r.reservation_id);
     body.append(h('div', { class: 'card' }, h('h3', {}, 'Facture'),
       inv ? h('p', { class: 'hint', style: 'margin:0' }, 'Facture transmise le ' + new Date(inv.created_at).toLocaleDateString('fr-FR') + ' · ' + invStatus(inv.status))
-        : [h('p', { class: 'hint', style: 'margin:0 0 4px' }, 'Après la course, envoie ta facture pour être payé.'), h('div', { class: 'btns' }, h('button', { class: 'btn quiet', onclick: () => openInvoice(r) }, 'Envoyer ma facture'))]));
+        : [h('p', { class: 'hint', style: 'margin:0 0 4px' }, 'Après la course, envoyez votre facture pour être payé.'), h('div', { class: 'btns' }, h('button', { class: 'btn quiet', onclick: () => openInvoice(r) }, 'Envoyer ma facture'))]));
   }
   openSheet(shortPlace(r.departure) + ' – ' + shortPlace(r.destination), body);
 }
@@ -543,7 +543,7 @@ function openOrderView(o) {
 }
 /* ===== PDF du bon de commande (fonctionne aussi dans l'app installée sur iPhone, où window.print est bloqué) ===== */
 let pdfLib;
-function loadPdfLib() { return pdfLib ||= new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js'; s.onload = () => ok(window.html2pdf); s.onerror = () => { pdfLib = null; ko(Error('Création du PDF impossible : vérifie ta connexion Internet.')); }; document.head.append(s); }); }
+function loadPdfLib() { return pdfLib ||= new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js'; s.onload = () => ok(window.html2pdf); s.onerror = () => { pdfLib = null; ko(Error('Création du PDF impossible : vérifiez votre connexion Internet.')); }; document.head.append(s); }); }
 async function orderPdfBlob(number) {
   const lib = await loadPdfLib();
   const node = $('paper').cloneNode(true); node.removeAttribute('id'); node.classList.add('pdf');
@@ -561,7 +561,7 @@ async function pdfAction(number, btn, wantShare) {
     const blob = await orderPdfBlob(number);
     const file = new File([blob], number + '.pdf', { type: 'application/pdf' });
     if ((wantShare || isMobile()) && navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file] }); }
-    else { const u = URL.createObjectURL(blob); const a = h('a', { href: u, download: number + '.pdf' }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000); if (wantShare) toast('PDF téléchargé : tu peux le joindre à un message.'); }
+    else { const u = URL.createObjectURL(blob); const a = h('a', { href: u, download: number + '.pdf' }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000); if (wantShare) toast('PDF téléchargé : vous pouvez le joindre à un message.'); }
   } catch (e) { if (e?.name !== 'AbortError') toast(e?.message || 'Création du PDF impossible', true); }
   finally { btn.disabled = false; btn.textContent = label; }
 }
@@ -576,20 +576,21 @@ function renderDossier(v) {
   const ok = DOCS.filter(([k]) => docState(k).key === 'ok').length;
   left.append(h('div', { class: 'card' },
     h('div', { class: 'badges' }, h('span', { class: 'badge ' + (p.status === 'approved' ? 'ok' : p.status === 'pending' ? 'wait' : 'alert') }, STATUS[p.status] || p.status), h('span', { class: 'badge' }, p.vehicle)),
-    h('p', { class: 'hint', style: 'margin:0' }, p.status === 'approved' ? (docsCurrent() ? 'Tout est en ordre : tu reçois les courses de ta catégorie.' : 'Un justificatif est à renouveler : tant qu’il ne l’est pas, tu ne vois plus les courses.')
-      : p.status === 'pending' ? reqOkCount() + ' pièce(s) obligatoire(s) validée(s) sur ' + NDOCS + '. EPS valide ton compte quand elles sont validées.' : 'Contacte EPS pour en savoir plus.')));
+    h('p', { class: 'hint', style: 'margin:0' }, p.status === 'approved' ? (docsCurrent() ? 'Tout est en ordre : vous recevez les courses de votre catégorie.' : 'Un justificatif est à renouveler : tant qu’il ne l’est pas, vous ne voyez plus les courses.')
+      : p.status === 'pending' ? reqOkCount() + ' pièce(s) obligatoire(s) validée(s) sur ' + NDOCS + '. EPS valide votre compte quand elles sont validées.' : 'Contactez EPS pour en savoir plus.')));
   left.append(h('h2', {}, 'Mes justificatifs'));
   const l = h('div', { class: 'list' });
   for (const d of DOCS) {
     const [kind, label] = d; const st = docState(kind);
+    if (d[3] === false && st.key === 'missing') continue; /* 15/12/2026 : pièces facultatives masquées tant qu'elles ne sont pas envoyées */
     l.append(h('button', { class: 'row', onclick: () => openDoc(kind) }, h('span', { class: 'dot ' + st.cls }),
       h('span', { class: 'main' }, h('div', { class: 't' }, label), h('div', { class: 's' }, docLabel(d) + ' · ' + st.label + (st.key === 'rejected' && st.d?.admin_note ? ' · ' + st.d.admin_note : ''))), chev()));
   }
-  left.append(l, h('p', { class: 'hint' }, 'PDF, JPG ou PNG, 10 Mo maximum. Tes pièces sont privées : seuls toi et EPS pouvez les voir.'));
+  left.append(l, h('p', { class: 'hint' }, 'PDF, JPG ou PNG, 10 Mo maximum. Vos pièces sont privées : seuls vous et EPS pouvez les voir.'));
   right.append(h('h2', { style: 'margin-top:4px' }, 'Mes informations'), h('div', { class: 'card' }, h('dl', { class: 'kv' },
     h('dt', {}, 'Nom'), h('dd', {}, [p.first_name, p.last_name].join(' ')), h('dt', {}, 'E-mail'), h('dd', {}, p.email), h('dt', {}, 'Téléphone'), h('dd', {}, p.phone || '—'),
     h('dt', {}, 'Société'), h('dd', {}, p.company || '—'), h('dt', {}, 'SIRET'), h('dd', {}, p.siret || '—'), h('dt', {}, 'Catégorie'), h('dd', {}, p.vehicle)),
-    h('p', { class: 'hint' }, 'Une information à corriger ? ', h('a', { href: 'https://wa.me/33745495321', target: '_blank', rel: 'noopener' }, 'Écris à EPS'), '.')),
+    h('p', { class: 'hint' }, 'Une information à corriger ? ', h('a', { href: 'https://wa.me/33745495321', target: '_blank', rel: 'noopener' }, 'Écrivez à EPS'), '.')),
     h('div', { class: 'btns' }, h('button', { class: 'btn danger', onclick: logout }, 'Se déconnecter')));
   v.append(h('div', { class: 'grid-desk' }, left, right));
 }
@@ -601,7 +602,7 @@ function openDoc(kind) {
   const f = h('form', { onsubmit: async e => {
     e.preventDefault(); const fl = file.files[0];
     if (!fileOk(fl)) return toast('PDF, JPG ou PNG uniquement, 10 Mo maximum.', true);
-    if (needsExpiry && !exp.value) return toast('Indique la date d’expiration.', true);
+    if (needsExpiry && !exp.value) return toast('Indiquez la date d’expiration.', true);
     btn.disabled = true; btn.textContent = 'Envoi sécurisé…';
     try {
       const path = S.user.id + '/' + crypto.randomUUID() + '.' + extOf(fl);
@@ -651,7 +652,7 @@ function renderPay(v) {
       h('span', { class: 'main' }, h('div', { class: 't' }, shortPlace(r.departure) + ' – ' + shortPlace(r.destination)), h('div', { class: 's' }, inv ? 'Facture ' + invStatus(inv.status) : 'Facture à envoyer')),
       h('span', { class: 'end' }, h('b', {}, eur(r.remuneration_cents)), fmtDay(r.ride_date)), inv ? null : chev()));
   }
-  if (!mine.length) l.append(h('div', { class: 'empty-note' }, 'Tes courses acceptées apparaîtront ici pour envoyer tes factures.'));
+  if (!mine.length) l.append(h('div', { class: 'empty-note' }, 'Vos courses acceptées apparaîtront ici pour envoyer vos factures.'));
   right.append(l);
   v.append(h('div', { class: 'grid-desk' }, left, right));
 }
@@ -670,7 +671,7 @@ function openInvoice(r) {
       if (x.error) throw x.error;
       toast('Facture envoyée à EPS.'); closeSheet(); await loadAll(); render();
     } catch (err) { toast(err.message || 'Envoi impossible', true); btn.disabled = false; btn.textContent = 'Envoyer ma facture'; }
-  } }, fld('Ma facture', file, 'Montant : ' + eur(r.remuneration_cents) + '. PDF, JPG ou PNG, 10 Mo maximum. Si ta facture relève de la facturation électronique, transmets-la aussi par ta plateforme agréée.'), btn);
+  } }, fld('Ma facture', file, 'Montant : ' + eur(r.remuneration_cents) + '. PDF, JPG ou PNG, 10 Mo maximum. Si votre facture relève de la facturation électronique, transmettez-la aussi par votre plateforme agréée.'), btn);
   openSheet('Facture · ' + fmtDay(r.ride_date), h('div', {}, h('div', { class: 'card' }, f)));
 }
 
@@ -678,7 +679,7 @@ function openInvoice(r) {
 let signup = false;
 function setMode(s) {
   signup = s;
-  $('login-lead').textContent = s ? 'Crée ton compte pour proposer tes services à EPS.' : 'Espace chauffeur : tes courses, ton dossier et tes paiements.';
+  $('login-lead').textContent = s ? 'Créez votre compte pour proposer vos services à EPS.' : 'Espace chauffeur : vos courses, votre dossier et vos paiements.';
   $('login-btn').textContent = s ? 'Créer mon compte' : 'Se connecter';
   $('password').autocomplete = s ? 'new-password' : 'current-password'; $('password').minLength = s ? 12 : 6;
   $('password').previousElementSibling.textContent = s ? 'Mot de passe (12 caractères minimum)' : 'Mot de passe';
@@ -693,7 +694,7 @@ $('loginform').onsubmit = async e => {
   const r = signup ? await db.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + location.pathname } }) : await db.auth.signInWithPassword({ email, password });
   $('login-btn').disabled = false; $('password').value = '';
   if (r.error) { $('loginmsg').textContent = signup ? 'Création impossible : ' + r.error.message : 'Connexion refusée : vérifie l’e-mail et le mot de passe.'; return; }
-  if (signup && !r.data.session) { $('loginmsg').textContent = 'Compte créé. Confirme ton e-mail avec le lien reçu, puis connecte-toi.'; setMode(false); return; }
+  if (signup && !r.data.session) { $('loginmsg').textContent = 'Compte créé. Confirmez votre e-mail avec le lien reçu, puis connectez-vous.'; setMode(false); return; }
   start();
 };
 async function logout() { await db.auth.signOut(); S.user = S.profile = null; start(); }

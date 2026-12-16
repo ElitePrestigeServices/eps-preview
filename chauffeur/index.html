@@ -367,7 +367,7 @@ const docLabel = d => d[3] === true ? 'Obligatoire' : d[3] === 'assur' ? 'Obliga
 async function loadAll() {
   const { data: { user } } = await db.auth.getUser(); S.user = user;
   if (!user) return;
-  const p = await db.from('eps_chauffeur_profiles').select('user_id,email,first_name,last_name,phone,company,siret,vehicle,status').eq('user_id', user.id).maybeSingle();
+  const p = await db.from('eps_chauffeur_profiles').select('user_id,email,first_name,last_name,phone,company,siret,vehicle,status,monaco_badge').eq('user_id', user.id).maybeSingle();
   S.profile = p.error ? null : p.data;
   if (!S.profile) { const ad = await db.rpc('eps_is_admin'); S.isAdmin = ad.data === true; }
   if (!S.profile) return;
@@ -427,7 +427,8 @@ function renderApply(v) {
     e.preventDefault(); const val = Object.fromEntries(new FormData(f));
     const btn = f.querySelector('button'); btn.disabled = true;
     const zones = String(val.zones || '').split(',').map(z => z.trim()).filter(Boolean).slice(0, 12);
-    const r = await db.from('eps_chauffeur_profiles').insert({ ...val, zones, vat_registered: val.vat_registered === 'true', siret: val.siret.replace(/\s/g, ''), user_id: S.user.id, email: S.user.email, status: 'pending' });
+    const monaco_badge = val.monaco_badge === 'on'; delete val.monaco_badge;
+    const r = await db.from('eps_chauffeur_profiles').insert({ ...val, zones, monaco_badge, vat_registered: val.vat_registered === 'true', siret: val.siret.replace(/\s/g, ''), user_id: S.user.id, email: S.user.email, status: 'pending' });
     btn.disabled = false;
     if (r.error) return toast(r.error.message, true);
     toast('Candidature envoyée. Ajoutez maintenant vos justificatifs.'); await loadAll(); go('dossier');
@@ -440,6 +441,7 @@ function renderApply(v) {
     fld('Catégorie de véhicule', h('select', { name: 'vehicle', required: true }, h('option', { value: '' }, 'Choisir'), ['Business Class', 'Business Van', 'First Class', 'Electric Class'].map(x => h('option', {}, x)))),
     fld('Zones où vous travaillez (facultatif)', h('input', { name: 'zones', maxlength: '200', placeholder: 'Ex. Cannes, Nice, Monaco' }), 'Villes ou secteurs, séparés par des virgules'),
     fld('TVA (facultatif)', h('select', { name: 'vat_registered' }, h('option', { value: '' }, 'Je ne sais pas encore'), h('option', { value: 'true' }, 'Ma société facture la TVA'), h('option', { value: 'false' }, 'Franchise en base (pas de TVA)'))),
+    h('label', { class: 'check', style: 'display:flex;gap:10px;align-items:flex-start;margin:4px 0 16px;font-size:15px;line-height:1.4' }, h('input', { type: 'checkbox', name: 'monaco_badge', style: 'width:20px;height:20px;flex:none;margin-top:1px' }), h('span', {}, 'J’ai le macaron Monaco (autorisation de prise en charge à Monaco)')),
     h('button', { class: 'btn primary', type: 'submit' }, 'Envoyer ma candidature'));
   v.append(h('div', { class: 'grid-desk' }, h('div', {}, h('div', { class: 'card' }, f)),
     h('div', {}, h('div', { class: 'card' }, h('h3', {}, 'Comment ça marche'),
@@ -590,6 +592,7 @@ function renderDossier(v) {
   right.append(h('h2', { style: 'margin-top:4px' }, 'Mes informations'), h('div', { class: 'card' }, h('dl', { class: 'kv' },
     h('dt', {}, 'Nom'), h('dd', {}, [p.first_name, p.last_name].join(' ')), h('dt', {}, 'E-mail'), h('dd', {}, p.email), h('dt', {}, 'Téléphone'), h('dd', {}, p.phone || '—'),
     h('dt', {}, 'Société'), h('dd', {}, p.company || '—'), h('dt', {}, 'SIRET'), h('dd', {}, p.siret || '—'), h('dt', {}, 'Catégorie'), h('dd', {}, p.vehicle)),
+    h('label', { style: 'display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;font-size:15px;line-height:1.4' }, h('input', { type: 'checkbox', checked: !!p.monaco_badge, style: 'width:20px;height:20px;flex:none;margin-top:1px', onchange: async e => { const v = e.target.checked; const r = await db.rpc('eps_chauffeur_set_monaco', { p_value: v }); if (r.error) { e.target.checked = !v; return toast(r.error.message, true); } p.monaco_badge = v; toast(v ? 'Macaron Monaco enregistré.' : 'Macaron Monaco retiré.'); } }), h('span', {}, 'J’ai le macaron Monaco (autorisation de prise en charge à Monaco)')),
     h('p', { class: 'hint' }, 'Une information à corriger ? ', h('a', { href: 'https://wa.me/33745495321', target: '_blank', rel: 'noopener' }, 'Écrivez à EPS'), '.')),
     h('div', { class: 'btns' }, h('button', { class: 'btn danger', onclick: logout }, 'Se déconnecter')));
   v.append(h('div', { class: 'grid-desk' }, left, right));

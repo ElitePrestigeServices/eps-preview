@@ -388,7 +388,7 @@ async function loadCrm() {
 }
 async function loadDrivers() {
   const [p, dcs, m] = await Promise.all([
-    db.from('eps_chauffeur_profiles').select('user_id,first_name,last_name,email,phone,company,siret,vehicle,zones,vat_registered,status,created_at,reviewed_at').order('created_at', { ascending: false }),
+    db.from('eps_chauffeur_profiles').select('user_id,first_name,last_name,email,phone,company,siret,vehicle,zones,vat_registered,monaco_badge,status,created_at,reviewed_at').order('created_at', { ascending: false }),
     db.from('eps_chauffeur_documents').select('id,chauffeur_id,document_type,storage_path,filename,expires_on,status,created_at').order('created_at', { ascending: false }),
     db.from('eps_chauffeur_missions').select('reservation_id,status,chauffeur_email,assigned_at,accepted_at')
   ]);
@@ -1209,8 +1209,9 @@ function openDriver(uid) {
   const name = [p.first_name, p.last_name].filter(Boolean).join(' ') || p.email;
   body.append(h('div', { class: 'card' }, h('div', { class: 'badges' }, h('span', { class: 'badge ' + st[1] }, st[0])),
     h('dl', { class: 'kv' }, h('dt', {}, 'Véhicule'), h('dd', {}, p.vehicle), h('dt', {}, 'E-mail'), h('dd', {}, p.email || '—'), h('dt', {}, 'Téléphone'), h('dd', {}, p.phone || '—'),
-      h('dt', {}, 'Société'), h('dd', {}, p.company || '—'), h('dt', {}, 'SIRET'), h('dd', {}, p.siret || '—'), h('dt', {}, 'Zones'), h('dd', {}, (p.zones || []).join(', ') || '—'), h('dt', {}, 'TVA'), h('dd', {}, p.vat_registered ? 'Facture la TVA' : 'Pas de TVA (franchise)'), h('dt', {}, 'Inscrit'), h('dd', {}, fmtDate(p.created_at))),
-    h('div', { class: 'btns' }, h('button', { class: 'btn quiet small', onclick: () => editDriverDispatch(p) }, 'Modifier zones et TVA')),
+      h('dt', {}, 'Société'), h('dd', {}, p.company || '—'), h('dt', {}, 'SIRET'), h('dd', {}, p.siret || '—'), h('dt', {}, 'Zones'), h('dd', {}, (p.zones || []).join(', ') || '—'), h('dt', {}, 'TVA'), h('dd', {}, p.vat_registered ? 'Facture la TVA' : 'Pas de TVA (franchise)'), h('dt', {}, 'Macaron Monaco'), h('dd', {}, p.monaco_badge ? 'Oui' : 'Non'), h('dt', {}, 'Inscrit'), h('dd', {}, fmtDate(p.created_at))),
+    h('div', { class: 'btns two' }, h('button', { class: 'btn quiet small', onclick: () => editDriverDispatch(p) }, 'Modifier zones et TVA'),
+      h('button', { class: 'btn quiet small', onclick: async () => { const r = await db.rpc('eps_admin_set_driver_monaco', { p_chauffeur: p.user_id, p_value: !p.monaco_badge }); if (r.error) return toast(r.error.message, true); toast(!p.monaco_badge ? 'Macaron Monaco : oui.' : 'Macaron Monaco : non.'); await loadDrivers(); openDriver(p.user_id); render(); } }, p.monaco_badge ? 'Retirer macaron Monaco' : 'Ajouter macaron Monaco')),
     h('div', { class: 'btns two' },
       h('button', { class: 'btn ok small', disabled: p.status === 'approved', onclick: () => reviewDriver(p, 'approve', 'Valider ' + name) }, 'Valider'),
       h('button', { class: 'btn danger small', onclick: () => reviewDriver(p, p.status === 'approved' ? 'suspend' : 'reject', (p.status === 'approved' ? 'Suspendre ' : 'Refuser ') + name) }, p.status === 'approved' ? 'Suspendre' : 'Refuser')),

@@ -1213,7 +1213,8 @@ function openDriver(uid) {
     h('div', { class: 'btns' }, h('button', { class: 'btn quiet small', onclick: () => editDriverDispatch(p) }, 'Modifier zones et TVA')),
     h('div', { class: 'btns two' },
       h('button', { class: 'btn ok small', disabled: p.status === 'approved', onclick: () => reviewDriver(p, 'approve', 'Valider ' + name) }, 'Valider'),
-      h('button', { class: 'btn danger small', onclick: () => reviewDriver(p, p.status === 'approved' ? 'suspend' : 'reject', (p.status === 'approved' ? 'Suspendre ' : 'Refuser ') + name) }, p.status === 'approved' ? 'Suspendre' : 'Refuser'))));
+      h('button', { class: 'btn danger small', onclick: () => reviewDriver(p, p.status === 'approved' ? 'suspend' : 'reject', (p.status === 'approved' ? 'Suspendre ' : 'Refuser ') + name) }, p.status === 'approved' ? 'Suspendre' : 'Refuser')),
+    p.status !== 'approved' ? h('div', { class: 'btns' }, h('button', { class: 'btn danger small', onclick: () => refuseVehicle(p, name) }, 'Refuser : véhicule non conforme (envoie le mail)')) : null));
   const docs = h('div', { class: 'card' }, h('h3', {}, 'Documents'));
   if (!own.length) docs.append(h('p', { class: 'hint', style: 'margin:0' }, 'Aucune pièce reçue.'));
   for (const d of own) {
@@ -1243,6 +1244,17 @@ function openAddDriver() {
   openSheet('Ajouter un chauffeur', h('div', {},
     h('div', { class: 'card' }, h('p', { class: 'hint', style: 'margin-top:0' }, 'Le chauffeur reçoit le lien pour créer son espace. Il y dépose ses documents, puis il apparaît ici « À valider ».'), name, phone, mail),
     h('div', { class: 'btns' }, wa, em, cp)));
+}
+/* 16/12/2026 : refus motif véhicule non conforme + mail de refus automatique au chauffeur */
+async function refuseVehicle(p, name) {
+  if (!confirm('Refuser ' + name + ' et lui envoyer le mail « votre véhicule ne correspond pas à nos standards » ?')) return;
+  try {
+    const r = await fetch(SB + '/functions/v1/eps-dispatch', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + await token() }, body: JSON.stringify({ action: 'driver_refuse', chauffeur_id: p.user_id }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) return toast(j.error || 'Refus impossible.', true);
+    toast(j.mail === 'envoyé' ? 'Refusé, mail envoyé.' : 'Refusé, mais le mail n\u2019est pas parti.', j.mail !== 'envoyé');
+  } catch (_) { return toast('Connexion impossible, réessaie.', true); }
+  closeSheet(); await loadDrivers(); render();
 }
 async function reviewDriver(p, action, label) {
   if (!confirm(label + ' ?')) return;

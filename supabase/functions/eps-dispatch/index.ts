@@ -5,6 +5,7 @@
 // group_create (admin) · group_view / group_apply (public, lien du groupe) · group_confirm / group_reject (admin)
 // invoice_view / invoice_upload (public, lien personnel du chauffeur) · group_paid (admin)
 // 15/12/2026 : messages d'erreur vus par les chauffeurs passés au vouvoiement
+// 16/12/2026 : driver_refuse (admin) : refuse un chauffeur (motif véhicule non conforme) et lui envoie le mail de refus
 import { PDFDocument, StandardFonts, rgb } from 'npm:pdf-lib@1.17.1';
 const url = Deno.env.get('SUPABASE_URL') || '', service = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || '', resend = Deno.env.get('RESEND_API_KEY') || '';
 const ADMIN_TO = Deno.env.get('EPS_TO_EMAIL') || 'contact@elite-prestige-services.fr';
@@ -28,7 +29,7 @@ async function mail(to: string[], subject: string, text: string, html: string, k
 function shell(title: string, rows: [string, string][], body: string, cta?: [string, string]) {
   const tr = rows.map(([k, v]) => `<tr><td style="padding:12px 16px;border-bottom:1px solid #3f443f"><span style="font-size:11px;color:#c9aa72;text-transform:uppercase">${esc(k)}</span><div style="font-size:16px;margin-top:4px">${esc(v)}</div></td></tr>`).join('');
   const btn = cta ? `<table role="presentation" cellspacing="0" cellpadding="0" border="0" align="center" style="margin-top:22px"><tr><td bgcolor="#e5c389" style="border-radius:9px"><a href="${cta[1]}" style="display:inline-block;padding:15px 28px;color:#161914;text-decoration:none;font-weight:700;font-size:16px">${esc(cta[0])}</a></td></tr></table>` : '';
-  return `<!doctype html><html><body style="margin:0;background:#0d120f;font-family:Arial,Helvetica,sans-serif;color:#f4efe5"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td align="center" style="padding:24px 12px"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;background:#172019;border:1px solid #9b8256;border-radius:18px"><tr><td style="padding:28px"><div style="font-family:Georgia,serif;font-size:13px;color:#e5c389;letter-spacing:3px;text-transform:uppercase">Elite Prestige Services</div><div style="font-family:Georgia,serif;font-size:26px;color:#f0d18f;margin:10px 0 16px">${esc(title)}</div><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#101611;border:1px solid #66573b;border-radius:12px">${tr}</table><p style="font-size:14px;line-height:1.7;color:#d9d5cc">${body}</p>${btn}</td></tr></table></td></tr></table></body></html>`;
+  return `<!doctype html><html><body style="margin:0;background:#0d120f;font-family:Arial,Helvetica,sans-serif;color:#f4efe5"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td align="center" style="padding:24px 12px"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;background:#172019;border:1px solid #9b8256;border-radius:18px"><tr><td style="padding:28px"><div style="font-family:Georgia,serif;font-size:13px;color:#e5c389;letter-spacing:3px;text-transform:uppercase">Elite Prestige Services</div><div style="font-family:Georgia,serif;font-size:26px;color:#f0d18f;margin:10px 0 16px">${esc(title)}</div>${tr ? `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#101611;border:1px solid #66573b;border-radius:12px">${tr}</table>` : ''}<p style="font-size:14px;line-height:1.7;color:#d9d5cc">${body}</p>${btn}</td></tr></table></td></tr></table></body></html>`;
 }
 const ride = (r: any): [string, string][] => [
   ['Trajet', r.departure + ' → ' + r.destination], ['Date', day(r.date) + ' à ' + String(r.time || '').slice(0, 5)], ['Véhicule', r.vehicle],
@@ -104,6 +105,25 @@ Deno.serve(async (req) => {
       return new Response(Uint8Array.from(atob(f.content), ch => ch.charCodeAt(0)), { headers: { ...cors, 'Content-Type': 'application/pdf', 'Content-Disposition': 'inline; filename="' + f.filename + '"', 'Cache-Control': 'no-store' } });
     }
     return json({ result: 'ok', name: r.customer_name || 'Client', paris: /paris|cdg|roissy|orly|bourget|versailles|disney|marne/i.test(String(r.departure) + ' ' + String(r.destination)), date: r.date, time: String(r.time || '').slice(0, 5) });
+  }
+
+  if (body?.action === 'driver_refuse') {
+    const auth = req.headers.get('authorization') || '';
+    if (!auth.startsWith('Bearer ')) return json({ error: 'Connexion admin requise' }, 401);
+    const a = await fetch(url + '/rest/v1/rpc/eps_is_admin', { method: 'POST', headers: { apikey: service, Authorization: auth, 'Content-Type': 'application/json' }, body: '{}' });
+    if (!a.ok || await a.json() !== true) return json({ error: 'Accès administrateur refusé' }, 403);
+    const id = String(body.chauffeur_id || ''); if (!/^[0-9a-f-]{36}$/i.test(id)) return json({ error: 'Chauffeur invalide' }, 400);
+    const [p] = await (await rest('eps_chauffeur_profiles?select=user_id,email,first_name,status&user_id=eq.' + id)).json();
+    if (!p || !p.email) return json({ error: 'Chauffeur introuvable' }, 404);
+    if (p.status === 'approved') return json({ error: 'Ce chauffeur est validé : suspends-le d’abord.' }, 409);
+    const up = await rest('eps_chauffeur_profiles?user_id=eq.' + id, { method: 'PATCH', body: JSON.stringify({ status: 'excluded', reviewed_at: new Date().toISOString() }) });
+    if (!up.ok) return json({ error: 'Mise à jour impossible' }, 500);
+    const hi = 'Bonjour' + (p.first_name ? ' ' + p.first_name : '') + ',';
+    const lines = ['Merci pour votre inscription chez Elite Prestige Services.', 'Malheureusement, votre véhicule ne correspond pas à nos standards, nous ne pouvons donc pas donner suite à votre candidature.', 'Bonne continuation,'];
+    const text = [hi, '', ...lines, 'Anthony – Elite Prestige Services'].join('\n');
+    const html = shell('Votre inscription chauffeur', [], esc(hi) + '<br><br>' + lines.map(esc).join('<br><br>') + '<br>Anthony – Elite Prestige Services');
+    const err = await mail([p.email], 'Votre inscription chauffeur – Elite Prestige Services', text, html, 'eps-driver-refuse-' + id);
+    return json(err ? { result: 'refusé', mail: 'échec', error: err } : { result: 'refusé', mail: 'envoyé' });
   }
 
   if (body?.action === 'notify') {

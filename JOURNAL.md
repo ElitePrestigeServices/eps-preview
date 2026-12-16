@@ -551,3 +551,8 @@
 - Enrichi chauffeur-prive-paris FR/EN (zone à trafic limité) ; travaux Croisette : raccordement du Palais à la thalassothermie entre le Palais et la rue des Serbes jusqu'en avril 2027, circulation sur la chaussée nord (cannes.com), ajouté sur Cannes FR/EN, Palais des Festivals et Nice – Cannes FR/EN.
 - Données structurées, audit « Aucun problème », contrôle production OK, Playwright 390/1280 px : 0 débordement, 0 erreur JS, 0 lien interne cassé.
 - Travaux Martinez/aéroport : pages déjà à jour, rien de nouveau.
+
+## 16/12/2026 (nuit) — Refus chauffeur « véhicule non conforme »
+- Admin, fiche chauffeur non validé : bouton « Refuser : véhicule non conforme (envoie le mail) ».
+- eps-dispatch v7 : action `driver_refuse` (admin) → statut excluded + mail de refus au chauffeur (vouvoiement).
+- Ishak Daas (Élite Driver) : zones Côte d'Azur ajoutées. Goran Spasoyevich : refusé (mail à envoyer).

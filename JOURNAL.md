@@ -556,3 +556,5 @@
 - Admin, fiche chauffeur non validé : bouton « Refuser : véhicule non conforme (envoie le mail) ».
 - eps-dispatch v7 : action `driver_refuse` (admin) → statut excluded + mail de refus au chauffeur (vouvoiement).
 - Ishak Daas (Élite Driver) : zones Côte d'Azur ajoutées. Goran Spasoyevich : refusé (mail à envoyer).
+- Bouton « Supprimer définitivement » (chauffeur refusé uniquement) : RPC eps_admin_delete_chauffeur (admin, statut excluded, bloqué si factures) + effacement des documents du stockage.
+- Compte test vikingpatriote@gmail.com supprimé (demande d'Anthony).

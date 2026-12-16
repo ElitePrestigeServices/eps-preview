@@ -1214,7 +1214,8 @@ function openDriver(uid) {
     h('div', { class: 'btns two' },
       h('button', { class: 'btn ok small', disabled: p.status === 'approved', onclick: () => reviewDriver(p, 'approve', 'Valider ' + name) }, 'Valider'),
       h('button', { class: 'btn danger small', onclick: () => reviewDriver(p, p.status === 'approved' ? 'suspend' : 'reject', (p.status === 'approved' ? 'Suspendre ' : 'Refuser ') + name) }, p.status === 'approved' ? 'Suspendre' : 'Refuser')),
-    p.status !== 'approved' ? h('div', { class: 'btns' }, h('button', { class: 'btn danger small', onclick: () => refuseVehicle(p, name) }, 'Refuser : véhicule non conforme (envoie le mail)')) : null));
+    p.status !== 'approved' ? h('div', { class: 'btns' }, h('button', { class: 'btn danger small', onclick: () => refuseVehicle(p, name) }, 'Refuser : véhicule non conforme (envoie le mail)')) : null,
+    p.status === 'excluded' ? h('div', { class: 'btns' }, h('button', { class: 'btn danger small', onclick: () => deleteDriver(p, name) }, 'Supprimer définitivement')) : null));
   const docs = h('div', { class: 'card' }, h('h3', {}, 'Documents'));
   if (!own.length) docs.append(h('p', { class: 'hint', style: 'margin:0' }, 'Aucune pièce reçue.'));
   for (const d of own) {
@@ -1254,6 +1255,21 @@ async function refuseVehicle(p, name) {
     if (!r.ok) return toast(j.error || 'Refus impossible.', true);
     toast(j.mail === 'envoyé' ? 'Refusé, mail envoyé.' : 'Refusé, mais le mail n\u2019est pas parti.', j.mail !== 'envoyé');
   } catch (_) { return toast('Connexion impossible, réessaie.', true); }
+  closeSheet(); await loadDrivers(); render();
+}
+/* 16/12/2026 : suppression définitive d'un chauffeur refusé (compte + documents), bloquée s'il a des factures */
+async function deleteDriver(p, name) {
+  if (!confirm('Supprimer définitivement ' + name + ' ? Son compte et ses documents seront effacés. C\u2019est irréversible.')) return;
+  try {
+    const { data: files } = await db.storage.from('eps-chauffeur-documents').list(p.user_id, { limit: 100 });
+    const paths = (files || []).map(f => p.user_id + '/' + f.name);
+    const docPaths = S.docs.filter(d => d.chauffeur_id === p.user_id).map(d => d.storage_path).filter(Boolean);
+    const all = [...new Set([...paths, ...docPaths])];
+    const r = await db.rpc('eps_admin_delete_chauffeur', { p_chauffeur: p.user_id });
+    if (r.error) return toast(r.error.message, true);
+    if (all.length) await db.storage.from('eps-chauffeur-documents').remove(all);
+    toast('Chauffeur supprimé.');
+  } catch (e) { return toast(e.message || 'Suppression impossible.', true); }
   closeSheet(); await loadDrivers(); render();
 }
 async function reviewDriver(p, action, label) {

@@ -559,3 +559,15 @@
 - Bouton « Supprimer définitivement » (chauffeur refusé uniquement) : RPC eps_admin_delete_chauffeur (admin, statut excluded, bloqué si factures) + effacement des documents du stockage.
 - Compte test vikingpatriote@gmail.com supprimé (demande d'Anthony).
 - Case « macaron Monaco » : colonne monaco_badge, case à l'inscription et dans « Mes informations » (RPC eps_chauffeur_set_monaco), affichage + bouton dans la fiche admin (RPC eps_admin_set_driver_monaco).
+
+## 2026-12-17 — Nuit (Claude)
+- Santé : déploiements OK (dernier run 16/12 22:53 UTC, succès). 0 réservation, 0 demande client, 0 bon de commande en 24 h. 0 candidature chauffeur en attente, 0 course « proposée », 0 échec d'e-mail partenaire. Advisors Supabase : mêmes familles d'alertes que les nuits précédentes, rien modifié.
+- Robot de prospection : run du 16/12 16:50 UTC « failed », 0 contact sélectionné, 0 tentative, 0 envoi, 0 échec (rien touché). Outbox : 103 envoyés, file vide, 0 échec, 0 bloqué.
+- Stats 24 h (hors UTC/Asie/gipkd/baidu) : 15 sessions (7 New York et 3 Los Angeles, robots probables ; 5 Paris), 15 pages vues ; 1 venue de chatgpt.com (devenir-chauffeur-partenaire), 1 de Yahoo (aviation-privee-cannes-mandelieu) ; 0 formulaire ouvert, 0 réservation, 0 clic WhatsApp.
+- Gmail : rien d'EPS. Compta : aucun nouveau justificatif en 48 h.
+- SEO priorité 3 (événement, fenêtre de 6 à 8 semaines ouverte : passée avant la priorité 2) — Fête du Citron à Menton en 6 langues (scripts/pages_2026_12_17.py, scripts/translate_fete_du_citron.py) : /chauffeur-fete-du-citron-menton/, /en/menton-lemon-festival-private-chauffeur/, /it/autista-privato-festa-del-limone-mentone/, /es/chofer-privado-fiesta-del-limon-menton/, /ru/chastnyj-shofer-festival-limonov-menton/, /zh/menton-lemon-festival-private-driver/. 9 sections, 6 FAQ : 13-28/02/2027, thème « Douce France », rues fermées, arrivée avant 11 h le dimanche / 18 h le jeudi, grandes valises interdites, gare à 200 m, sortie 59 (fete-du-citron.com, cotedazurfrance.fr) ; week-ends combinés avec le Carnaval de Nice (frequence-sud.fr). Aucun prix. Tribunes du dimanche annoncées complètes à la mi-décembre : à revérifier en janvier.
+- Carnaval de Nice : pas de nouvelle page (chauffeur-evenements-nice et les pages Nice répondent déjà). Enrichi FR + EN Nice : corsos illuminés 16, 20, 23/02 à 20 h 30, clôture 27/02, nouveau parcours des Batailles de Fleurs, promenoirs gratuits à réserver.
+- Liens entrants : hub destinations ; agendas FR/EN/IT/ES ; FR Menton, aéroport – Menton, événements Nice, Monaco ; EN Monaco, Cannes, Nice ; Cannes et Monaco IT/ES/RU/ZH. Sitemap 239 URL ; llms.txt FR + EN.
+- Données structurées, audit « Aucun problème », contrôle production OK, Playwright 390/1280 px : 0 débordement, 0 erreur JS, 0 lien interne cassé.
+- Travaux Croisette/Martinez/gare/aéroport : rien de nouveau, pages déjà à jour.
+- Prochaine nuit : priorité 2 (Villefranche-sur-Mer / Beaulieu, Cap d'Antibes, Juan-les-Pins, Saint-Paul-de-Vence…) ; MIPIM déjà en ligne, dates 2027 à revérifier en janvier.

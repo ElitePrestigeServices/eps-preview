@@ -341,10 +341,11 @@ const extOf = f => f.type === 'application/pdf' ? 'pdf' : f.type === 'image/png'
 const fileOk = f => f && ALLOWED.includes(f.type) && f.size > 0 && f.size <= 10485760;
 
 /* ================= Données ================= */
-const DOCS = [ /* 07/12/2026 (Anthony) : obligatoires = carte VTC recto, 1 photo du véhicule, carte grise, une assurance (transport de personnes OU RC Pro) ; le reste est facultatif */
+const DOCS = [ /* 18/12/2026 : + attestation de vigilance Urssaf (facultative à l'inscription, valable 6 mois, exigée par EPS avant de régler les factures d'un chauffeur) */
+  /* 07/12/2026 (Anthony) : obligatoires = carte VTC recto, 1 photo du véhicule, carte grise, une assurance (transport de personnes OU RC Pro) ; le reste est facultatif */
   ['carte_vtc', 'Carte professionnelle VTC — recto', true, true], ['photo_vehicule_1', 'Photo du véhicule', false, true], ['photo_vehicule_2', 'Deuxième photo du véhicule', false, false],
   ['assurance_auto', 'Assurance véhicule transport de personnes', true, 'assur'], ['rc_pro', 'RC Pro exploitation', true, 'assur'],
-  ['identite_siret', 'Kbis ou avis de situation SIRET', false, false], ['carte_vtc_verso', 'Carte professionnelle VTC — verso', true, false], ['registre_vtc', 'Inscription au registre des VTC (EVTC)', true, false],
+  ['identite_siret', 'Kbis ou avis de situation SIRET', false, false], ['urssaf_vigilance', 'Attestation de vigilance Urssaf', true, false], ['carte_vtc_verso', 'Carte professionnelle VTC — verso', true, false], ['registre_vtc', 'Inscription au registre des VTC (EVTC)', true, false],
   ['permis_recto', 'Permis de conduire — recto', false, false], ['permis_verso', 'Permis de conduire — verso', false, false],
   ['identite_recto', 'Carte d’identité ou passeport — recto', false, false], ['identite_verso', 'Carte d’identité — verso', false, false],
   ['carte_grise', 'Carte grise du véhicule', false, true]];
@@ -600,18 +601,21 @@ function renderDossier(v) {
 function openDoc(kind) {
   const [, label, needsExpiry] = DOCS.find(([k]) => k === kind), st = docState(kind);
   const file = h('input', { type: 'file', accept: '.pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png', required: true });
-  const exp = h('input', { type: 'date', min: parisToday(), required: needsExpiry });
+  const isUrssaf = kind === 'urssaf_vigilance';
+  const exp = h('input', isUrssaf ? { type: 'date', max: parisToday(), required: true } : { type: 'date', min: parisToday(), required: needsExpiry });
   const btn = h('button', { class: 'btn primary', type: 'submit' }, st.d ? 'Remplacer ce document' : 'Envoyer ce document');
   const f = h('form', { onsubmit: async e => {
     e.preventDefault(); const fl = file.files[0];
     if (!fileOk(fl)) return toast('PDF, JPG ou PNG uniquement, 10 Mo maximum.', true);
-    if (needsExpiry && !exp.value) return toast('Indiquez la date d’expiration.', true);
+    if (needsExpiry && !exp.value) return toast(isUrssaf ? 'Indiquez la date de l’attestation.' : 'Indiquez la date d’expiration.', true);
+    let expires = exp.value || null;
+    if (isUrssaf) { const dt = new Date(exp.value + 'T12:00:00'); dt.setMonth(dt.getMonth() + 6); expires = dt.toISOString().slice(0, 10); if (expires < parisToday()) return toast('Cette attestation a plus de 6 mois : téléchargez-en une nouvelle sur votre espace Urssaf.', true); }
     btn.disabled = true; btn.textContent = 'Envoi sécurisé…';
     try {
       const path = S.user.id + '/' + crypto.randomUUID() + '.' + extOf(fl);
       const up = await db.storage.from('eps-chauffeur-documents').upload(path, fl, { contentType: fl.type, upsert: false });
       if (up.error) throw up.error;
-      const r = await db.from('eps_chauffeur_documents').insert({ chauffeur_id: S.user.id, document_type: kind, storage_path: path, filename: fl.name, mime_type: fl.type, expires_on: exp.value || null });
+      const r = await db.from('eps_chauffeur_documents').insert({ chauffeur_id: S.user.id, document_type: kind, storage_path: path, filename: fl.name, mime_type: fl.type, expires_on: expires });
       if (r.error) throw r.error;
       toast('Document reçu : EPS va le vérifier.'); closeSheet(); await loadAll(); render();
     } catch (err) { toast(err.message || 'Envoi impossible', true); btn.disabled = false; btn.textContent = 'Envoyer ce document'; }
@@ -624,7 +628,8 @@ function openDoc(kind) {
       const r = await db.storage.from('eps-chauffeur-documents').createSignedUrl(st.d.storage_path, 60);
       if (r.error) toast(r.error.message, true); else window.open(r.data.signedUrl, '_blank', 'noopener');
     } }, 'Voir ma pièce'))));
-  f.append(fld('Fichier', file), needsExpiry ? fld('Date d’expiration', exp) : null, btn,
+  f.append(isUrssaf ? h('p', { class: 'hint', style: 'margin-top:0' }, 'Elle se télécharge gratuitement sur votre espace Urssaf (rubrique « Attestations »). Elle est valable 6 mois : nous vous la redemanderons à son expiration.') : null,
+    fld('Fichier', file), needsExpiry ? fld(isUrssaf ? 'Date de l’attestation' : 'Date d’expiration', exp) : null, btn,
     st.d ? h('p', { class: 'hint' }, 'Un document remplacé doit être revalidé par EPS.') : null);
   body.append(h('div', { class: 'card' }, f));
   openSheet(label, body);

@@ -584,3 +584,8 @@
 - Données structurées, audit « Aucun problème », contrôle production OK, Playwright 390/1280 px : 0 débordement, 0 erreur JS, 0 lien interne cassé.
 - Travaux Croisette/Martinez/gare/aéroport : rien de nouveau de source fiable.
 - Prochaine nuit : priorité 2 (Cap d'Antibes / Juan-les-Pins, Saint-Paul-de-Vence / Vence…).
+
+## 18/12/2026 — Claude : attestation de vigilance Urssaf des chauffeurs
+- Espace chauffeur : nouveau document facultatif « Attestation de vigilance Urssaf » ; le chauffeur indique la date de l'attestation, l'expiration est calculée à +6 mois (refusée si déjà expirée).
+- Admin, fiche chauffeur : encadré « Attestation Urssaf » (À jour jusqu'au… / Manquante / Expirée), à obtenir avant de régler ses factures (obligation de vigilance dès 5 000 € HT/an, puis tous les 6 mois).
+- Base : type de document `urssaf_vigilance` ajouté, date d'expiration obligatoire (migration 20261218150000).

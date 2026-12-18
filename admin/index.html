@@ -1165,7 +1165,7 @@ function openCampaign(camp) {
 }
 
 /* ================= Chauffeurs (documents + dispatch) ================= */
-const DOC_TYPES = { photo_vehicule_1: 'Photo du véhicule', photo_vehicule_2: 'Photo du véhicule (2)', carte_vtc: 'Carte VTC (recto)', carte_vtc_verso: 'Carte VTC (verso)', permis_recto: 'Permis (recto)', permis_verso: 'Permis (verso)', identite_recto: 'Identité (recto)', identite_verso: 'Identité (verso)', registre_vtc: 'Registre VTC (EVTC)', identite_siret: 'Kbis / SIRET', rc_pro: 'RC Pro', assurance_auto: 'Assurance véhicule', carte_grise: 'Carte grise' };
+const DOC_TYPES = { photo_vehicule_1: 'Photo du véhicule', photo_vehicule_2: 'Photo du véhicule (2)', carte_vtc: 'Carte VTC (recto)', carte_vtc_verso: 'Carte VTC (verso)', permis_recto: 'Permis (recto)', permis_verso: 'Permis (verso)', identite_recto: 'Identité (recto)', identite_verso: 'Identité (verso)', registre_vtc: 'Registre VTC (EVTC)', identite_siret: 'Kbis / SIRET', rc_pro: 'RC Pro', assurance_auto: 'Assurance véhicule', carte_grise: 'Carte grise', urssaf_vigilance: 'Attestation Urssaf' };
 const DRIVER_STATE = { approved: ['Validé', 'ok'], pending: ['À valider', 'wait'], suspended: ['Suspendu', 'alert'], rejected: ['Refusé', ''] };
 function renderDrivers(v) {
   if (!S.drivers) { v.append(h('p', { class: 'hint' }, 'Chargement…')); return; }
@@ -1217,6 +1217,12 @@ function openDriver(uid) {
       h('button', { class: 'btn danger small', onclick: () => reviewDriver(p, p.status === 'approved' ? 'suspend' : 'reject', (p.status === 'approved' ? 'Suspendre ' : 'Refuser ') + name) }, p.status === 'approved' ? 'Suspendre' : 'Refuser')),
     p.status !== 'approved' ? h('div', { class: 'btns' }, h('button', { class: 'btn danger small', onclick: () => refuseVehicle(p, name) }, 'Refuser : véhicule non conforme (envoie le mail)')) : null,
     p.status === 'excluded' ? h('div', { class: 'btns' }, h('button', { class: 'btn danger small', onclick: () => deleteDriver(p, name) }, 'Supprimer définitivement')) : null));
+  /* 18/12/2026 : attestation de vigilance Urssaf (obligatoire pour EPS dès 5 000 € HT/an avec un chauffeur, à redemander tous les 6 mois) */
+  const urs = own.filter(d => d.document_type === 'urssaf_vigilance' && d.status === 'approved').sort((a, b) => (b.expires_on || '').localeCompare(a.expires_on || ''))[0];
+  const ursOk = urs && urs.expires_on && urs.expires_on >= parisToday();
+  body.append(h('div', { class: 'card' }, h('div', { style: 'display:flex;justify-content:space-between;gap:10px;align-items:center' }, h('b', {}, 'Attestation Urssaf'),
+      h('span', { class: 'badge ' + (ursOk ? 'ok' : 'alert') }, ursOk ? 'À jour jusqu’au ' + new Date(urs.expires_on + 'T12:00:00').toLocaleDateString('fr-FR') : urs ? 'Expirée' : 'Manquante')),
+    ursOk ? null : h('p', { class: 'hint', style: 'margin:8px 0 0' }, 'À obtenir avant de régler ses factures (obligatoire dès 5 000 € HT par an avec ce chauffeur, puis tous les 6 mois). Le chauffeur l’ajoute depuis son espace, rubrique Documents.')));
   const docs = h('div', { class: 'card' }, h('h3', {}, 'Documents'));
   if (!own.length) docs.append(h('p', { class: 'hint', style: 'margin:0' }, 'Aucune pièce reçue.'));
   for (const d of own) {

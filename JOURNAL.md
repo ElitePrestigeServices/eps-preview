@@ -571,3 +571,16 @@
 - Données structurées, audit « Aucun problème », contrôle production OK, Playwright 390/1280 px : 0 débordement, 0 erreur JS, 0 lien interne cassé.
 - Travaux Croisette/Martinez/gare/aéroport : rien de nouveau, pages déjà à jour.
 - Prochaine nuit : priorité 2 (Villefranche-sur-Mer / Beaulieu, Cap d'Antibes, Juan-les-Pins, Saint-Paul-de-Vence…) ; MIPIM déjà en ligne, dates 2027 à revérifier en janvier.
+
+## 2026-12-18 — Nuit (Claude)
+- Santé : déploiements OK (dernier run 17/12 01:32 UTC, succès). 0 réservation, 0 demande client, 0 bon de commande en 24 h. 0 candidature chauffeur en attente, 0 course « proposée », 0 échec d'e-mail partenaire. Advisors Supabase : mêmes familles d'alertes que les nuits précédentes (SECURITY DEFINER, mots de passe compromis, RLS sans policy, index), rien modifié.
+- Robot de prospection : run du 17/12 16:50 UTC « failed », 0 contact sélectionné, 0 tentative, 0 envoi, 0 échec (rien touché). Outbox : 103 envoyés, 0 échec, 0 bloqué.
+- Stats 24 h (hors UTC/Asie/gipkd/baidu) : 18 sessions (7 New York et 6 Los Angeles, robots probables ; 5 Paris), 18 pages vues ; 1 arrivée depuis l'appli Gmail sur l'accueil suivie d'1 clic WhatsApp (17/12 à 16 h 09, heure de Paris) ; 0 formulaire ouvert, 0 réservation.
+- Gmail : rien d'EPS (Google, Windsor, DMARC Abracadeal).
+- Compta : relevé Sixt Ride du 13/12/2026 (facture commission 300299195, net versé 476,35 €) saisi : ventes 40077751 (109,27 €), 40080758 (126,49 €), frais d'annulation 40079179 (115,01 €) et 40058212 du 30/11 (115,01 €), TVA 10 % comme sur les factures Sixt ; commission 37,88 € (autoliquidation, TVA 0 sur la ligne, 20 % = 7,58 € à déclarer) ; crédit Sixt 48,45 €. Corrections d'octobre (19007611, 19061995, 19050235, 19098611 : annulation + refacturation au même montant) neutres, rien saisi.
+- SEO priorité 2 — Villefranche-sur-Mer et Beaulieu-sur-Mer en 6 langues (scripts/pages_2026_12_18.py, scripts/translate_villefranche_beaulieu.py) : /chauffeur-prive-villefranche-sur-mer-beaulieu/, /en/villefranche-beaulieu-private-chauffeur/, /it/autista-privato-villefranche-beaulieu/, /es/chofer-privado-villefranche-beaulieu/, /ru/chastnyj-shofer-vilfransh-bolyo/, /zh/villefranche-beaulieu-private-driver/. 9 sections, 6 FAQ (5 en IT/ES/RU/ZH) : vieille ville, rue Obscure, chapelle Cocteau, parkings (explorenicecotedazur.com) ; Villa Kérylos horaires et fermetures, billet couplé Ephrussi ; trains Nice–Vintimille coupés 22 h-6 h du dimanche au jeudi jusqu'au 10/12/2027 (ter.sncf.com) ; Combat naval fleuri lundi 15/02/2027 (cotedazurfrance.fr). Aucun prix.
+- Liens entrants : hub destinations ; related FR (croisière Villefranche, Èze, Monaco) et EN (Monaco, Nice–Èze) ; Cannes et Monaco IT/ES/RU/ZH. Sitemap 245 URL ; llms.txt FR + EN.
+- Enrichi chauffeur-prive-saint-jean-cap-ferrat : coupure des trains le soir jusqu'au 10/12/2027 + lien vers la nouvelle page.
+- Données structurées, audit « Aucun problème », contrôle production OK, Playwright 390/1280 px : 0 débordement, 0 erreur JS, 0 lien interne cassé.
+- Travaux Croisette/Martinez/gare/aéroport : rien de nouveau de source fiable.
+- Prochaine nuit : priorité 2 (Cap d'Antibes / Juan-les-Pins, Saint-Paul-de-Vence / Vence…).

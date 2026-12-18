@@ -350,12 +350,14 @@ const DOCS = [ /* 18/12/2026 : + attestation de vigilance Urssaf (obligatoire, v
   ['identite_recto', 'Carte d’identité ou passeport — recto', false, false], ['identite_verso', 'Carte d’identité — verso', false, false],
   ['carte_grise', 'Carte grise du véhicule', false, true]];
 const REQ = DOCS.filter(d => d[3] === true);
-const isOk = k => docState(k).key === 'ok';
-/* 18/12/2026 (Anthony) : attestation Urssaf obligatoire pour les chauffeurs inscrits à partir du 18/12/2026 ; les chauffeurs déjà inscrits en sont dispensés */
+/* 18/12/2026 (Anthony) : « tout ce qui est obligatoire, quitte à avoir des chauffeurs en moins » : pour les chauffeurs inscrits à partir du 18/12/2026, 12 pièces obligatoires
+   (carte VTC recto/verso, registre EVTC, Kbis/SIRET, attestation Urssaf, les 2 assurances, carte grise, photo du véhicule, permis recto/verso, pièce d'identité).
+   Les chauffeurs inscrits avant gardent l'ancienne règle (carte VTC, photo, carte grise, une assurance). */
 const URSSAF_DEPUIS = '2026-12-18';
+const NEW_REQ = ['carte_vtc', 'carte_vtc_verso', 'registre_vtc', 'identite_siret', 'urssaf_vigilance', 'assurance_auto', 'rc_pro', 'carte_grise', 'photo_vehicule_1', 'permis_recto', 'permis_verso', 'identite_recto'];
 const ursExempt = () => !!(S.profile && S.profile.created_at && S.profile.created_at.slice(0, 10) < URSSAF_DEPUIS);
-const reqDocs = () => REQ.filter(d => !(d[0] === 'urssaf_vigilance' && ursExempt()));
-const ndocs = () => ursExempt() ? 4 : 5; /* carte VTC + photo du véhicule + carte grise + une assurance (+ attestation Urssaf) */
+const reqDocs = () => ursExempt() ? REQ.filter(d => d[0] !== 'urssaf_vigilance') : DOCS.filter(d => NEW_REQ.includes(d[0]));
+const ndocs = () => ursExempt() ? 4 : NEW_REQ.length;
 const STATUS = { pending: 'Dossier en cours de vérification', approved: 'Compte validé', suspended: 'Compte suspendu', excluded: 'Compte fermé' };
 const S = { user: null, profile: null, docs: [], board: [], orders: [], bank: null, invoices: [] };
 function docState(kind) {
@@ -366,9 +368,9 @@ function docState(kind) {
   if (d.status === 'approved') return { key: 'ok', label: 'Validé' + (d.expires_on ? ' · jusqu’au ' + new Date(d.expires_on + 'T12:00').toLocaleDateString('fr-FR') : ''), cls: 'ok', d };
   return { key: 'wait', label: 'En vérification', cls: 'wait', d };
 }
-const docsCurrent = () => reqDocs().every(([k]) => isOk(k)) && (isOk('assurance_auto') || isOk('rc_pro'));
-const reqOkCount = () => reqDocs().filter(([k]) => isOk(k)).length + ((isOk('assurance_auto') || isOk('rc_pro')) ? 1 : 0);
-const docLabel = d => d[3] === true && !(d[0] === 'urssaf_vigilance' && ursExempt()) ? 'Obligatoire' : d[3] === 'assur' ? 'Obligatoire (l’une des deux assurances)' : 'Facultatif';
+const docsCurrent = () => reqDocs().every(([k]) => isOk(k)) && (!ursExempt() || isOk('assurance_auto') || isOk('rc_pro'));
+const reqOkCount = () => reqDocs().filter(([k]) => isOk(k)).length + (ursExempt() && (isOk('assurance_auto') || isOk('rc_pro')) ? 1 : 0);
+const docLabel = d => !ursExempt() ? (NEW_REQ.includes(d[0]) ? 'Obligatoire' : 'Facultatif') : d[3] === true && d[0] !== 'urssaf_vigilance' ? 'Obligatoire' : d[3] === 'assur' ? 'Obligatoire (l’une des deux assurances)' : 'Facultatif';
 async function loadAll() {
   const { data: { user } } = await db.auth.getUser(); S.user = user;
   if (!user) return;
@@ -451,7 +453,7 @@ function renderApply(v) {
   v.append(h('div', { class: 'grid-desk' }, h('div', {}, h('div', { class: 'card' }, f)),
     h('div', {}, h('div', { class: 'card' }, h('h3', {}, 'Comment ça marche'),
       h('p', { class: 'hint', style: 'margin:0 0 10px' }, 'Vous envoyez votre candidature, puis les pièces obligatoires ci-dessous. EPS les vérifie. Une fois votre compte validé, vous recevez les courses de votre catégorie : le premier qui accepte obtient la mission.')),
-      h('div', { class: 'card' }, h('h3', {}, 'Pièces obligatoires'), h('ul', { style: 'margin:0;padding-left:18px;color:var(--ink-2);font-size:15px;line-height:1.8' }, h('li', {}, 'Carte professionnelle VTC (recto)'), h('li', {}, '1 ou 2 photos de votre véhicule'), h('li', {}, 'Carte grise du véhicule'), h('li', {}, 'Assurance transport de personnes ou RC Pro exploitation'), h('li', {}, 'Attestation de vigilance Urssaf de moins de 6 mois')),
+      h('div', { class: 'card' }, h('h3', {}, 'Pièces obligatoires'), h('ul', { style: 'margin:0;padding-left:18px;color:var(--ink-2);font-size:15px;line-height:1.8' }, h('li', {}, 'Carte professionnelle VTC (recto et verso)'), h('li', {}, 'Inscription au registre des VTC (EVTC)'), h('li', {}, 'Kbis ou avis de situation SIRET'), h('li', {}, 'Attestation de vigilance Urssaf de moins de 6 mois'), h('li', {}, 'Assurance transport de personnes et RC Pro exploitation'), h('li', {}, 'Carte grise et photo du véhicule'), h('li', {}, 'Permis de conduire (recto et verso)'), h('li', {}, 'Carte d’identité ou passeport')),
         h('p', { class: 'hint' }, 'EPS peut vous demander d’autres pièces si besoin.'),
         h('p', { class: 'hint' }, 'PDF, JPG ou PNG, 10 Mo maximum par pièce.')))));
 }
@@ -460,7 +462,7 @@ function renderApply(v) {
 function renderCourses(v) {
   const left = h('div'), right = h('div');
   if (!docsCurrent()) left.append(h('div', { class: 'card' }, h('h3', {}, 'Dossier à mettre à jour'),
-    h('p', { class: 'hint', style: 'margin:0' }, 'Les courses s’affichent seulement quand vos pièces obligatoires (carte VTC, photo du véhicule, carte grise, assurance, attestation Urssaf) sont validées et à jour.'),
+    h('p', { class: 'hint', style: 'margin:0' }, 'Les courses s’affichent seulement quand toutes vos pièces obligatoires sont validées et à jour.'),
     h('div', { class: 'btns' }, h('button', { class: 'btn quiet', onclick: () => go('dossier') }, 'Voir mon dossier'))));
   const avail = S.board.filter(r => r.offer_status === 'disponible'), mine = S.board.filter(r => r.offer_status === 'acceptée');
   left.append(h('h2', { style: 'margin-top:4px' }, 'Courses proposées'));
@@ -589,7 +591,7 @@ function renderDossier(v) {
   const l = h('div', { class: 'list' });
   for (const d of DOCS) {
     const [kind, label] = d; const st = docState(kind);
-    if (d[3] === false && st.key === 'missing') continue; /* 15/12/2026 : pièces facultatives masquées tant qu'elles ne sont pas envoyées */
+    if (docLabel(d) === 'Facultatif' && st.key === 'missing') continue; /* 15/12/2026 : pièces facultatives masquées tant qu'elles ne sont pas envoyées */
     l.append(h('button', { class: 'row', onclick: () => openDoc(kind) }, h('span', { class: 'dot ' + st.cls }),
       h('span', { class: 'main' }, h('div', { class: 't' }, label), h('div', { class: 's' }, docLabel(d) + ' · ' + st.label + (st.key === 'rejected' && st.d?.admin_note ? ' · ' + st.d.admin_note : ''))), chev()));
   }

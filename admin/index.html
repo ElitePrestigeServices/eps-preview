@@ -1224,6 +1224,15 @@ function openDriver(uid) {
   body.append(h('div', { class: 'card' }, h('div', { style: 'display:flex;justify-content:space-between;gap:10px;align-items:center' }, h('b', {}, 'Attestation Urssaf'),
       h('span', { class: 'badge ' + (ursOk ? 'ok' : ursExempt ? '' : 'alert') }, ursOk ? 'À jour jusqu’au ' + new Date(urs.expires_on + 'T12:00:00').toLocaleDateString('fr-FR') : ursExempt ? 'Dispensé (inscrit avant le 18/12/2026)' : urs ? 'Expirée' : 'Manquante')),
     ursOk || ursExempt ? null : h('p', { class: 'hint', style: 'margin:8px 0 0' }, 'Pièce obligatoire : sans elle (ou si elle a plus de 6 mois), le chauffeur ne reçoit plus les courses. Il l’ajoute depuis son espace, rubrique Documents.')));
+  /* 18/12/2026 : chauffeurs inscrits à partir du 18/12/2026 : 12 pièces obligatoires (ancienne règle à 4 pièces pour les inscrits avant) */
+  if (!(p.created_at && p.created_at.slice(0, 10) < '2026-12-18')) {
+    const REQ_NEW = ['carte_vtc', 'carte_vtc_verso', 'registre_vtc', 'identite_siret', 'urssaf_vigilance', 'assurance_auto', 'rc_pro', 'carte_grise', 'photo_vehicule_1', 'permis_recto', 'permis_verso', 'identite_recto'];
+    const okType = t => { const d = own.filter(x => x.document_type === t)[0]; return d && d.status === 'approved' && (!d.expires_on || d.expires_on >= parisToday()); };
+    const miss = REQ_NEW.filter(t => !okType(t));
+    body.append(h('div', { class: 'card' }, h('div', { style: 'display:flex;justify-content:space-between;gap:10px;align-items:center' }, h('b', {}, 'Pièces obligatoires'),
+      h('span', { class: 'badge ' + (miss.length ? 'alert' : 'ok') }, (REQ_NEW.length - miss.length) + ' / ' + REQ_NEW.length + ' validées')),
+      miss.length ? h('p', { class: 'hint', style: 'margin:8px 0 0' }, 'Manquantes ou à valider : ' + miss.map(t => DOC_TYPES[t]).join(', ') + '.') : null));
+  }
   const docs = h('div', { class: 'card' }, h('h3', {}, 'Documents'));
   if (!own.length) docs.append(h('p', { class: 'hint', style: 'margin:0' }, 'Aucune pièce reçue.'));
   for (const d of own) {

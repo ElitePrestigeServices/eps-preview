@@ -351,7 +351,11 @@ const DOCS = [ /* 18/12/2026 : + attestation de vigilance Urssaf (obligatoire, v
   ['carte_grise', 'Carte grise du véhicule', false, true]];
 const REQ = DOCS.filter(d => d[3] === true);
 const isOk = k => docState(k).key === 'ok';
-const NDOCS = 5; /* carte VTC + photo du véhicule + carte grise + une assurance + attestation Urssaf */
+/* 18/12/2026 (Anthony) : attestation Urssaf obligatoire pour les chauffeurs inscrits à partir du 18/12/2026 ; les chauffeurs déjà inscrits en sont dispensés */
+const URSSAF_DEPUIS = '2026-12-18';
+const ursExempt = () => !!(S.profile && S.profile.created_at && S.profile.created_at.slice(0, 10) < URSSAF_DEPUIS);
+const reqDocs = () => REQ.filter(d => !(d[0] === 'urssaf_vigilance' && ursExempt()));
+const ndocs = () => ursExempt() ? 4 : 5; /* carte VTC + photo du véhicule + carte grise + une assurance (+ attestation Urssaf) */
 const STATUS = { pending: 'Dossier en cours de vérification', approved: 'Compte validé', suspended: 'Compte suspendu', excluded: 'Compte fermé' };
 const S = { user: null, profile: null, docs: [], board: [], orders: [], bank: null, invoices: [] };
 function docState(kind) {
@@ -362,13 +366,13 @@ function docState(kind) {
   if (d.status === 'approved') return { key: 'ok', label: 'Validé' + (d.expires_on ? ' · jusqu’au ' + new Date(d.expires_on + 'T12:00').toLocaleDateString('fr-FR') : ''), cls: 'ok', d };
   return { key: 'wait', label: 'En vérification', cls: 'wait', d };
 }
-const docsCurrent = () => REQ.every(([k]) => isOk(k)) && (isOk('assurance_auto') || isOk('rc_pro'));
-const reqOkCount = () => REQ.filter(([k]) => isOk(k)).length + ((isOk('assurance_auto') || isOk('rc_pro')) ? 1 : 0);
-const docLabel = d => d[3] === true ? 'Obligatoire' : d[3] === 'assur' ? 'Obligatoire (l’une des deux assurances)' : 'Facultatif';
+const docsCurrent = () => reqDocs().every(([k]) => isOk(k)) && (isOk('assurance_auto') || isOk('rc_pro'));
+const reqOkCount = () => reqDocs().filter(([k]) => isOk(k)).length + ((isOk('assurance_auto') || isOk('rc_pro')) ? 1 : 0);
+const docLabel = d => d[3] === true && !(d[0] === 'urssaf_vigilance' && ursExempt()) ? 'Obligatoire' : d[3] === 'assur' ? 'Obligatoire (l’une des deux assurances)' : 'Facultatif';
 async function loadAll() {
   const { data: { user } } = await db.auth.getUser(); S.user = user;
   if (!user) return;
-  const p = await db.from('eps_chauffeur_profiles').select('user_id,email,first_name,last_name,phone,company,siret,vehicle,status,monaco_badge').eq('user_id', user.id).maybeSingle();
+  const p = await db.from('eps_chauffeur_profiles').select('user_id,email,first_name,last_name,phone,company,siret,vehicle,status,monaco_badge,created_at').eq('user_id', user.id).maybeSingle();
   S.profile = p.error ? null : p.data;
   if (!S.profile) { const ad = await db.rpc('eps_is_admin'); S.isAdmin = ad.data === true; }
   if (!S.profile) return;
@@ -393,7 +397,7 @@ const NAV = [['courses', 'Courses'], ['dossier', 'Mon dossier'], ['paiements', '
 const titles = Object.fromEntries(NAV);
 let tab = 'courses';
 function navItems() { return S.profile?.status === 'approved' ? NAV : NAV.filter(([k]) => k === 'dossier'); }
-function counts() { return { courses: S.board.filter(r => r.offer_status === 'disponible').length, dossier: S.profile ? NDOCS - reqOkCount() : 0 }; }
+function counts() { return { courses: S.board.filter(r => r.offer_status === 'disponible').length, dossier: S.profile ? ndocs() - reqOkCount() : 0 }; }
 function drawNav() {
   const c = counts(), items = navItems();
   const pip = n => n ? h('span', { class: 'pip' }, n) : null;
@@ -580,7 +584,7 @@ function renderDossier(v) {
   left.append(h('div', { class: 'card' },
     h('div', { class: 'badges' }, h('span', { class: 'badge ' + (p.status === 'approved' ? 'ok' : p.status === 'pending' ? 'wait' : 'alert') }, STATUS[p.status] || p.status), h('span', { class: 'badge' }, p.vehicle)),
     h('p', { class: 'hint', style: 'margin:0' }, p.status === 'approved' ? (docsCurrent() ? 'Tout est en ordre : vous recevez les courses de votre catégorie.' : 'Un justificatif est à renouveler : tant qu’il ne l’est pas, vous ne voyez plus les courses.')
-      : p.status === 'pending' ? reqOkCount() + ' pièce(s) obligatoire(s) validée(s) sur ' + NDOCS + '. EPS valide votre compte quand elles sont validées.' : 'Contactez EPS pour en savoir plus.')));
+      : p.status === 'pending' ? reqOkCount() + ' pièce(s) obligatoire(s) validée(s) sur ' + ndocs() + '. EPS valide votre compte quand elles sont validées.' : 'Contactez EPS pour en savoir plus.')));
   left.append(h('h2', {}, 'Mes justificatifs'));
   const l = h('div', { class: 'list' });
   for (const d of DOCS) {

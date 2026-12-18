@@ -1220,9 +1220,10 @@ function openDriver(uid) {
   /* 18/12/2026 : attestation de vigilance Urssaf (obligatoire pour EPS dès 5 000 € HT/an avec un chauffeur, à redemander tous les 6 mois) */
   const urs = own.filter(d => d.document_type === 'urssaf_vigilance' && d.status === 'approved').sort((a, b) => (b.expires_on || '').localeCompare(a.expires_on || ''))[0];
   const ursOk = urs && urs.expires_on && urs.expires_on >= parisToday();
+  const ursExempt = p.created_at && p.created_at.slice(0, 10) < '2026-12-18' && !ursOk; /* chauffeurs inscrits avant le 18/12/2026 : dispensés (décision d'Anthony) */
   body.append(h('div', { class: 'card' }, h('div', { style: 'display:flex;justify-content:space-between;gap:10px;align-items:center' }, h('b', {}, 'Attestation Urssaf'),
-      h('span', { class: 'badge ' + (ursOk ? 'ok' : 'alert') }, ursOk ? 'À jour jusqu’au ' + new Date(urs.expires_on + 'T12:00:00').toLocaleDateString('fr-FR') : urs ? 'Expirée' : 'Manquante')),
-    ursOk ? null : h('p', { class: 'hint', style: 'margin:8px 0 0' }, 'Pièce obligatoire : sans elle (ou si elle a plus de 6 mois), le chauffeur ne reçoit plus les courses. Il l’ajoute depuis son espace, rubrique Documents.')));
+      h('span', { class: 'badge ' + (ursOk ? 'ok' : ursExempt ? '' : 'alert') }, ursOk ? 'À jour jusqu’au ' + new Date(urs.expires_on + 'T12:00:00').toLocaleDateString('fr-FR') : ursExempt ? 'Dispensé (inscrit avant le 18/12/2026)' : urs ? 'Expirée' : 'Manquante')),
+    ursOk || ursExempt ? null : h('p', { class: 'hint', style: 'margin:8px 0 0' }, 'Pièce obligatoire : sans elle (ou si elle a plus de 6 mois), le chauffeur ne reçoit plus les courses. Il l’ajoute depuis son espace, rubrique Documents.')));
   const docs = h('div', { class: 'card' }, h('h3', {}, 'Documents'));
   if (!own.length) docs.append(h('p', { class: 'hint', style: 'margin:0' }, 'Aucune pièce reçue.'));
   for (const d of own) {

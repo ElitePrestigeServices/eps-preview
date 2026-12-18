@@ -341,17 +341,17 @@ const extOf = f => f.type === 'application/pdf' ? 'pdf' : f.type === 'image/png'
 const fileOk = f => f && ALLOWED.includes(f.type) && f.size > 0 && f.size <= 10485760;
 
 /* ================= Données ================= */
-const DOCS = [ /* 18/12/2026 : + attestation de vigilance Urssaf (facultative à l'inscription, valable 6 mois, exigée par EPS avant de régler les factures d'un chauffeur) */
+const DOCS = [ /* 18/12/2026 : + attestation de vigilance Urssaf (obligatoire, valable 6 mois) */
   /* 07/12/2026 (Anthony) : obligatoires = carte VTC recto, 1 photo du véhicule, carte grise, une assurance (transport de personnes OU RC Pro) ; le reste est facultatif */
   ['carte_vtc', 'Carte professionnelle VTC — recto', true, true], ['photo_vehicule_1', 'Photo du véhicule', false, true], ['photo_vehicule_2', 'Deuxième photo du véhicule', false, false],
   ['assurance_auto', 'Assurance véhicule transport de personnes', true, 'assur'], ['rc_pro', 'RC Pro exploitation', true, 'assur'],
-  ['identite_siret', 'Kbis ou avis de situation SIRET', false, false], ['urssaf_vigilance', 'Attestation de vigilance Urssaf', true, false], ['carte_vtc_verso', 'Carte professionnelle VTC — verso', true, false], ['registre_vtc', 'Inscription au registre des VTC (EVTC)', true, false],
+  ['identite_siret', 'Kbis ou avis de situation SIRET', false, false], ['urssaf_vigilance', 'Attestation de vigilance Urssaf', true, true], ['carte_vtc_verso', 'Carte professionnelle VTC — verso', true, false], ['registre_vtc', 'Inscription au registre des VTC (EVTC)', true, false],
   ['permis_recto', 'Permis de conduire — recto', false, false], ['permis_verso', 'Permis de conduire — verso', false, false],
   ['identite_recto', 'Carte d’identité ou passeport — recto', false, false], ['identite_verso', 'Carte d’identité — verso', false, false],
   ['carte_grise', 'Carte grise du véhicule', false, true]];
 const REQ = DOCS.filter(d => d[3] === true);
 const isOk = k => docState(k).key === 'ok';
-const NDOCS = 4; /* carte VTC + photo du véhicule + carte grise + une assurance */
+const NDOCS = 5; /* carte VTC + photo du véhicule + carte grise + une assurance + attestation Urssaf */
 const STATUS = { pending: 'Dossier en cours de vérification', approved: 'Compte validé', suspended: 'Compte suspendu', excluded: 'Compte fermé' };
 const S = { user: null, profile: null, docs: [], board: [], orders: [], bank: null, invoices: [] };
 function docState(kind) {
@@ -447,7 +447,7 @@ function renderApply(v) {
   v.append(h('div', { class: 'grid-desk' }, h('div', {}, h('div', { class: 'card' }, f)),
     h('div', {}, h('div', { class: 'card' }, h('h3', {}, 'Comment ça marche'),
       h('p', { class: 'hint', style: 'margin:0 0 10px' }, 'Vous envoyez votre candidature, puis les pièces obligatoires ci-dessous. EPS les vérifie. Une fois votre compte validé, vous recevez les courses de votre catégorie : le premier qui accepte obtient la mission.')),
-      h('div', { class: 'card' }, h('h3', {}, 'Pièces obligatoires'), h('ul', { style: 'margin:0;padding-left:18px;color:var(--ink-2);font-size:15px;line-height:1.8' }, h('li', {}, 'Carte professionnelle VTC (recto)'), h('li', {}, '1 ou 2 photos de votre véhicule'), h('li', {}, 'Carte grise du véhicule'), h('li', {}, 'Assurance transport de personnes ou RC Pro exploitation')),
+      h('div', { class: 'card' }, h('h3', {}, 'Pièces obligatoires'), h('ul', { style: 'margin:0;padding-left:18px;color:var(--ink-2);font-size:15px;line-height:1.8' }, h('li', {}, 'Carte professionnelle VTC (recto)'), h('li', {}, '1 ou 2 photos de votre véhicule'), h('li', {}, 'Carte grise du véhicule'), h('li', {}, 'Assurance transport de personnes ou RC Pro exploitation'), h('li', {}, 'Attestation de vigilance Urssaf de moins de 6 mois')),
         h('p', { class: 'hint' }, 'EPS peut vous demander d’autres pièces si besoin.'),
         h('p', { class: 'hint' }, 'PDF, JPG ou PNG, 10 Mo maximum par pièce.')))));
 }
@@ -456,7 +456,7 @@ function renderApply(v) {
 function renderCourses(v) {
   const left = h('div'), right = h('div');
   if (!docsCurrent()) left.append(h('div', { class: 'card' }, h('h3', {}, 'Dossier à mettre à jour'),
-    h('p', { class: 'hint', style: 'margin:0' }, 'Les courses s’affichent seulement quand vos pièces obligatoires (carte VTC, photo du véhicule, carte grise, assurance) sont validées et à jour.'),
+    h('p', { class: 'hint', style: 'margin:0' }, 'Les courses s’affichent seulement quand vos pièces obligatoires (carte VTC, photo du véhicule, carte grise, assurance, attestation Urssaf) sont validées et à jour.'),
     h('div', { class: 'btns' }, h('button', { class: 'btn quiet', onclick: () => go('dossier') }, 'Voir mon dossier'))));
   const avail = S.board.filter(r => r.offer_status === 'disponible'), mine = S.board.filter(r => r.offer_status === 'acceptée');
   left.append(h('h2', { style: 'margin-top:4px' }, 'Courses proposées'));
@@ -628,7 +628,7 @@ function openDoc(kind) {
       const r = await db.storage.from('eps-chauffeur-documents').createSignedUrl(st.d.storage_path, 60);
       if (r.error) toast(r.error.message, true); else window.open(r.data.signedUrl, '_blank', 'noopener');
     } }, 'Voir ma pièce'))));
-  f.append(isUrssaf ? h('p', { class: 'hint', style: 'margin-top:0' }, 'Elle se télécharge gratuitement sur votre espace Urssaf (rubrique « Attestations »). Elle est valable 6 mois : nous vous la redemanderons à son expiration.') : null,
+  f.append(isUrssaf ? h('p', { class: 'hint', style: 'margin-top:0' }, 'Elle se télécharge gratuitement sur votre espace Urssaf (rubrique « Attestations »). Elle est obligatoire et valable 6 mois : nous vous la redemanderons à son expiration.') : null,
     fld('Fichier', file), needsExpiry ? fld(isUrssaf ? 'Date de l’attestation' : 'Date d’expiration', exp) : null, btn,
     st.d ? h('p', { class: 'hint' }, 'Un document remplacé doit être revalidé par EPS.') : null);
   body.append(h('div', { class: 'card' }, f));

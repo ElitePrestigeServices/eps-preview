@@ -1222,7 +1222,7 @@ function openDriver(uid) {
   const ursOk = urs && urs.expires_on && urs.expires_on >= parisToday();
   body.append(h('div', { class: 'card' }, h('div', { style: 'display:flex;justify-content:space-between;gap:10px;align-items:center' }, h('b', {}, 'Attestation Urssaf'),
       h('span', { class: 'badge ' + (ursOk ? 'ok' : 'alert') }, ursOk ? 'À jour jusqu’au ' + new Date(urs.expires_on + 'T12:00:00').toLocaleDateString('fr-FR') : urs ? 'Expirée' : 'Manquante')),
-    ursOk ? null : h('p', { class: 'hint', style: 'margin:8px 0 0' }, 'À obtenir avant de régler ses factures (obligatoire dès 5 000 € HT par an avec ce chauffeur, puis tous les 6 mois). Le chauffeur l’ajoute depuis son espace, rubrique Documents.')));
+    ursOk ? null : h('p', { class: 'hint', style: 'margin:8px 0 0' }, 'Pièce obligatoire : sans elle (ou si elle a plus de 6 mois), le chauffeur ne reçoit plus les courses. Il l’ajoute depuis son espace, rubrique Documents.')));
   const docs = h('div', { class: 'card' }, h('h3', {}, 'Documents'));
   if (!own.length) docs.append(h('p', { class: 'hint', style: 'margin:0' }, 'Aucune pièce reçue.'));
   for (const d of own) {

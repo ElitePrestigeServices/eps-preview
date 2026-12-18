@@ -589,3 +589,4 @@
 - Espace chauffeur : nouveau document facultatif « Attestation de vigilance Urssaf » ; le chauffeur indique la date de l'attestation, l'expiration est calculée à +6 mois (refusée si déjà expirée).
 - Admin, fiche chauffeur : encadré « Attestation Urssaf » (À jour jusqu'au… / Manquante / Expirée), à obtenir avant de régler ses factures (obligation de vigilance dès 5 000 € HT/an, puis tous les 6 mois).
 - Base : type de document `urssaf_vigilance` ajouté, date d'expiration obligatoire (migration 20261218150000).
+- 18/12/2026 (suite, demande d'Anthony « si c'est obligatoire faut pas que ça soit facultatif ») : l'attestation Urssaf devient la 5e pièce obligatoire (espace chauffeur NDOCS=5, listes de pièces, fonction eps_chauffeur_documents_current et message de eps_review_chauffeur). Sans attestation valide, le chauffeur ne reçoit plus les courses.

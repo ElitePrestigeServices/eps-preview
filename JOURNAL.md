@@ -598,3 +598,13 @@
 - Les 249 pages publiques : fiche Google Maps (cid 7211359041943325192) ajoutée au sameAs des données structurées (lien site ↔ fiche Google) ; icône Google « Laisser un avis » ajoutée dans les réseaux du pied de page.
 - Accueil, section avis : bouton ajouté puis retiré (doublon du lien « Laisser un avis » déjà présent).
 - Vérifié : sitemap de production 245 URL (généré au déploiement), JSON-LD valide sur toutes les pages.
+
+## 2026-12-19 — Nuit (Claude)
+- Santé : déploiements OK (dernier run 19/12 01:17 UTC, succès). 0 réservation, 0 demande client, 0 bon de commande en 24 h. 0 candidature chauffeur en attente, 0 course « proposée », 0 échec d'e-mail partenaire. Advisors Supabase : mêmes alertes que les nuits précédentes (SECURITY DEFINER, mots de passe compromis, RLS sans policy sur eps_crm_prospecting_runs), rien modifié.
+- Robot de prospection : run du 18/12 16:50 UTC « failed », 0 contact sélectionné, 0 envoi, 0 échec (rien touché). Outbox : 0 échec, 0 bloqué.
+- Stats 24 h (hors UTC/Asie/gipkd/baidu) : 5 sessions (2 robots probables New York/Los Angeles ; 2 Paris : /destinations/, /devenir-chauffeur-partenaire/ ; 1 Bruxelles venue de Google sur /helicoptere-prive-cote-dazur/), 0 formulaire, 0 réservation, 0 clic WhatsApp.
+- Gmail : rien d'EPS. Compta : seul justificatif des 48 h = relevé Sixt du 13/12, déjà saisi la nuit dernière (6 lignes).
+- Pas de nouvelle page (décision du 19/12 : travail sur l'existant).
+- Corrigé devenir-chauffeur-partenaire : la liste annonçait « onze pièces » (sans Urssaf ni photo du véhicule) alors que l'espace chauffeur en exige douze depuis le 18/12 ; liste alignée sur chauffeur/index.html.
+- Enrichi helicoptere-prive-cote-dazur FR + EN : section « Bon à savoir : l'héliport de Monaco » (Fontvieille, ~7 min depuis Nice, ~50 rotations/jour, vols réguliers vers Cannes-Mandelieu et Saint-Tropez ; source visitmonaco.com) ; « héliports de Cannes » corrigé en « aéroport de Cannes-Mandelieu ».
+- Données structurées, audit « Aucun problème », contrôle production OK. Travaux Croisette/Martinez/gare/aéroport : rien de nouveau de source fiable.

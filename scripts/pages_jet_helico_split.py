@@ -94,7 +94,7 @@ dict(slug="helicoptere-prive-cote-dazur", lang="fr", alt="en/private-helicopter-
  sections=[
   ("Nos hélicoptères", CARDS),
   ("Les trajets les plus demandés", HELI_ROUTES_FR),
-  ("Héliports et chauffeur", "<p>Les vols partent de l’aéroport de Nice et des héliports de Cannes, Monaco et Saint-Tropez. Votre chauffeur vous y dépose avec les bagages. Si la météo empêche le vol, nos chauffeurs assurent le trajet par la route. Voir aussi notre page <a href=\"/helicoptere-nice-monaco-saint-tropez/\">hélicoptère Nice, Monaco, Saint-Tropez</a>.</p>"),
+  ("Héliports et chauffeur", "<p>Les vols partent de l’aéroport de Nice, de l’aéroport de Cannes-Mandelieu, de l’héliport de Monaco et des hélistations du golfe de Saint-Tropez. Votre chauffeur vous y dépose avec les bagages. Si la météo empêche le vol, nos chauffeurs assurent le trajet par la route. Voir aussi notre page <a href=\"/helicoptere-nice-monaco-saint-tropez/\">hélicoptère Nice, Monaco, Saint-Tropez</a>.</p>"),
   ("Comment réserver", "<p>Écrivez-nous sur WhatsApp avec le départ, l’arrivée, la date, l’heure et le nombre de passagers et de bagages : vous recevez un devis rapidement. Les bagages sont limités en hélicoptère : préférez des sacs souples et indiquez-les dans la demande.</p>"),
  ],
  faq=[("Combien coûte un vol en hélicoptère Nice – Monaco ?", "Le tarif dépend de l’appareil, de la date et de l’horaire : un devis vous est envoyé pour chaque demande, sans engagement."),
@@ -114,7 +114,7 @@ dict(slug="en/private-helicopter-french-riviera", lang="en", alt="helicoptere-pr
  sections=[
   ("Our helicopters", CARDS),
   ("Most requested routes", HELI_ROUTES_EN),
-  ("Heliports and chauffeur", "<p>Flights leave from Nice airport and the Cannes, Monaco and Saint-Tropez heliports. Your chauffeur drops you there with your luggage. If weather grounds the flight, our chauffeurs take you by road. See also <a href=\"/en/helicopter-nice-monaco-saint-tropez/\">helicopter Nice, Monaco, Saint-Tropez</a>.</p>"),
+  ("Heliports and chauffeur", "<p>Flights leave from Nice airport, Cannes-Mandelieu airport, the Monaco heliport and the helipads around the Gulf of Saint-Tropez. Your chauffeur drops you there with your luggage. If weather grounds the flight, our chauffeurs take you by road. See also <a href=\"/en/helicopter-nice-monaco-saint-tropez/\">helicopter Nice, Monaco, Saint-Tropez</a>.</p>"),
   ("How to book", "<p>Message us on WhatsApp with departure, arrival, date, time and number of passengers and bags: you receive a quote quickly. Luggage space is limited in a helicopter: soft bags are best, mention them in your request.</p>"),
  ],
  faq=[("How much is a Nice – Monaco helicopter flight?", "The price depends on the aircraft, date and time: a quote is sent for every request, with no commitment."),

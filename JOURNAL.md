@@ -596,5 +596,5 @@
 ## 19/12/2026 (nuit) — Claude : passe « pages clés » (pas de nouvelle page)
 - Constat (30 j) : ~150 visites/semaine dont l'essentiel en direct (Anthony, robots) ; Google ≈ 35 visites/30 j ; 7 clics WhatsApp, 3 demandes. Décision avec Anthony : plus de création de pages, travail sur l'existant, la fiche Google et les avis.
 - Les 249 pages publiques : fiche Google Maps (cid 7211359041943325192) ajoutée au sameAs des données structurées (lien site ↔ fiche Google) ; icône Google « Laisser un avis » ajoutée dans les réseaux du pied de page.
-- Accueil, section avis : bouton « Vous avez voyagé avec nous ? Laissez un avis Google ».
+- Accueil, section avis : bouton ajouté puis retiré (doublon du lien « Laisser un avis » déjà présent).
 - Vérifié : sitemap de production 245 URL (généré au déploiement), JSON-LD valide sur toutes les pages.

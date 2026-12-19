@@ -592,3 +592,9 @@
 - 18/12/2026 (suite, demande d'Anthony « si c'est obligatoire faut pas que ça soit facultatif ») : l'attestation Urssaf devient la 5e pièce obligatoire (espace chauffeur NDOCS=5, listes de pièces, fonction eps_chauffeur_documents_current et message de eps_review_chauffeur). Sans attestation valide, le chauffeur ne reçoit plus les courses.
 - 18/12/2026 (suite) : Anthony ne veut pas l'exiger des chauffeurs déjà inscrits (« ça sera pour les prochains ») : dispense pour les profils créés avant le 18/12/2026 (fonction SQL, espace chauffeur 4 pièces au lieu de 5, admin « Dispensé »). Ishak Daas reçoit de nouveau les courses (vérifié : eps_chauffeur_documents_current = true).
 - 18/12/2026 (suite) : Anthony veut toutes les pièces obligatoires « quitte à avoir des chauffeurs en moins », pour les nouveaux seulement : 12 pièces (carte VTC recto/verso, registre EVTC, Kbis/SIRET, Urssaf, assurance transport de personnes ET RC Pro, carte grise, photo du véhicule, permis recto/verso, pièce d'identité recto). Inscrits avant le 18/12 : ancienne règle. Admin : encadré « Pièces obligatoires x / 12 » avec la liste des manquantes.
+
+## 19/12/2026 (nuit) — Claude : passe « pages clés » (pas de nouvelle page)
+- Constat (30 j) : ~150 visites/semaine dont l'essentiel en direct (Anthony, robots) ; Google ≈ 35 visites/30 j ; 7 clics WhatsApp, 3 demandes. Décision avec Anthony : plus de création de pages, travail sur l'existant, la fiche Google et les avis.
+- Les 249 pages publiques : fiche Google Maps (cid 7211359041943325192) ajoutée au sameAs des données structurées (lien site ↔ fiche Google) ; icône Google « Laisser un avis » ajoutée dans les réseaux du pied de page.
+- Accueil, section avis : bouton « Vous avez voyagé avec nous ? Laissez un avis Google ».
+- Vérifié : sitemap de production 245 URL (généré au déploiement), JSON-LD valide sur toutes les pages.

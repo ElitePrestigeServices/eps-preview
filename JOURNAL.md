@@ -608,3 +608,14 @@
 - Corrigé devenir-chauffeur-partenaire : la liste annonçait « onze pièces » (sans Urssaf ni photo du véhicule) alors que l'espace chauffeur en exige douze depuis le 18/12 ; liste alignée sur chauffeur/index.html.
 - Enrichi helicoptere-prive-cote-dazur FR + EN : section « Bon à savoir : l'héliport de Monaco » (Fontvieille, ~7 min depuis Nice, ~50 rotations/jour, vols réguliers vers Cannes-Mandelieu et Saint-Tropez ; source visitmonaco.com) ; « héliports de Cannes » corrigé en « aéroport de Cannes-Mandelieu ».
 - Données structurées, audit « Aucun problème », contrôle production OK. Travaux Croisette/Martinez/gare/aéroport : rien de nouveau de source fiable.
+
+## 2026-12-20 — Nuit (Claude)
+- Santé : déploiements OK (dernier run 19/12 01:25 UTC, succès). 0 réservation, 0 demande client, 0 bon de commande en 24 h. 0 course « proposée », 0 échec d'e-mail partenaire. Advisors Supabase : mêmes alertes que les nuits précédentes, rien modifié.
+- Nouvelle candidature chauffeur : Thomas Alunni-Dormentoni (ad transfert, Business Class, zones Nice/Cannes/Monaco/Saint-Tropez), inscrit le 19/12 à 23 h 27 (Paris), pièces obligatoires incomplètes (eps_chauffeur_documents_current = false).
+- Robot de prospection : aucun run le 19/12 (dernier run 18/12 16:50 UTC « failed », 0 envoi). Rien touché. Outbox : 0 échec, 0 bloqué.
+- Stats 24 h (hors UTC/Asie/gipkd/baidu) : 32 sessions dont ~25 robots probables (Los Angeles/New York sur l'accueil) ; ~7 Paris dont 2 venues de Google (l'une passée par hôtels-conciergeries puis devenir-chauffeur-partenaire, juste avant la candidature) ; 2 ouvertures du formulaire (1 Paris, 1 New York), 0 réservation, 0 clic WhatsApp.
+- Gmail : rien d'EPS (réponses Abracadeal, DMARC, pubs Stripe).
+- Compta : ticket TotalEnergies Relais Batterie du 19/12/2026 saisi (gazole 53,88 L, 100,00 € TTC, TVA 20 % 16,67 €, CB, ticket 103000031741).
+- Pages clés (rotation, 1re passe) : chauffeur-prive-cannes et transfert-aeroport-nice-cannes, FR + EN. Dates 2027 vérifiées (Palais des Festivals / cotedazurfrance.fr) : MIPIM 15-19/03, Festival 11-22/05, Cannes Lions 21-25/06 ; Rallye Monte-Carlo 21-24/01/2027 + Historique fin janvier. Temps de trajet Cannes ↔ Nice et Antibes ajoutés ; 3 FAQ par page (gare de Cannes, Martinez pendant travaux, mise à disposition / rendez-vous à l'aéroport, heure de départ vers l'aéroport, siège bébé) ; liens internes vers Monaco, Nice, Antibes, MIPIM, accueil VIP, transferts Antibes et Saint-Tropez. EN : séparateurs « · » manquants corrigés dans les liens connexes.
+- Données structurées, audit « Aucun problème », contrôle production OK. Travaux Croisette/Martinez/gare/aéroport : rien de nouveau de source fiable.
+- Prochaine nuit : accueil + chauffeur-prive-nice.

@@ -619,3 +619,15 @@
 - Pages clés (rotation, 1re passe) : chauffeur-prive-cannes et transfert-aeroport-nice-cannes, FR + EN. Dates 2027 vérifiées (Palais des Festivals / cotedazurfrance.fr) : MIPIM 15-19/03, Festival 11-22/05, Cannes Lions 21-25/06 ; Rallye Monte-Carlo 21-24/01/2027 + Historique fin janvier. Temps de trajet Cannes ↔ Nice et Antibes ajoutés ; 3 FAQ par page (gare de Cannes, Martinez pendant travaux, mise à disposition / rendez-vous à l'aéroport, heure de départ vers l'aéroport, siège bébé) ; liens internes vers Monaco, Nice, Antibes, MIPIM, accueil VIP, transferts Antibes et Saint-Tropez. EN : séparateurs « · » manquants corrigés dans les liens connexes.
 - Données structurées, audit « Aucun problème », contrôle production OK. Travaux Croisette/Martinez/gare/aéroport : rien de nouveau de source fiable.
 - Prochaine nuit : accueil + chauffeur-prive-nice.
+
+## 2026-12-21 — Nuit (Claude)
+- Santé : déploiements OK (dernier run 20/12 01:27 UTC, succès). 0 réservation, 0 demande client, 0 bon de commande en 24 h. 0 course « proposée », 0 échec d'e-mail partenaire. Advisors Supabase : mêmes alertes que les nuits précédentes (SECURITY DEFINER, mots de passe compromis, RLS sans policy), rien modifié.
+- Candidature chauffeur toujours en attente : Thomas Alunni-Dormentoni (inscrit le 19/12), pièces obligatoires incomplètes.
+- Robot de prospection : pas de nouveau run depuis le 18/12 16:50 UTC (« failed », 0 envoi). Rien touché. Outbox : 0 échec, 0 bloqué.
+- Stats 24 h (hors UTC/Asie/gipkd/baidu) : 15 sessions (~11 robots probables États-Unis), 4 Europe ; 2 venues de Google ; 17 pages vues ; 0 formulaire, 0 réservation, 0 clic WhatsApp.
+- Gmail : rien d'EPS (Search Console clicandsite, OVH Abracadeal, DMARC). Compta : seul justificatif des 48 h (ticket TotalEnergies du 19/12) déjà saisi.
+- Accueil (FAQ, FR + traductions EN/IT/ES dans i18n.js + JSON-LD) : « en Mercedes Classe V » remplacé par la flotte Mercedes (Classe E, V, S, EQE/EQS) ; retrait de « À Paris… nous travaillons avec des chauffeurs partenaires » (l'accueil n'explique pas le fonctionnement avec les partenaires) → « ainsi que Paris et l'Île-de-France ». i18n.js?v=20261221faq.
+- Page clé chauffeur-prive-nice FR + EN : section « les deux terminaux » (T1/T2 à ~1 km, navette gratuite et tram ligne 2 ; extension du T2 d'avril 2026 : 23 000 m², jetée, 36 banques, contrôle passeports hors Schengen — source nice.aeroport.fr), point de rencontre, lien accueil VIP ; FR : Carnaval complété (nouveau parcours, corsos 16/20/23 févr., clôture 27/02, promenoirs à réserver) ; concert GIMS à l'Allianz Riviera le 03/07/2027 (explorenicecotedazur.com) ; 2 FAQ (point de rencontre, délai de réservation) ; liens internes Antibes, Saint-Tropez, Cannes, Monaco, location avec chauffeur.
+- À noter pour chauffeur-prive-cannes : pop-up « Gare Croisette » à la Gare maritime (Pantiero), 03/12/2026-06/02/2027, jeudi-dimanche (cotedazurfrance.fr) ; pas d'impact circulation annoncé.
+- Données structurées, audit « Aucun problème », contrôle production OK, Playwright 390/1280 px : 0 débordement, 0 erreur JS.
+- Prochaine nuit : chauffeur-prive-monaco + transfert-nice-monaco.

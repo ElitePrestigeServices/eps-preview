@@ -631,3 +631,13 @@
 - À noter pour chauffeur-prive-cannes : pop-up « Gare Croisette » à la Gare maritime (Pantiero), 03/12/2026-06/02/2027, jeudi-dimanche (cotedazurfrance.fr) ; pas d'impact circulation annoncé.
 - Données structurées, audit « Aucun problème », contrôle production OK, Playwright 390/1280 px : 0 débordement, 0 erreur JS.
 - Prochaine nuit : chauffeur-prive-monaco + transfert-nice-monaco.
+
+## 2026-12-22 — Nuit (Claude)
+- Santé : déploiements OK (dernier run 21/12 01:27 UTC, succès). 0 réservation, 0 demande client, 0 bon de commande en 24 h. 0 course « proposée », 0 échec d'e-mail partenaire. Advisors Supabase : mêmes alertes que les nuits précédentes (SECURITY DEFINER, mots de passe compromis, RLS sans policy sur eps_crm_prospecting_runs), rien modifié.
+- Candidature chauffeur toujours en attente : Thomas Alunni-Dormentoni (inscrit le 19/12), pièces obligatoires incomplètes.
+- Robot de prospection : run du 21/12 16:50 UTC « completed_with_errors », 2 envois, 0 échec (lot du jour : 0 contact sélectionné). Rien touché. Outbox : 0 échec, 0 bloqué.
+- Stats 24 h (hors UTC/Asie/gipkd/baidu) : 6 sessions, 6 pages vues, toutes en direct (4 États-Unis, robots probables ; Madrid et Paris), 0 venue de Google, 0 formulaire, 0 réservation, 0 clic WhatsApp.
+- Gmail : rien d'EPS (réponses Abracadeal, DMARC). Compta : aucun justificatif déposé en 48 h.
+- Pages clés (rotation) : chauffeur-prive-monaco et transfert-nice-monaco, FR + EN. Dates 2027 : Monaco E-Prix 1er-2 mai (monacolife.net, calendrier Formule E modifié), 84e Grand Prix de Monaco 3-6 juin, « à confirmer » (cotedazurfrance.fr) ; FAQ passeport/visa (pas de contrôle systématique, pièce d'identité, visa Schengen suffisant — ambassade de Monaco) ; FAQ prise en charge aéroport (page Monaco) et heure de départ vers l'aéroport (page transfert) ; liens internes vers transfert Nice-Monaco, Cannes, accueil VIP, location avec chauffeur, Grand Prix ; bloc de liens connexes ajouté aux pages transfert FR/EN.
+- Données structurées, audit « Aucun problème », contrôle production OK. Travaux Croisette/Martinez/gare/aéroport : rien de nouveau de source fiable (fermetures nocturnes A8 ponctuelles seulement).
+- Prochaine nuit : chauffeur-prive-saint-tropez + transfert-aeroport-nice-saint-tropez.

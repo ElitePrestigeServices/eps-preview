@@ -1,3 +1,6 @@
+# 23/12/2026 (Claude) : jamais de liste de fichiers d'un dossier sans page d'accueil.
+Options -Indexes
+
 # 12/11/2026 (Claude, audit) : une seule adresse officielle, https://www.elite-prestige-services.fr/
 # (avant : le site répondait aussi sans « www », en doublon pour Google).
 # test.elite-prestige-services.fr n'est pas concerné.
@@ -20,6 +23,8 @@ RewriteRule ^mise-a-disposition/?$ https://www.elite-prestige-services.fr/chauff
 RewriteRule ^port-de-croisiere/?$ https://www.elite-prestige-services.fr/chauffeur-prive-croisiere-villefranche-sur-mer/ [R=301,L]
 RewriteRule ^c-g-v/?$ https://www.elite-prestige-services.fr/cgv/ [R=301,L]
 RewriteRule ^(famille|nous-contacter|vehicules-2)/?$ https://www.elite-prestige-services.fr/ [R=301,L]
+# 23/12/2026 (Claude) : /en/, /it/ et /es/ n'ont pas de page d'accueil (l'accueil change de langue sur place) : ils affichaient la liste des fichiers du dossier → renvoi vers l'accueil.
+RewriteRule ^(en|it|es)/?$ https://www.elite-prestige-services.fr/ [R=301,L]
 RewriteRule ^(wp-admin|wp-content|wp-includes|wp-login\.php|xmlrpc\.php|cgi-bin|functions)(/.*)?$ - [G,L]
 </IfModule>
 

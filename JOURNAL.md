@@ -654,3 +654,4 @@
 
 ## 23/12/2026 — Claude : bandeau des fêtes
 - Demande d'Anthony : bandeau « Bonnes fêtes de fin d'année » en haut des 249 pages publiques (assets/v2/fetes.js, 6 langues selon la langue de la page, bouton ×), qui disparaît tout seul à partir du 7 janvier 2027. À retirer des pages ensuite (balise fetes.js) lors d'un passage de janvier.
+- 23/12/2026 : correction : /en/, /it/, /es/ affichaient la liste des fichiers (pas de page d'accueil dans ces dossiers) → Options -Indexes + redirection 301 vers l'accueil dans .htaccess.

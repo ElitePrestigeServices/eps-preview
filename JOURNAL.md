@@ -651,3 +651,6 @@
 - Pages clés (rotation) : chauffeur-prive-saint-tropez et transfert-aeroport-nice-saint-tropez, FR + EN. Voiles de Saint-Tropez 2027 : 25/09-03/10 (lesvoilesdesaint-tropez.fr) ; aéroport du Golfe de Saint-Tropez à La Môle (ouvert toute l'année, avions et hélicoptères, ~20 km — golfe-saint-tropez-information.com) ; transfert FR : travaux pont du Mercantour près de l'aéroport jusqu'en mars 2027 ; FAQ (La Môle, Voiles 2027, dépose dans le village, heure de départ pour le vol, pause en route) ; blocs de liens internes (Nice, Monaco, Antibes, accueil VIP, location avec chauffeur, transferts Cannes/Antibes).
 - Données structurées, audit « Aucun problème », contrôle production OK, Playwright 390/1280 px : 0 débordement, 0 erreur JS. Travaux Croisette/Martinez/gare/aéroport : rien de nouveau de source fiable.
 - Prochaine nuit : chauffeur-prive-antibes + transfert-aeroport-nice-antibes.
+
+## 23/12/2026 — Claude : bandeau des fêtes
+- Demande d'Anthony : bandeau « Bonnes fêtes de fin d'année » en haut des 249 pages publiques (assets/v2/fetes.js, 6 langues selon la langue de la page, bouton ×), qui disparaît tout seul à partir du 7 janvier 2027. À retirer des pages ensuite (balise fetes.js) lors d'un passage de janvier.

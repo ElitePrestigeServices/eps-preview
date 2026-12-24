@@ -655,3 +655,13 @@
 ## 23/12/2026 — Claude : bandeau des fêtes
 - Demande d'Anthony : bandeau « Bonnes fêtes de fin d'année » en haut des 249 pages publiques (assets/v2/fetes.js, 6 langues selon la langue de la page, bouton ×), qui disparaît tout seul à partir du 7 janvier 2027. À retirer des pages ensuite (balise fetes.js) lors d'un passage de janvier.
 - 23/12/2026 : correction : /en/, /it/, /es/ affichaient la liste des fichiers (pas de page d'accueil dans ces dossiers) → Options -Indexes + redirection 301 vers l'accueil dans .htaccess.
+
+## 2026-12-24 — Nuit (Claude)
+- Santé : déploiements OK (dernier run 23/12 16:41 UTC, succès). 0 réservation, 0 demande client, 0 bon de commande en 24 h. 0 course « proposée », 0 échec d'e-mail partenaire. Advisors Supabase : mêmes alertes que les nuits précédentes, rien modifié.
+- Candidature chauffeur toujours en attente : Thomas Alunni-Dormentoni (inscrit le 19/12).
+- Robot de prospection : run du 23/12 16:50 UTC « failed », 0 contact, 0 envoi, 0 échec. Rien touché. Outbox : 0 échec, 0 bloqué.
+- Stats 24 h (hors UTC/Asie/gipkd/baidu) : 12 sessions, 12 pages vues (8 États-Unis robots probables dont 1 référent spam serpcraft.online ; 4 Paris dont 2 venues de Google sur l'accueil et /vol-prive-altiport-courchevel/), 0 formulaire, 0 réservation, 0 clic WhatsApp.
+- Gmail : rien d'EPS (DMARC Abracadeal). Compta : aucun justificatif déposé en 48 h.
+- Pages clés (rotation) : chauffeur-prive-antibes (FR) et transfert-aeroport-nice-antibes (FR + EN). Noël : dates passées retirées (12 et 19/12) ; Voiles d'Antibes 2027 du 2 au 6 juin à Port Vauban (cotedazurfrance.fr) ; Jazz à Juan : 60e édition 9-19/07/2026, dates 2027 non annoncées ; FAQ (Antibes ↔ Cannes/Monaco, vieille ville, mise à disposition, heure de départ pour le vol, point de rencontre, bateau à Port Vauban) ; liens internes ajoutés ; phrase bancale « tablette, prend en charge » corrigée (FR/EN).
+- Données structurées, audit « Aucun problème », contrôle production OK.
+- Prochaine nuit : chauffeur-mipim-cannes + chauffeur-festival-cannes.

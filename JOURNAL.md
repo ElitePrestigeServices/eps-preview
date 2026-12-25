@@ -665,3 +665,13 @@
 - Pages clés (rotation) : chauffeur-prive-antibes (FR) et transfert-aeroport-nice-antibes (FR + EN). Noël : dates passées retirées (12 et 19/12) ; Voiles d'Antibes 2027 du 2 au 6 juin à Port Vauban (cotedazurfrance.fr) ; Jazz à Juan : 60e édition 9-19/07/2026, dates 2027 non annoncées ; FAQ (Antibes ↔ Cannes/Monaco, vieille ville, mise à disposition, heure de départ pour le vol, point de rencontre, bateau à Port Vauban) ; liens internes ajoutés ; phrase bancale « tablette, prend en charge » corrigée (FR/EN).
 - Données structurées, audit « Aucun problème », contrôle production OK.
 - Prochaine nuit : chauffeur-mipim-cannes + chauffeur-festival-cannes.
+
+## 2026-12-25 — Nuit (Claude)
+- Santé : déploiements OK (run du 24/12 : 1re tentative en échec, relancée et réussie à 01:44 UTC). 0 réservation, 0 demande client, 0 bon de commande en 24 h. 0 course « proposée », 0 échec d'e-mail partenaire. Advisors Supabase : mêmes alertes que les nuits précédentes, rien modifié.
+- Candidature chauffeur toujours en attente : Thomas Alunni-Dormentoni (inscrit le 19/12).
+- Robot de prospection : run du 24/12 16:50 UTC « failed », 0 contact, 0 envoi, 0 échec. Rien touché. Outbox : 0 échec, 0 bloqué.
+- Stats 24 h (hors UTC/Asie/gipkd/baidu) : 4 sessions, 3 pages vues (2 Los Angeles robots probables ; 2 Paris en direct sur /devenir-chauffeur-partenaire/ dont 1 clic WhatsApp le 24/12 à 19 h 43), 0 Google, 0 formulaire, 0 réservation.
+- Gmail : rien d'EPS (DMARC Abracadeal, Search Console clicandsite, alerte GitHub du run relancé). Compta : aucun justificatif déposé en 48 h.
+- Pages clés (rotation) : chauffeur-mipim-cannes (FR + EN) : section badges/valises/consigne (valises interdites au Palais les jours de salon, consigne gratuite terrasse Pantiero derrière la Gare maritime, badge à imprimer, pièce d'identité, exposants dès 8 h 30 — source mipim.com/practical-information), 2 FAQ (valise le vendredi, départ pour un vol le vendredi), liens internes. chauffeur-festival-cannes (FR + EN) : sélection annoncée en avril 2027, dates du Marché du Film 2027 non publiées (Screen Daily), 2 FAQ (logement Cap d'Antibes/Mougins/Monaco, Marché du Film), liens internes.
+- Données structurées, audit « Aucun problème », contrôle production OK. Travaux Croisette/Martinez/gare/aéroport : rien de nouveau de source fiable.
+- Prochaine nuit : location-voiture-avec-chauffeur-cote-dazur + accueil-vip-aeroport-nice.

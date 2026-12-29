@@ -387,12 +387,13 @@ async function loadCrm() {
   S.robot = st.error ? null : st.data;
 }
 async function loadDrivers() {
-  const [p, dcs, m] = await Promise.all([
+  const [p, dcs, m, ex] = await Promise.all([
     db.from('eps_chauffeur_profiles').select('user_id,first_name,last_name,email,phone,company,siret,vehicle,zones,vat_registered,monaco_badge,status,created_at,reviewed_at').order('created_at', { ascending: false }),
     db.from('eps_chauffeur_documents').select('id,chauffeur_id,document_type,storage_path,filename,expires_on,status,created_at').order('created_at', { ascending: false }),
-    db.from('eps_chauffeur_missions').select('reservation_id,status,chauffeur_email,assigned_at,accepted_at')
+    db.from('eps_chauffeur_missions').select('reservation_id,status,chauffeur_email,assigned_at,accepted_at'),
+    db.from('eps_chauffeur_doc_exemptions').select('chauffeur_id,reason,created_at')
   ]);
-  S.drivers = p.error ? [] : p.data; S.docs = dcs.error ? [] : dcs.data; S.missions = m.error ? [] : m.data;
+  S.drivers = p.error ? [] : p.data; S.docs = dcs.error ? [] : dcs.data; S.missions = m.error ? [] : m.data; S.exempt = ex.error ? [] : ex.data;
 }
 async function reload() { cRows = null; cMonthLoaded = ''; S.svc = null; await loadCore(); if (tab === 'crm' || S.contacts) await loadCrm(); if (tab === 'drivers' || S.drivers) await loadDrivers(); render(); }
 
@@ -1215,6 +1216,7 @@ function openDriver(uid) {
     h('div', { class: 'btns two' },
       h('button', { class: 'btn ok small', disabled: p.status === 'approved', onclick: () => reviewDriver(p, 'approve', 'Valider ' + name) }, 'Valider'),
       h('button', { class: 'btn danger small', onclick: () => reviewDriver(p, p.status === 'approved' ? 'suspend' : 'reject', (p.status === 'approved' ? 'Suspendre ' : 'Refuser ') + name) }, p.status === 'approved' ? 'Suspendre' : 'Refuser')),
+    p.status !== 'approved' ? h('div', { class: 'btns' }, h('button', { class: 'btn quiet small', onclick: () => exemptDriver(p, name) }, 'Valider sans toutes les pièces (chauffeur connu)')) : null,
     p.status !== 'approved' ? h('div', { class: 'btns' }, h('button', { class: 'btn danger small', onclick: () => refuseVehicle(p, name) }, 'Refuser : véhicule non conforme (envoie le mail)')) : null,
     p.status === 'excluded' ? h('div', { class: 'btns' }, h('button', { class: 'btn danger small', onclick: () => deleteDriver(p, name) }, 'Supprimer définitivement')) : null));
   /* 18/12/2026 : attestation de vigilance Urssaf (obligatoire pour EPS dès 5 000 € HT/an avec un chauffeur, à redemander tous les 6 mois) */
@@ -1224,6 +1226,9 @@ function openDriver(uid) {
   body.append(h('div', { class: 'card' }, h('div', { style: 'display:flex;justify-content:space-between;gap:10px;align-items:center' }, h('b', {}, 'Attestation Urssaf'),
       h('span', { class: 'badge ' + (ursOk ? 'ok' : ursExempt ? '' : 'alert') }, ursOk ? 'À jour jusqu’au ' + new Date(urs.expires_on + 'T12:00:00').toLocaleDateString('fr-FR') : ursExempt ? 'Dispensé (inscrit avant le 18/12/2026)' : urs ? 'Expirée' : 'Manquante')),
     ursOk || ursExempt ? null : h('p', { class: 'hint', style: 'margin:8px 0 0' }, 'Pièce obligatoire : sans elle (ou si elle a plus de 6 mois), le chauffeur ne reçoit plus les courses. Il l’ajoute depuis son espace, rubrique Documents.')));
+  /* 29/12/2026 : dispense décidée par l'admin (chauffeur connu d'Anthony) */
+  const exm = (S.exempt || []).find(e => e.chauffeur_id === uid);
+  if (exm) body.append(h('div', { class: 'card' }, h('div', { style: 'display:flex;justify-content:space-between;gap:10px;align-items:center' }, h('b', {}, 'Dispense de pièces'), h('span', { class: 'badge ok' }, 'Validé par toi le ' + fmtDate(exm.created_at))), h('p', { class: 'hint', style: 'margin:8px 0 0' }, exm.reason)));
   /* 18/12/2026 : chauffeurs inscrits à partir du 18/12/2026 : 12 pièces obligatoires (ancienne règle à 4 pièces pour les inscrits avant) */
   if (!(p.created_at && p.created_at.slice(0, 10) < '2026-12-18')) {
     const REQ_NEW = ['carte_vtc', 'carte_vtc_verso', 'registre_vtc', 'identite_siret', 'urssaf_vigilance', 'assurance_auto', 'rc_pro', 'carte_grise', 'photo_vehicule_1', 'permis_recto', 'permis_verso', 'identite_recto'];
@@ -1293,6 +1298,12 @@ async function reviewDriver(p, action, label) {
   if (!confirm(label + ' ?')) return;
   const r = await db.rpc('eps_review_chauffeur', { p_chauffeur: p.user_id, p_action: action });
   if (r.error) return toast(r.error.message, true); toast('C’est fait.'); closeSheet(); await loadDrivers(); render();
+}
+async function exemptDriver(p, name) {
+  const why = prompt('Valider ' + name + ' sans toutes les pièces ?\nÉcris pourquoi (ex. : chauffeur connu, dossier reçu par mail le …) :', 'Chauffeur connu, dossier reçu par mail');
+  if (!why || !why.trim()) return;
+  const r = await db.rpc('eps_admin_exempt_chauffeur', { p_chauffeur: p.user_id, p_reason: why.trim() });
+  if (r.error) return toast(r.error.message, true); toast(name + ' est validé.'); closeSheet(); await loadDrivers(); render();
 }
 async function reviewDoc(d, status) {
   if (!confirm((status === 'approved' ? 'Valider' : 'Refuser') + ' ce document ?')) return;

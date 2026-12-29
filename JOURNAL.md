@@ -706,3 +706,14 @@
 - Pages clés (rotation) : chauffeur-prive-nice (FR + EN) : section Noël remplacée par « Nice en janvier 2027 » (fin du village le 03/01, Prom'Classic du 10/01 : Promenade des Anglais fermée 6 h-14 h 30 entre av. des Grenouillères et bd Gambetta, centre 4 h-15 h 30 — nice.fr), Fête du Citron 13-28/02/2027 (corsos 14, 21, 28/02 et nocturnes 18, 25/02 — cotedazurfrance.fr/jds.fr) avec lien vers la page Fête du Citron, 2 FAQ. transfert-aeroport-nice-cannes (FR + EN) : Prom'Classic (trajet par l'A8 non concerné), agenda hiver complété (Carnaval, Fête du Citron, Rallye côté EN), 1 FAQ (route par le bord de mer).
 - Données structurées, audit « Aucun problème », contrôle production OK, Playwright 390/1280 px : 0 débordement, 0 erreur JS. Travaux Croisette/Martinez/gare/aéroport : rien de nouveau de source fiable.
 - Prochaine nuit : chauffeur-prive-monaco + transfert-nice-monaco (2e passe) ou chauffeur-prive-saint-tropez.
+
+## 2026-12-29 — Nuit (Claude)
+- Santé : déploiements OK (dernier run 28/12 01:26 UTC, succès). 0 réservation, 0 demande client, 0 bon de commande en 24 h. 0 course « proposée », 0 échec d'e-mail partenaire. Advisors Supabase : mêmes alertes que les nuits précédentes, rien modifié.
+- Candidatures chauffeurs : les 2 mêmes toujours en attente (19/12 et 26/12).
+- Robot de prospection : run du 28/12 16:50 UTC « failed », 0 envoi, 0 échec. Rien touché. Outbox : 0 échec, 0 bloqué.
+- Stats 24 h (hors UTC/Asie/gipkd/baidu) : 13 sessions, 15 pages vues (10 États-Unis robots probables ; 2 venues de Google), 0 formulaire, 0 réservation, 0 clic WhatsApp.
+- Gmail : rien d'EPS. Compta : 1 ticket carburant du 28/12/2026 saisi (Carburant, TVA 20 %).
+- Correction : phrase bancale « tablette, prend en charge vos bagages » → « tablette, puis prend en charge » sur 6 pages transfert (Monaco, Mougins, Èze, FR + EN).
+- Pages clés (rotation) : chauffeur-prive-monaco (FR + EN) : section décembre aux dates passées remplacée par « Nouvel An et janvier » (feu d'artifice du 31/12 à minuit depuis le Port Hercule, circulation restreinte autour du port — montecarlosbm.com ; fin du marché le 03/01, projections jusqu'au 10/01, Ballets dès le 02/01 ; Rallye Monte-Carlo Historique 27/01-03/02/2027 — cotedazurfrance.fr), 2 FAQ. transfert-nice-monaco (FR + EN) : section hiver complétée (Cirque 22-31/01, Historique), arrivée le 31/12, lien page Monaco, 1 FAQ.
+- Données structurées, audit « Aucun problème », contrôle production OK, Playwright 390/1280 px : 0 débordement, 0 erreur JS.
+- Prochaine nuit : chauffeur-mipim-cannes + chauffeur-festival-cannes (2e passe).

@@ -719,3 +719,4 @@
 - Prochaine nuit : chauffeur-mipim-cannes + chauffeur-festival-cannes (2e passe).
 - 29/12/2026 : dispense de pièces décidée par l'admin (table eps_chauffeur_doc_exemptions, lisible admin seulement) ; Ikrame Dahmani (Camelia Luxury Driver) validée sur décision d'Anthony, dossier reçu par mail le 28/12 ; zones corrigées (Cannes, Nice, Monaco, Saint-Tropez, Marseille).
 - 29/12/2026 : admin, fiche chauffeur : bouton « Valider sans toutes les pièces (chauffeur connu) » (RPC eps_admin_exempt_chauffeur, raison obligatoire) + carte « Dispense de pièces ».
+- 29/12/2026 : admin, fiche chauffeur : « Ajouter une pièce reçue par mail » (dépôt par l'admin, validée d'office) + policy storage admin insert.

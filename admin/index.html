@@ -1250,6 +1250,27 @@ function openDriver(uid) {
         d.status === 'pending' ? h('button', { class: 'btn ok small', disabled: expired, onclick: () => reviewDoc(d, 'approved') }, 'Valider') : null,
         d.status === 'pending' ? h('button', { class: 'btn danger small', onclick: () => reviewDoc(d, 'rejected') }, 'Refuser') : null)));
   }
+  /* 29/12/2026 : l'admin ajoute une pièce reçue par mail (validée d'office) */
+  const NEED_EXP = ['carte_vtc', 'rc_pro', 'assurance_auto', 'registre_vtc', 'urssaf_vigilance'];
+  const aType = h('select', { id: 'adm-doc-type' }, Object.entries(DOC_TYPES).map(([k, v]) => h('option', { value: k }, v)));
+  const aExp = h('input', { type: 'date', id: 'adm-doc-exp' });
+  const aFile = h('input', { type: 'file', id: 'adm-doc-file', accept: 'application/pdf,image/jpeg,image/png' });
+  const aBtn = h('button', { class: 'btn primary small', id: 'adm-doc-add', onclick: async () => {
+    const f = aFile.files[0], t = aType.value;
+    if (!f) return toast('Choisis le fichier.', true);
+    if (!['application/pdf', 'image/jpeg', 'image/png'].includes(f.type)) return toast('PDF, JPG ou PNG seulement.', true);
+    if (NEED_EXP.includes(t) && !aExp.value) return toast('Mets la date de fin de validité.', true);
+    aBtn.disabled = true;
+    const ext = f.type === 'application/pdf' ? 'pdf' : f.type === 'image/png' ? 'png' : 'jpg';
+    const path = uid + '/' + crypto.randomUUID() + '.' + ext;
+    const up = await db.storage.from('eps-chauffeur-documents').upload(path, f, { contentType: f.type });
+    if (up.error) { aBtn.disabled = false; return toast(up.error.message, true); }
+    const ins = await db.from('eps_chauffeur_documents').insert({ chauffeur_id: uid, document_type: t, storage_path: path, filename: f.name, mime_type: f.type, expires_on: aExp.value || null, status: 'approved', reviewed_at: new Date().toISOString(), admin_note: 'Ajouté par l’admin (reçu par mail)' });
+    aBtn.disabled = false;
+    if (ins.error) { await db.storage.from('eps-chauffeur-documents').remove([path]); return toast(ins.error.message, true); }
+    toast('Pièce ajoutée.'); await loadDrivers(); openDriver(uid); render();
+  } }, 'Ajouter la pièce');
+  docs.append(h('div', { style: 'padding-top:12px' }, h('b', {}, 'Ajouter une pièce reçue par mail'), h('p', { class: 'hint' }, 'Elle est validée tout de suite. Date de fin obligatoire pour carte VTC, RC Pro, assurance, registre VTC et Urssaf.'), aType, aExp, aFile, h('div', { class: 'btns' }, aBtn)));
   body.append(docs);
   openSheet(name, body);
 }

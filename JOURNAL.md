@@ -721,3 +721,13 @@
 - 29/12/2026 : admin, fiche chauffeur : bouton « Valider sans toutes les pièces (chauffeur connu) » (RPC eps_admin_exempt_chauffeur, raison obligatoire) + carte « Dispense de pièces ».
 - 29/12/2026 : admin, fiche chauffeur : « Ajouter une pièce reçue par mail » (dépôt par l'admin, validée d'office) + policy storage admin insert.
 - 30/12/2026 (nuit) : page devenir-chauffeur-partenaire : véhicules Mercedes uniquement (vans Classe V/EQV ou Vito, berlines E/S, EQE/EQS), pas de limite d'âge stricte mais récent/propre/bon état/sans dégâts ; paiement 24-48 h clients privés, ~1 mois agences ; bon de commande nominatif. eps-dispatch v8 : ligne « Paiement » dans le mail de proposition (≈ 1 mois si partner_code).
+
+## 2026-12-30 — Nuit (Claude)
+- Santé : déploiements OK (dernier run 30/12 01:11 UTC, succès). 0 réservation, 0 demande client, 0 bon de commande en 24 h. 0 course « proposée » à moins de 24 h, 0 échec d'e-mail partenaire. Advisors Supabase : mêmes alertes que les nuits précédentes, rien modifié.
+- Candidatures chauffeurs en attente : Thomas Alunni-Dormentoni (19/12) et nouvelle : Yazid Agoudjil (29/12).
+- Robot de prospection : run du 29/12 16:50 UTC « failed », 0 envoi, 0 échec. Rien touché. Outbox : 109 envoyés, 0 échec, 0 bloqué.
+- Stats 24 h (hors UTC/Asie/gipkd/baidu) : 15 sessions, 15 pages vues (12 États-Unis robots probables ; 1 Paris via Google sur /chauffeur-prive-monaco/ ; 1 Paris en direct sur /devenir-chauffeur-partenaire/), 0 formulaire, 0 réservation, 0 clic WhatsApp.
+- Gmail : rien d'EPS. Compta : seul justificatif en 48 h (ticket du 28/12) déjà saisi.
+- Pages clés (rotation) : chauffeur-prive-saint-tropez (FR + EN) : section Noël aux dates passées remplacée par « Fin d'année et printemps 2027 » (festivités jusqu'au 03/01, feu d'artifice du 31/12 à 19 h 30 depuis le môle Jean-Réveille — l'ancien texte parlait de « après minuit » ; Bravades 16-18/05/2027, Bravade des Espagnols 15/06/2027, Giraglia en juin, dates 2027 non publiées — sainttropeztourisme.com, golfe-saint-tropez-information.com, cotedazurfrance.com), 2 FAQ (feu d'artifice puis réveillon à Cannes, Bravades). transfert-aeroport-nice-saint-tropez (FR + EN) : section « hiver et printemps 2027 » (hôtels et clubs de plage fermés d'octobre à Pâques, événements), 1 FAQ (hôtels ouverts en hiver) ; EN : paragraphe travaux du pont du Mercantour et FAQ « pause en route » alignés sur la version FR.
+- Données structurées, audit « Aucun problème », contrôle production OK, Playwright 390/1280 px : 0 débordement, 0 erreur JS. Travaux Croisette/Martinez/gare/aéroport : rien de nouveau de source fiable.
+- Prochaine nuit : chauffeur-mipim-cannes + chauffeur-festival-cannes (2e passe) ou chauffeur-prive-antibes.

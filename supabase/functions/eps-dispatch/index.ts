@@ -132,7 +132,7 @@ Deno.serve(async (req) => {
     const a = await fetch(url + '/rest/v1/rpc/eps_is_admin', { method: 'POST', headers: { apikey: service, Authorization: auth, 'Content-Type': 'application/json' }, body: '{}' });
     if (!a.ok || await a.json() !== true) return json({ error: 'Accès administrateur refusé' }, 403);
     const id = String(body.reservation_id || ''); if (!/^[0-9a-f-]{36}$/i.test(id)) return json({ error: 'Réservation invalide' }, 400);
-    const [r] = await (await rest('eps_reservations?select=id,reference,departure,destination,date,time,vehicle,passengers,luggage,flight_number,notes&id=eq.' + id)).json();
+    const [r] = await (await rest('eps_reservations?select=id,reference,departure,destination,date,time,vehicle,passengers,luggage,flight_number,notes,partner_code&id=eq.' + id)).json();
     const [pr] = await (await rest('eps_chauffeur_offer_prices?select=amount_cents&reservation_id=eq.' + id)).json();
     if (!r || !pr) return json({ error: 'Course non diffusée' }, 409);
     const offers = await (await rest('eps_chauffeur_offers?select=chauffeur_email,emailed_at&emailed_at=is.null&reservation_id=eq.' + id)).json();
@@ -146,7 +146,7 @@ Deno.serve(async (req) => {
       if (!up.ok) { failed++; continue; }
       const link = SITE + '/chauffeur/mission/?t=' + token;
       const pay = eur(pr.amount_cents) + ' HT' + (p?.vat_registered ? ' + TVA' : '');
-      const rows: [string, string][] = [...ride(r), ['Rémunération', pay]];
+      const rows: [string, string][] = [...ride(r), ['Rémunération', pay], ['Paiement', r.partner_code ? 'Sous un mois environ (course d’une agence partenaire)' : 'Sous 24 à 48 h après la course']]; /* 30/12/2026 (Anthony) */
       const subject = 'Course EPS disponible — ' + day(r.date) + ' — ' + eur(pr.amount_cents) + ' HT';
       const text = ['Bonjour ' + (p?.first_name || '') + ',', '', 'Une course est disponible :', ...rows.map(([k, v]) => k + ' : ' + v), '', 'Le premier chauffeur qui accepte obtient la course :', link, '', 'Elite Prestige Services'].join('\n');
       const html = shell('Nouvelle course disponible', rows, 'Le premier chauffeur qui accepte obtient la course. Les coordonnées du client vous sont envoyées dès l’attribution.', ['Accepter la course →', link]);

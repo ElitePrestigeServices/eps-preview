@@ -741,3 +741,13 @@
 - Pages clés (rotation) : chauffeur-prive-antibes (FR, pas de version EN) : section Noël remplacée par « janvier et hiver » (feu d'artifice du 01/01/2027 à 18 h baie de Juan-les-Pins — frequence-sud.fr / antibesjuanlespins.com ; concert du Nouvel An 01/01 20 h à Anthéa — cotedazurfrance.fr ; hôtels saisonniers, Eden-Roc ouvert 20/04-18/10 en 2026 — cotedazurfrance.fr), liens Fête du Citron et MIPIM, 2 FAQ. transfert-aeroport-nice-antibes (FR + EN) : paragraphe hiver (hôtels fermés, feu d'artifice du 01/01), 1 FAQ.
 - Données structurées, audit « Aucun problème », contrôle production OK, Playwright 390/1280 px : 0 débordement, 0 erreur JS.
 - Prochaine nuit : accueil + chauffeur-prive-cannes (après le 03/01 : retirer les mentions de fin d'année) ou chauffeur-prive-nice.
+
+## 2027-01-01 — Nuit (Claude)
+- Santé : déploiements OK (dernier run 31/12 01:26 UTC, succès). 0 réservation, 0 demande client, 0 bon de commande en 24 h. 0 course « proposée », 0 échec d'e-mail partenaire. Advisors Supabase : mêmes alertes que les nuits précédentes, rien modifié.
+- Candidatures chauffeurs en attente : Thomas Alunni-Dormentoni (19/12), Yazid Agoudjil (29/12).
+- Robot de prospection : run du 31/12 16:50 UTC « failed », 0 envoi, 0 échec. Rien touché. Outbox : 109 envoyés, 0 échec, 0 bloqué.
+- Stats 24 h (hors UTC/Asie/gipkd/baidu) : 15 sessions, 15 pages vues (12 États-Unis robots probables ; 2 Paris via Google sur l'accueil, dont 1 clic WhatsApp ; 1 Paris en direct), 0 formulaire, 0 réservation, 1 clic WhatsApp.
+- Gmail : rien d'EPS. Compta : 2 tickets du 31/12/2026 saisis : lavage Lava SAS Mougins 10,00 € TTC (TVA 20 %, Lavage) et gazole Leclerc Kamelia Le Cannet 100,00 € TTC (52,94 L, TVA 20 %, Carburant).
+- Pages clés (rotation) : chauffeur-prive-cannes (FR + EN) : section réveillon (passée) remplacée par « Cannes en janvier et en hiver 2027 » : concert du Nouvel An 02/01 théâtre Debussy, MIDEM 19-21/01 au Palais, Festival littéraire 21-24/01 dans les grands hôtels (cotedazurfrance.fr / cannes-france.com) ; FAQ réveillon remplacée par FAQ MIDEM / Festival littéraire ; EN : séparateurs manquants dans les liens connexes. chauffeur-prive-monaco (FR + EN) : paragraphe et FAQ du 31/12 retirés, section « Monaco en janvier et en hiver 2027 » + Sainte-Dévote (barque le 26/01, coupures 2026 — monaco-tribune.com), 1 FAQ.
+- Données structurées, audit « Aucun problème », contrôle production OK, Playwright 390/1280 px : 0 débordement, 0 erreur JS. Travaux Croisette/Martinez/gare/aéroport : rien de nouveau de source fiable.
+- Prochaine nuit : pages encore datées du 31/12 (transfert-nice-monaco, chauffeur-prive-saint-tropez), puis chauffeur-prive-nice.

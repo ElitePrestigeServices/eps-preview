@@ -751,3 +751,13 @@
 - Pages clés (rotation) : chauffeur-prive-cannes (FR + EN) : section réveillon (passée) remplacée par « Cannes en janvier et en hiver 2027 » : concert du Nouvel An 02/01 théâtre Debussy, MIDEM 19-21/01 au Palais, Festival littéraire 21-24/01 dans les grands hôtels (cotedazurfrance.fr / cannes-france.com) ; FAQ réveillon remplacée par FAQ MIDEM / Festival littéraire ; EN : séparateurs manquants dans les liens connexes. chauffeur-prive-monaco (FR + EN) : paragraphe et FAQ du 31/12 retirés, section « Monaco en janvier et en hiver 2027 » + Sainte-Dévote (barque le 26/01, coupures 2026 — monaco-tribune.com), 1 FAQ.
 - Données structurées, audit « Aucun problème », contrôle production OK, Playwright 390/1280 px : 0 débordement, 0 erreur JS. Travaux Croisette/Martinez/gare/aéroport : rien de nouveau de source fiable.
 - Prochaine nuit : pages encore datées du 31/12 (transfert-nice-monaco, chauffeur-prive-saint-tropez), puis chauffeur-prive-nice.
+
+## 2027-01-02 — Nuit (Claude)
+- Santé : déploiements OK (dernier run 01/01 01:27 UTC, succès). 0 réservation, 0 demande client, 0 bon de commande en 24 h. 0 course « proposée », 0 échec d'e-mail partenaire. Advisors Supabase : mêmes alertes que les nuits précédentes, rien modifié.
+- Candidatures chauffeurs en attente : Thomas Alunni-Dormentoni (19/12), Yazid Agoudjil (29/12).
+- Robot de prospection : run du 01/01 16:50 UTC « failed », 0 envoi, 0 échec. Rien touché. Outbox : 109 envoyés, 0 échec, 0 bloqué.
+- Stats 24 h (hors UTC/Asie/gipkd/baidu) : 12 sessions, 13 pages vues (9 États-Unis robots probables ; 1 Paris via Google sur /zh/paris-hourly-private-driver/ ; 2 Paris en direct), 0 formulaire, 0 réservation, 1 clic WhatsApp (accueil).
+- Gmail : rien d'EPS (DMARC, réponse automatique Abracadeal, newsletter sécurité Supabase). Compta : les 2 justificatifs en 48 h (31/12) déjà saisis.
+- Pages clés (rotation) : chauffeur-prive-saint-tropez (FR + EN) : section et FAQ du 31/12 remplacées par « hiver et printemps 2027 » (crèche et illuminations jusqu'au 10/01, exposition 70 ans « Et Dieu… créa la femme » jusqu'au 07/03, Triathlon 20-21/03/2027 — sainttropeztourisme.com) + FAQ « Saint-Tropez en hiver ». transfert-nice-monaco (FR + EN) : paragraphe du 31/12 remplacé par arrivée du Rallye le 24/01 à 17 h au Port Hercule (jds.fr) et Sainte-Dévote le 26/01 au soir ; FAQ « trajet pendant le Rallye ».
+- Données structurées, audit « Aucun problème », contrôle production OK, Playwright 390/1280 px : 0 débordement, 0 erreur JS.
+- Prochaine nuit : chauffeur-prive-nice + transfert-aeroport-nice-cannes (ou chauffeur-mipim-cannes / chauffeur-festival-cannes).
